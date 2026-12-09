@@ -3,8 +3,8 @@
    internet; versi baharu di GitHub dimuat turun secara senyap dan digunakan pada pembukaan seterusnya.
    Permintaan ke origin lain (Google Apps Script) TIDAK disentuh.
    PENTING: naikkan VERSI setiap kali fail dalam senarai WAJIB/PILIHAN ditambah atau dibuang. */
-var VERSI = 't4-pwa-9-hub';
-var WAJIB = ['./', './index.html', './soalan.js', './tetapan.js', './manifest-murid.webmanifest',
+var VERSI = 't4-pwa-10-lobi';
+var WAJIB = ['./pengawal.js', './', './index.html', './soalan.js', './tetapan.js', './manifest-murid.webmanifest',
   './ikon/ikon-murid-192.png', './ikon/ikon-murid-512.png', './ikon/favicon-murid.png'];
 var PILIHAN = ['./dashboard.html', './manifest-guru.webmanifest', './ikon/ikon-guru-192.png', './ikon/ikon-guru-512.png',
   './ikon/favicon-guru.png', './ikon/ikon-murid-maskable-512.png', './ikon/ikon-guru-maskable-512.png',
