@@ -15,7 +15,7 @@ const ROOT = path.resolve(DIR, '..', '..');
 const SEMAK = process.argv.includes('--semak');
 const VERSI = '1.1.0';
 const BAB = [2, 3];                 // bab yang sudah ada permainan (ikut tertib PROGRESS.md)
-const SW_VERSI = 't4-pwa-12-permainan';
+const SW_VERSI = 't4-pwa-14-permainan';
 
 const baca = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const gagal = (m) => { console.error('GAGAL: ' + m); process.exit(1); };
