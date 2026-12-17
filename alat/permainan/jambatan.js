@@ -10,7 +10,7 @@
   var gaya = doc.createElement('style');
   gaya.id = 'hg-gaya';
   gaya.textContent =
-    'html.hg header.mod-head,html.hg footer,html.hg .hap-mbar,html.hg .hap-mnav,html.hg .hap-hero,html.hg .hap-tipbtn{display:none!important}' +
+    'html.hg header.mod-head,html.hg footer,html.hg .hap-mbar,html.hg .hap-mnav,html.hg .hap-hero,html.hg .hap-tipbtn,html.hg .game-intro,html.hg .game-strip{display:none!important}' +
     'html.hg main>section.panel:not(.hg-on){display:none!important}' +
     'html.hg section.hg-on>*:not(.hg-stage){display:none!important}' +
     'html.hg section.hg-on{display:block!important;margin:0!important}' +
@@ -55,13 +55,14 @@
     return s;
   }
 
-  function tanya(i, cb, label) {
+  function tanya(i, cb, label, warisan) {
     label = label || {};
     var e = SENARAI[i];
     if (!e) throw new Error('penjana tiada: ' + i);
     var Q = e.gen();
     var s = pentas(e.panel);
-    var st = { salah: 0, dibantu: false, selesai: false, okDipanggil: false, cb: cb };
+    /* warisan: soalan serupa selepas Petak Jawapan kekal dibantu (tiada mata penuh), seperti modul */
+    var st = { salah: warisan ? warisan.salah : 0, dibantu: !!(warisan && warisan.dibantu), selesai: false, okDipanggil: false, cb: cb };
     semasa = st;
     var spec, jenis;
     if (e.sumber === 'kuiz') {
@@ -86,7 +87,8 @@
       cb({ jenis: 'teruskan' });
     });
 
-    spec.retry = function () { if (!st.selesai) tanya(i, cb, label); };
+    spec.retry = function () { if (!st.selesai) tanya(i, cb, label, { salah: st.salah, dibantu: st.dibantu }); };
+    if (st.dibantu) teruskan.classList.remove('hidden');
     spec.onHelped = function () {
       if (st.dibantu) return;
       st.dibantu = true;

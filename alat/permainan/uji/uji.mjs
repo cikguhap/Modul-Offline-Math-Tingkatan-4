@@ -92,6 +92,14 @@ async function jawab(fr, mod) {
     if (!ada) throw new Error('Petak Jawapan tidak muncul');
     return 'bantu';
   }
+  if (mod === 'bantuUlang') {
+    /* Petak Jawapan, kemudian "Cuba soalan baharu yang serupa", kemudian jawab betul: mesti kekal dibantu */
+    await jawab(fr, 'bantu');
+    await fr.evaluate(() => document.querySelector('section.hg-on .hg-stage .hapH-retry').click());
+    await fr.waitForSelector('section.hg-on .hg-stage .qcard');
+    await jawab(fr, 'betul');
+    return 'bantuUlang';
+  }
   if (mod === 'salah2') {
     if (pilihan) return jawab(fr, 'salah');
     await hantarNombor('987654'); await hantarNombor('987653');
@@ -128,7 +136,7 @@ async function mainSekali(lang, pusingan) {
       const teks = await fr.evaluate(() => document.querySelector('section.hg-on .hg-stage').innerText);
       const m = BM_KATA.exec(teks); if (m) bmTinggal.push(`[${k}] "${m[0]}" dalam: ${teks.replace(/\s+/g, ' ').slice(0, 160)}`);
     }
-    const mod = k === 0 ? 'salah' : k === 3 ? 'bantu' : k === 4 ? 'salah2' : 'betul';
+    const mod = k === 0 ? 'salah' : k === 3 ? 'bantu' : k === 4 ? 'salah2' : k === 8 ? 'bantuUlang' : 'betul';
     const hasil = await jawab(fr, mod);
     jenisDilihat.add(hasil);
     await fr.waitForSelector('section.hg-on .hg-teruskan:not(.hidden)', { timeout: 5000 });
@@ -136,7 +144,7 @@ async function mainSekali(lang, pusingan) {
     // kira jangkaan
     let jangkaHasil;
     if (mod === 'salah' || mod === 'salah2') { rentetan = 0; jangka += MATA.lewat; jangkaHasil = 'lewat'; }
-    else if (mod === 'bantu') { rentetan = 0; jangkaHasil = 'dibantu'; }
+    else if (mod === 'bantu' || mod === 'bantuUlang') { rentetan = 0; jangkaHasil = 'dibantu'; }
     else { rentetan++; jangka += MATA.pertama + (rentetan >= 3 ? MATA.bonus : 0); jangkaHasil = 'pertama'; }
     if (mod === 'bantu') { await fr.click('section.hg-on .hg-teruskan'); }
     const ev2 = (await page.evaluate(() => HG_UJI.keadaan()));
@@ -194,7 +202,10 @@ async function ujiButang() {
     const page = await ctx.newPage(); dengar(page, ralat);
     await page.goto(url('index.html'));
     await page.waitForSelector('#hgBtn', { state: 'attached', timeout: 30000 });
-    const info = await page.evaluate(() => { const b = document.getElementById('hgBtn'); const r = b.getBoundingClientRect(); return { teks: b.innerText.trim(), h: r.height, href: b.getAttribute('href'), nampak: !!b.offsetParent }; });
+    await page.waitForTimeout(1500);
+    /* dialog "Daftar murid" modul asal: murid menekan "Kemudian" */
+    await page.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+    const info = await page.evaluate(() => { const b = document.getElementById('hgBtn'); const r = b.getBoundingClientRect(); return { teks: b.innerText.trim(), h: r.height, href: b.getAttribute('href'), nampak: b.getClientRects().length > 0 && getComputedStyle(b).visibility !== 'hidden' }; });
     lulus(info.nampak && info.href === 'permainan.html' && info.h >= 44, `${lang}: butang "${info.teks}" kelihatan, tinggi ${Math.round(info.h)} px`);
     if (lang === 'ms') {
       await page.locator('#hgBtn').scrollIntoViewIfNeeded();
