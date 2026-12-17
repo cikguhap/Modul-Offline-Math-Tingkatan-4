@@ -1,0 +1,126 @@
+/* Jambatan permainan: dijalankan DI DALAM modul (iframe), selepas skrip modul.
+   - Penjana soalan didaftarkan oleh cangkuk pada U.challenge dan K.quiz (lihat enjin.js: CANGKUK).
+   - Soalan dipaparkan dengan komponen modul sendiri (U.choice, U.num), di dalam panel misi asalnya,
+     supaya "Saya tersangkut", Petak Jawapan, penyemak jawapan dan terjemahan kekal sama seperti modul.
+   - Hasil dihantar kepada enjin melalui panggilan balik: salah, dibantu, betul{pertama, dibantu, didedah}. */
+(function () {
+  'use strict';
+  var doc = document;
+  doc.documentElement.classList.add('hg');
+  var gaya = doc.createElement('style');
+  gaya.id = 'hg-gaya';
+  gaya.textContent =
+    'html.hg header.mod-head,html.hg footer,html.hg .hap-mbar,html.hg .hap-mnav,html.hg .hap-hero,html.hg .hap-tipbtn,html.hg .game-intro,html.hg .game-strip{display:none!important}' +
+    'html.hg main>section.panel:not(.hg-on){display:none!important}' +
+    'html.hg section.hg-on>*:not(.hg-stage){display:none!important}' +
+    'html.hg section.hg-on{display:block!important;margin:0!important}' +
+    'html.hg body{padding-bottom:260px}' +
+    '.hg-teruskan{width:100%;min-height:52px;margin-top:14px;font-size:18px}' +
+    '.hg-stage .qcard{margin-top:0}';
+  (doc.head || doc.documentElement).appendChild(gaya);
+
+  var KOLAM = window.__HG || [];
+  var semasa = null;          // keadaan soalan aktif
+  var Uref = window.U;
+
+  /* Senarai rata penjana: [{panel, sumber, gi, gens}] */
+  var SENARAI = [];
+  KOLAM.forEach(function (k) {
+    var panel = '';
+    try {
+      var el = k.host && k.host.nodeType ? k.host : (k.hostId ? doc.getElementById(k.hostId) : null);
+      while (el && !(el.tagName === 'SECTION' && /\bpanel\b/.test(el.className))) el = el.parentNode;
+      panel = (el && el.id) || k.panel || '';
+    } catch (e) { panel = k.panel || ''; }
+    k.gens.forEach(function (g, gi) { SENARAI.push({ panel: panel, sumber: k.sumber, gi: gi, gen: g }); });
+  });
+
+  /* Isyarat bunyi modul menandakan betul/salah (dipanggil oleh U.choice dan U.num) */
+  var okAsal = Uref.sfx.ok, badAsal = Uref.sfx.bad;
+  Uref.sfx.ok = function () { if (semasa && !semasa.selesai) semasa.okDipanggil = true; return okAsal.apply(this, arguments); };
+  Uref.sfx.bad = function () {
+    if (semasa && !semasa.selesai) { semasa.salah++; semasa.cb({ jenis: 'salah' }); }
+    return badAsal.apply(this, arguments);
+  };
+
+  function pentas(panelId) {
+    var on = doc.querySelectorAll('section.hg-on');
+    for (var i = 0; i < on.length; i++) on[i].classList.remove('hg-on');
+    var p = panelId ? doc.getElementById(panelId) : null;
+    if (!p) p = doc.querySelector('main>section.panel') || doc.body;
+    p.classList.add('hg-on');
+    var s = p.querySelector(':scope>.hg-stage');
+    if (!s) { s = doc.createElement('div'); s.className = 'hg-stage'; p.appendChild(s); }
+    s.innerHTML = '';
+    return s;
+  }
+
+  function tanya(i, cb, label, warisan) {
+    label = label || {};
+    var e = SENARAI[i];
+    if (!e) throw new Error('penjana tiada: ' + i);
+    var Q = e.gen();
+    var s = pentas(e.panel);
+    /* warisan: soalan serupa selepas Petak Jawapan kekal dibantu (tiada mata penuh), seperti modul */
+    var st = { salah: warisan ? warisan.salah : 0, dibantu: !!(warisan && warisan.dibantu), selesai: false, okDipanggil: false, cb: cb };
+    semasa = st;
+    var spec, jenis;
+    if (e.sumber === 'kuiz') {
+      if (Q.num) { jenis = 'num'; spec = {}; for (var k in Q.num) if (Object.prototype.hasOwnProperty.call(Q.num, k)) spec[k] = Q.num[k]; }
+      else { jenis = 'choice'; spec = { opts: Q.opts, keep: Q.keep }; }
+    } else if (Q.type === 'choice') { jenis = 'choice'; spec = { opts: Q.opts, sol: Q.sol, help: Q.help }; }
+    else { jenis = 'num'; spec = { label: Q.label, ans: Q.ans, unit: Q.unit, errs: Q.errs, hint: Q.hint, rel: Q.rel, sol: Q.sol, help: Q.help, revealText: label.tunjuk || 'Tunjukkan penyelesaian' }; }
+
+    var kad = Uref.h('div', 'qcard', (Q.tag ? '<span class="tag">' + Q.tag + '</span>' : '') + (Q.q ? '<div class="q">' + Q.q + '</div>' : ''));
+    kad.setAttribute('data-hap-gen', String(e.gi));
+    s.appendChild(kad);
+    var pegang = Uref.h('div', '');
+    kad.appendChild(pegang);
+    var solHtml = spec.sol || '';
+    var sol = solHtml ? Uref.h('div', 'work hidden', '<b>' + (label.penyelesaian || 'Penyelesaian') + '</b>' + solHtml) : null;
+    if (sol) kad.appendChild(sol);
+    var teruskan = Uref.btn('gold hidden hg-teruskan', label.teruskan || 'Teruskan ›');
+    s.appendChild(teruskan);
+    teruskan.addEventListener('click', function () {
+      /* Petak Jawapan menutup kawalan soalan (reka bentuk modul T4): soalan direkod sebagai dibantu */
+      if (!st.selesai) { st.selesai = true; cb({ jenis: 'betul', pertama: false, dibantu: true, didedah: false }); }
+      cb({ jenis: 'teruskan' });
+    });
+
+    spec.retry = function () { if (!st.selesai) tanya(i, cb, label, { salah: st.salah, dibantu: st.dibantu }); };
+    if (st.dibantu) teruskan.classList.remove('hidden');
+    spec.onHelped = function () {
+      if (st.dibantu) return;
+      st.dibantu = true;
+      teruskan.classList.remove('hidden');
+      cb({ jenis: 'dibantu' });
+    };
+    function betul(pertama) {
+      if (st.selesai) return;
+      st.selesai = true;
+      if (sol) sol.classList.remove('hidden');
+      teruskan.classList.remove('hidden');
+      var didedah = !st.okDipanggil;          // "Tunjukkan penyelesaian" tanpa menjawab
+      cb({ jenis: 'betul', pertama: !!pertama && !st.dibantu && st.salah === 0 && !didedah, dibantu: st.dibantu, didedah: didedah });
+      setTimeout(function () { try { teruskan.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (x) { } }, 80);
+    }
+    if (jenis === 'choice') { spec.onRight = betul; Uref.choice(pegang, spec); }
+    else Uref.num(pegang, spec, betul);
+    try { window.scrollTo(0, 0); } catch (x) { }
+    return { jenis: jenis, panel: e.panel, sumber: e.sumber };
+  }
+
+  window.HG = {
+    senarai: function () { return SENARAI.map(function (e) { return { panel: e.panel, sumber: e.sumber, gi: e.gi }; }); },
+    tanya: tanya,
+    /* untuk ujian automatik sahaja: jawapan soalan aktif */
+    _uji: function () {
+      var s = doc.querySelector('section.hg-on .hg-stage');
+      if (!s) return null;
+      var hh = window.HAP_HELP && window.HAP_HELP.handles || [];
+      for (var i = hh.length - 1; i >= 0; i--) { var h = hh[i]; if (h.el && s.contains(h.el) && h.key) return h.key(); }
+      return null;
+    }
+  };
+  try { if (window.parent && window.parent.HG_SEDIA) window.parent.HG_SEDIA(window); } catch (e) { }
+})();
