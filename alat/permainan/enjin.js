@@ -33,7 +33,9 @@
       fasaMisi: 'Fasa 2 · Misi Berperingkat',
       fasaMisiD: function (n, l) { return 'Setiap peringkat ada ' + n + ' soalan. Jawab betul sekurang-kurangnya ' + l + ' soalan tanpa Petak Jawapan untuk membuka peringkat seterusnya. Soalan dua pilihan hanya dikira jika betul pada cubaan pertama.'; },
       gagal: 'Peringkat belum lulus', gagalD: function (a, n, l) { return 'Betul ' + a + ' daripada ' + n + '. Perlu ' + l + '. Cuba soalan baharu bagi peringkat ini, atau ulang kaji modulnya dahulu.'; },
-      cubaSemula: 'Cuba semula peringkat ›', diulang: 'Peringkat diulang', lulusP: '🔓 Peringkat lulus!', peringkatLulus: 'Peringkat lulus',
+      cubaSemula: 'Cuba semula peringkat ›', diulang: 'Peringkat diulang',
+      misiBerperingkat: 'Misi Berperingkat', bos: 'Cabaran Puncak', semuaSP: 'Semua SP',
+      bosD: function (n, l) { return n + ' soalan cabaran campuran daripada SP yang berlainan. Jawab betul sekurang-kurangnya ' + l + ' untuk menawan puncak.'; }, lulusP: '🔓 Peringkat lulus!', peringkatLulus: 'Peringkat lulus',
       rLewat0: '✅ Betul (soalan dua pilihan: tiada mata selepas salah)',
       teruskan: 'Teruskan ›', penyelesaian: 'Penyelesaian', tunjuk: 'Tunjukkan penyelesaian',
       rBetul: function (m) { return '✅ Betul! +' + m; }, rBonus: function (m, r) { return '🔥 Rentetan ' + r + '! +' + m; },
@@ -67,7 +69,9 @@
       fasaMisi: 'Phase 2 · Level Missions',
       fasaMisiD: function (n, l) { return 'Each level has ' + n + ' questions. Answer at least ' + l + ' correctly without the Answer Box to unlock the next level. Two-option questions count only if correct on the first try.'; },
       gagal: 'Level not passed yet', gagalD: function (a, n, l) { return a + ' of ' + n + ' correct. You need ' + l + '. Try new questions for this level, or revise its module first.'; },
-      cubaSemula: 'Retry the level ›', diulang: 'Levels retried', lulusP: '🔓 Level passed!', peringkatLulus: 'Level passed',
+      cubaSemula: 'Retry the level ›', diulang: 'Levels retried',
+      misiBerperingkat: 'Level Missions', bos: 'Summit Challenge', semuaSP: 'All learning standards',
+      bosD: function (n, l) { return n + ' mixed challenge questions from different learning standards. Answer at least ' + l + ' correctly to conquer the summit.'; }, lulusP: '🔓 Level passed!', peringkatLulus: 'Level passed',
       rLewat0: '✅ Correct (two-option question: no points after a wrong try)',
       teruskan: 'Continue ›', penyelesaian: 'Solution', tunjuk: 'Show the solution',
       rBetul: function (m) { return '✅ Correct! +' + m; }, rBonus: function (m, r) { return '🔥 Streak ' + r + '! +' + m; },
@@ -265,7 +269,8 @@
     P = { n: n, cfg: cfg, skor: 0, rentetan: 0, rentetanMaks: 0, pertama: 0, k: 0,
       lap: 0, hasil: [], pemasa: pemasaHidup(), mulaMasa: 0, frames: [], d: simpanan(n), sah: true };
     /* pusingan: sp dan nama diambil daripada pelancar bab jika tidak ditulis dalam konfigurasi */
-    P.ps = cfg.pusingan.map(function (lp) { return { modul: lp.modul, jenis: lp.jenis || 'pusingan', pulau: lp.pulau, sp: lp.sp || '', nama: lp.nama || null, n: bil(lp, cfg) }; });
+    P.ps = cfg.pusingan.map(function (lp) { return { modul: lp.modul || 0, jenis: lp.jenis || 'pusingan', bos: !!lp.bos, lulus: lp.lulus || cfg.lulus || 2, pulau: lp.pulau, sp: lp.sp || '', nama: lp.nama || null, n: bil(lp, cfg) }; });
+    P.berfasa = P.ps.some(function (p) { return p.jenis !== P.ps[0].jenis; });
     P.N = P.ps.reduce(function (a, p) { return a + p.n; }, 0);
     $('menu').hidden = true; $('main').hidden = false;
     $('keluar').textContent = t('keluar'); $('keluar').setAttribute('aria-label', t('keluarAria'));
@@ -279,10 +284,17 @@
     muatPelancar(n).then(function (L) {
       if (P !== sesi) return;
       P.L = L;
+      var biasa = P.ps.filter(function (p) { return !p.bos; });
       P.ps.forEach(function (p) {
+        if (p.bos) return;
         var m = L.modules[p.modul - 1] || {};
         if (!p.sp) p.sp = String(m.sp || '').replace(/^SP\s*/i, '');
         if (!p.nama) p.nama = { ms: m.title || '', en: m.title || '' };
+      });
+      P.ps.forEach(function (p) {
+        if (!p.bos) return;
+        if (!p.sp) p.sp = biasa[0].sp + '–' + biasa[biasa.length - 1].sp;
+        if (!p.nama) p.nama = { ms: TEKS.ms.semuaSP, en: TEKS.en.semuaSP };
       });
       lukisTrek();
       return sediaPusingan(0).then(function () {
@@ -302,6 +314,13 @@
     var lp = P.ps[j];
     if (!lp) return Promise.resolve(null);
     if (P.frames[j]) return P.frames[j];
+    if (lp.bos) {
+      /* bos: guna bingkai modul peringkat biasa yang sudah dimuat (tiada muatan baharu) */
+      var sumber = [];
+      P.ps.forEach(function (p, i) { if (!p.bos) sumber.push(sediaPusingan(i)); });
+      P.frames[j] = Promise.all(sumber).then(function (Ms) { return { bos: true, Ms: Ms }; });
+      return P.frames[j];
+    }
     P.frames[j] = muatModul(P.L, P.n, lp.modul).then(function (M) {
       M.jumlahPenjana = M.win.HG.senarai().length;
       return M;
@@ -316,8 +335,25 @@
     simpan(P.n, P.d);
     return pilih;
   }
+  /* bos: setiap soalan daripada modul berlainan (kursor modul rotBos), penjana Cabaran sahaja (kursor rotBosG, berasingan daripada rot) */
+  function pilihBos(B, lp) {
+    var d = P.d, c = d.rotBos || 0, g = d.rotBosG || (d.rotBosG = {}), out = [];
+    var biasa = P.ps.filter(function (p) { return !p.bos; });
+    for (var q = 0; q < lp.n; q++) {
+      var mi = (c + q) % B.Ms.length, M = B.Ms[mi], senarai = M.win.HG.senarai(), cab = [];
+      senarai.forEach(function (x, i) { if (x.sumber === 'cabaran') cab.push(i); });
+      if (!cab.length) senarai.forEach(function (x, i) { cab.push(i); });
+      var kunciM = String(biasa[mi].modul), k = g[kunciM] || 0;
+      out.push({ M: M, idx: cab[k % cab.length], modul: biasa[mi].modul });
+      g[kunciM] = (k + 1) % cab.length;
+    }
+    d.rotBos = (c + lp.n) % B.Ms.length;
+    simpan(P.n, d);
+    return out;
+  }
   function tajukPusingan(lp, j) {
-    var sama = P.ps.filter(function (x) { return x.jenis === lp.jenis; }), ke = sama.indexOf(lp) + 1;
+    if (lp.bos) return t('bos');
+    var sama = P.ps.filter(function (x) { return x.jenis === lp.jenis && !x.bos; }), ke = sama.indexOf(lp) + 1;
     if (lp.jenis === 'kad') return t('kadPantas')(ke, sama.length);
     if (lp.jenis === 'misi') return t('peringkat')(ke, sama.length);
     return t('pusingan')(j + 1, P.ps.length);
@@ -327,7 +363,8 @@
     P.lap = j;
     var fasaBaru = j === 0 || P.ps[j - 1].jenis !== lp.jenis, fasa = '';
     if (fasaBaru && lp.jenis === 'kad') fasa = '<p class="fasa-t"><b>' + esc(t('fasaKad')) + '</b><br>' + esc(t('fasaKadD')(lp.n)) + '</p>';
-    if (fasaBaru && lp.jenis === 'misi') fasa = '<p class="fasa-t"><b>' + esc(t('fasaMisi')) + '</b><br>' + esc(t('fasaMisiD')(lp.n, cfg.lulus || 2)) + '</p>';
+    if (fasaBaru && lp.jenis === 'misi') fasa = '<p class="fasa-t"><b>' + esc(P.berfasa ? t('fasaMisi') : t('misiBerperingkat')) + '</b><br>' + esc(t('fasaMisiD')(lp.n, lp.lulus)) + '</p>';
+    if (lp.bos) fasa = '<p class="fasa-t">' + esc(t('bosD')(lp.n, lp.lulus)) + '</p>';
     var jalur = lp.jenis === 'pusingan' ? t('jalur')(j + 1, lp.sp, lp.nama[lang]) : t('jalurSP')(lp.sp, lp.nama[lang]);
     tindih('<div class="besar">' + lp.pulau + '</div>' + fasa + '<h2>' + esc(tajukPusingan(lp, j)) + '</h2><p><b>' +
       esc(jalur) + '</b></p><p>' + esc(t('introPusingan')(lp.n)) + '</p>',
@@ -337,7 +374,12 @@
       if (P !== sesi) return;
       sediaPusingan(j + 1);                  /* pramuat pusingan seterusnya */
       b.disabled = false; b.textContent = t('mula'); b.focus();
-      b.onclick = function () { tutupTindih(); P.M = M; P.q = 0; M.pilih = pilihSoalan(M, lp); P.mulaK = P.k; tunjukModul(M); tanya(); };
+      b.onclick = function () {
+        tutupTindih(); P.q = 0; P.mulaK = P.k; P.maksSebelum = P.rentetanMaks;
+        if (lp.bos) { P.bosPilih = pilihBos(M, lp); P.M = P.bosPilih[0].M; }
+        else { P.M = M; M.pilih = pilihSoalan(M, lp); }
+        tunjukModul(P.M); tanya();
+      };
     }).catch(gagalMuat);
   }
   function tunjukModul(M) {
@@ -345,8 +387,11 @@
     M.frame.hidden = false;
   }
   function tanya() {
-    var M = P.M, sesi = P, idx = M.pilih[P.q];
-    var rek = { lap: P.lap, penjana: idx, salah: 0, hasil: null, sah: true };
+    var lp = P.ps[P.lap], M, idx, sesi = P;
+    var e = lp.bos ? P.bosPilih[P.q] : null;
+    if (e) { M = e.M; idx = e.idx; P.M = M; tunjukModul(M); }
+    else { M = P.M; idx = M.pilih[P.q]; }
+    var rek = { lap: P.lap, penjana: idx, salah: 0, hasil: null, sah: true, modul: e ? e.modul : lp.modul };
     P.hasil.push(rek);
     $('hudSr').textContent = t('soalan')(P.k + 1, P.N);
     M.win.HG.tanya(idx, function (ev) {
@@ -383,7 +428,7 @@
     if (lp.jenis === 'misi') {
       var j = P.lap, rek = P.hasil.filter(function (x) { return x.lap === j && x.sah; });
       /* dikira: betul cubaan pertama, atau betul selepas salah kecuali soalan dua pilihan (jawapan sudah pasti) */
-      var ok = rek.filter(function (x) { return x.hasil === 'pertama' || (x.hasil === 'lewat' && !(x.pilihan && x.pilihan <= 2)); }).length, perlu = P.cfg.lulus || 2;
+      var ok = rek.filter(function (x) { return x.hasil === 'pertama' || (x.hasil === 'lewat' && !(x.pilihan && x.pilihan <= 2)); }).length, perlu = P.ps[j].lulus;
       if (ok < perlu) { gagalPeringkat(j, ok, perlu); return; }
       roti(t('lulusP'), 'baik');
     }
@@ -400,6 +445,8 @@
           x.sah = false; P.skor -= x.mata || 0; if (x.hasil === 'pertama') P.pertama--;
         });
         P.cubaan = (P.cubaan || 0) + 1;
+        /* cubaan yang dibatalkan tidak dikira dalam rentetan; gagal peringkat memutuskan rentetan */
+        P.rentetan = 0; P.rentetanMaks = P.maksSebelum || 0;
         for (var k = P.mulaK; k < P.k; k++) { var d = $('titik' + k); if (d) d.className = 'titik'; }
         P.k = P.mulaK;
         var bot = $('bot'); if (bot) bot.style.left = xTrek(P.k, n) + '%';
@@ -466,7 +513,7 @@
 
   /* ---------- Untuk ujian automatik ---------- */
   window.HG_UJI = {
-    keadaan: function () { return P ? { skor: P.skor, rentetan: P.rentetan, k: P.k, N: P.N, lap: P.lap, q: P.q, pertama: P.pertama, hasil: P.hasil.filter(function (x) { return x.sah; }), semua: P.hasil.slice(), cubaan: P.cubaan || 0, ps: P.ps } : null; },
+    keadaan: function () { return P ? { skor: P.skor, rentetan: P.rentetan, rentetanMaks: P.rentetanMaks, k: P.k, N: P.N, lap: P.lap, q: P.q, pertama: P.pertama, hasil: P.hasil.filter(function (x) { return x.sah; }), semua: P.hasil.slice(), cubaan: P.cubaan || 0, ps: P.ps } : null; },
     modul: function () { return P && P.M ? P.M.win : null; },
     mulaBab: mulaBab, keMenu: keMenu,
     /* muat satu modul terus (imbasan terjemahan setiap penjana); bingkai dalam HG_UJI._m.frame */
