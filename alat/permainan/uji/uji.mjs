@@ -121,7 +121,9 @@ const BM_KATA = new RegExp('\\b(' + [
   'Pernyataan', 'pernyataan', 'benar', 'palsu', 'Benar', 'Palsu', 'Premis', 'Kesimpulan', 'hujah', 'Hujah', 'Jika', 'maka',
   'Semua', 'penafian', 'Penafian', 'akas', 'songsangan', 'kontrapositif', 'penyangkal', 'munasabah', 'Tentukan', 'Pilih',
   'Lengkapkan', 'Teliti', 'Nilai hujah', 'gandaan', 'faktor', 'nombor perdana', 'Bukan', 'Kenal pasti', 'Bentuk', 'Pola nombor',
-  'deduktif', 'induktif', 'Sah', 'Akas', 'Songsangan', 'Kontrapositif', 'poligon', 'Tidak sah', 'kuat', 'lemah'
+  'deduktif', 'induktif', 'Sah', 'Akas', 'Songsangan', 'Kontrapositif', 'poligon', 'Tidak sah', 'kuat', 'lemah',
+  'Objek', 'Imej', 'Rajah', 'Graf', 'graf', 'paksi simetri', 'punca', 'Punca', 'ungkapan kuadratik', 'pintasan', 'Selesaikan',
+  'Lakaran', 'lakaran', 'persamaan', 'fungsi', 'berbentuk', 'kolam', 'dawai', 'laluan', 'titik', 'lengkok', 'sempit', 'lebar', 'Cari', 'nombor'
 ].join('|') + ')\\b');
 const kunciSimpan = 'T4-G-B' + String(BAB).padStart(2, '0');
 /* sisa terjemahan yang sudah wujud dalam modul asal (bukan ralat permainan) */
@@ -129,7 +131,7 @@ const DIKETAHUI = (JSON.parse(fs.readFileSync(path.join(DIR, 'diketahui.json'), 
 
 async function kiraPilihan(fr) { return fr.evaluate(() => document.querySelectorAll('section.hg-on .hg-stage .opts > button').length); }
 
-async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false) {
+async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, gagalBos = false) {
   console.log(`\n== Bab ${BAB}, ${lang.toUpperCase()}, main ke-${pusingan}${awal ? ' (kursor awal ' + JSON.stringify(awal.rot) + ')' : ''} ==`);
   const { ctx, luar, ralat } = await konteks(lang, 360, awal);
   const page = await ctx.newPage(); dengar(page, ralat);
@@ -141,6 +143,11 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false) 
   await page.click('#hgMula');
   const { N, ps } = await page.evaluate(() => HG_UJI.keadaan());
   const misiPertama = ps.findIndex((p) => p.jenis === 'misi');
+  /* peringkat yang sengaja digagalkan (cubaan pertama): modul ditetapkan bagi setiap bab, jika tiada guna misi pertama */
+  const GAGAL_MODUL = { 1: 7, 3: 7 };
+  const lapGagal = GAGAL_MODUL[BAB] ? ps.findIndex((p) => p.modul === GAGAL_MODUL[BAB] && !p.bos) : misiPertama;
+  const lapBos = ps.findIndex((p) => p.bos);
+  let bosDilihat = false, bosSalah = false, bosGagalSelesai = false, sebelumBos = null, bosUlang = null;
   /* pelan jawapan (c = bilangan soalan dijawab, termasuk cubaan semula):
      0 salah->betul, 3 Petak Jawapan, 4 dua kali salah (nombor), 8 Petak Jawapan -> soalan serupa -> betul, lain betul.
      Peringkat misi pertama, cubaan pertama: bantu, bantu, betul -> mesti GAGAL dan dimulakan semula. */
@@ -151,8 +158,20 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false) 
     if (await page.$('#tindih:not([hidden]) #hgLagi')) break;
     if (await page.$('#tindih:not([hidden]) #hgUlang')) {
       const st = await page.evaluate(() => HG_UJI.keadaan());
-      lulus(st.lap === misiPertama, `peringkat ${st.lap + 1} gagal seperti dirancang (perlu ${2} betul)`);
+      lulus(st.lap === lapGagal || (gagalBos && st.lap === lapBos), `peringkat ${st.lap + 1} gagal seperti dirancang`);
+      if (gagalBos && st.lap === lapBos && !bosGagalSelesai) {
+        const modulCubaan1 = st.semua.filter((x) => x.lap === lapBos).map((x) => x.modul);
+        await page.click('#hgUlang'); gagalDiuji = true; bosGagalSelesai = true; rentetan = 0;
+        log.filter((x) => x.lap === st.lap && x.sah).forEach((x) => { x.sah = false; jangka -= x.mata; });
+        await page.waitForSelector('#tindih:not([hidden]) #hgLap:not([disabled])', { timeout: 30000 });
+        const st2 = await page.evaluate(() => HG_UJI.keadaan());
+        lulus(st2.skor === sebelumBos.skor && st2.pertama === sebelumBos.pertama && st2.cubaan === sebelumBos.cubaan + 1,
+          `bos gagal: skor ${st2.skor} = ${sebelumBos.skor}, betul pertama ${st2.pertama} = ${sebelumBos.pertama}, cubaan ${st2.cubaan}`);
+        bosUlang = { modulCubaan1 };
+        continue;
+      }
       log.filter((x) => x.lap === st.lap && x.sah).forEach((x) => { x.sah = false; jangka -= x.mata; });
+      rentetan = 0;                     // gagal peringkat memutuskan rentetan
       await page.click('#hgUlang'); gagalDiuji = true; continue;
     }
     if (await page.$('#tindih:not([hidden]) #hgLap')) { await page.waitForSelector('#tindih:not([hidden]) #hgLap:not([disabled])', { timeout: 30000 }); await page.click('#hgLap'); }
@@ -167,7 +186,14 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false) 
       const baharu = semua.filter((w) => !DIKETAHUI[w]);
       if (baharu.length) bmTinggal.push(`[${c}] "${baharu.join(', ')}" dalam: ${teks.replace(/\s+/g, ' ').slice(0, 160)}`);
     }
-    const q = st.q, dalamGagal = st.lap === misiPertama && st.cubaan === 0;
+    const q = st.q, dalamGagal = st.lap === lapGagal && st.cubaan === 0 && !gagalBos;
+    if (st.lap === lapBos) {
+      /* bingkai yang dipaparkan mesti bingkai soalan semasa */
+      const ok = await page.evaluate(() => { const w = HG_UJI.modul(); return !!w && !w.frameElement.hidden && [...document.querySelectorAll('#pentas iframe')].filter((f) => !f.hidden).length === 1; });
+      if (!ok) lulus(false, `bos soalan ${q + 1}: bingkai dipaparkan tidak sepadan`);
+      if (q === 0 && !sebelumBos && gagalBos) sebelumBos = { skor: st.skor, pertama: st.pertama, cubaan: st.cubaan };
+    }
+    const bosGagalKini = gagalBos && st.lap === lapBos && !bosGagalSelesai;
     let mod = c === 0 ? 'salah' : c === 3 ? 'bantu' : c === 4 ? 'salah2' : c === 8 ? 'bantuUlang' : 'betul';
     const nPilihan = await kiraPilihan(fr);
     /* peringkat gagal: soalan 1 dan 2 tidak dikira (Petak Jawapan, atau salah lalu betul bagi soalan dua pilihan), soalan 3 betul */
@@ -175,6 +201,12 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false) 
     /* soalan dua pilihan: salah kemudian betul mesti 0 mata (sekali bagi setiap main) */
     if (nPilihan === 2) duaDilihat = true;
     if (nPilihan === 2 && !duaDiuji && mod === 'betul' && !dalamGagal) { mod = 'salah'; duaDiuji = true; }
+    /* bos: soalan pertama salah lalu betul; main gagalBos: cubaan pertama q0 dan q1 Petak Jawapan (2/4 < 3) */
+    if (st.lap === lapBos) {
+      bosDilihat = true;
+      if (bosGagalKini) mod = q < 2 ? 'bantu' : 'betul';
+      else if (q === 0 && mod === 'betul') { mod = 'salah'; bosSalah = true; }
+    }
     const hasil = await jawab(fr, mod);
     jenisDilihat.add(hasil);
     await fr.waitForSelector('section.hg-on .hg-teruskan:not(.hidden)', { timeout: 5000 });
@@ -193,10 +225,18 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false) 
   await page.waitForSelector('#hgLagi', { timeout: 10000 });
   const akhir = await page.evaluate((kk) => ({ st: HG_UJI.keadaan(), simpan: localStorage.getItem(kk) }), kunciSimpan);
   const simpan = JSON.parse(akhir.simpan || '{}');
-  const modulUnik = new Set(ps.map((p) => p.modul)).size;
+  const modulUnik = new Set(ps.filter((p) => !p.bos).map((p) => p.modul)).size;
+  if (lapBos >= 0) lulus(bosDilihat && bosSalah, 'bos dicapai, satu jawapan salah, kemudian tamat');
+  if (gagalBos) {
+    const modulCubaan2 = akhir.st.hasil.filter((x) => x.lap === lapBos).map((x) => x.modul);
+    const beza = !bosUlang || modulCubaan2.join() !== bosUlang.modulCubaan1.join();
+    lulus(bosGagalSelesai && beza, `bos gagal lalu cuba semula dengan SP lain: cubaan 1 modul ${bosUlang && bosUlang.modulCubaan1.join(',')}, cubaan 2 modul ${modulCubaan2.join(',')}`);
+  }
   lulus(akhir.st.hasil.length === N, `main hingga tamat: ${akhir.st.hasil.length}/${N} soalan sah (${c} dijawab)`);
   if (wajibDuaGerbang) lulus(duaGerbang, 'gerbang: soalan dua pilihan salah lalu betul tidak dikira untuk lulus peringkat');
-  if (misiPertama >= 0) lulus(gagalDiuji, 'gerbang peringkat: gagal, kemudian cuba semula dengan soalan baharu' + (duaGerbang ? ' (termasuk dua pilihan salah lalu betul: tidak dikira)' : ''));
+  if (lapGagal >= 0) lulus(gagalDiuji, 'gerbang peringkat: gagal, kemudian cuba semula dengan soalan baharu' + (duaGerbang ? ' (termasuk dua pilihan salah lalu betul: tidak dikira)' : ''));
+  const sah = akhir.st.hasil, betulPertama = sah.filter((x) => x.hasil === 'pertama').length;
+  lulus(akhir.st.rentetanMaks <= betulPertama, `rentetan terpanjang ${akhir.st.rentetanMaks} <= betul cubaan pertama yang sah ${betulPertama}`);
   lulus(simpan.akhir && simpan.akhir.skor === jangka, `skor ${simpan.akhir && simpan.akhir.skor} = jangkaan ${jangka}`);
   if (duaDilihat) lulus(duaDiuji, 'soalan dua pilihan: salah lalu betul diberi 0 mata');
   lulus(jenisDilihat.has('nombor') || jenisDilihat.has('pilihan'), 'jenis soalan dilihat: ' + [...jenisDilihat].join(', '));
@@ -277,8 +317,11 @@ ujiInvarian();
 for (let i = 1; i <= ULANG; i++) { await mainSekali('ms', i); }
 await mainSekali('en', 1);
 /* bab dengan Misi Berperingkat: pastikan soalan ke-2 peringkat pertama ialah penjana dua pilihan (kursor 1 bagi Bab 3, modul 7) */
-const GERBANG_DUA = { 3: { 7: 1 } };
+const HG_BAB_ADA_BOS = { 1: true };
+const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 } };
 if (GERBANG_DUA[BAB]) await mainSekali('ms', 'gerbang', { rot: GERBANG_DUA[BAB] }, true);
+/* bab dengan bos: bos gagal pada cubaan pertama, kemudian cuba semula */
+if (HG_BAB_ADA_BOS[BAB]) await mainSekali('ms', 'bos-gagal', null, false, true);
 await ujiSkrin();
 await ujiButang();
 await br.close();

@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 17 Dis 2026
-- Status: **Fasa 2: Bab 2 digabungkan (PR #1). Bab 3 siap, PR menunggu semakan.** Bab seterusnya (Bab 1) bermula selepas PR Bab 3 digabungkan. Lihat bahagian 8 dan 9.
+- Status: **Fasa 2: Bab 2 (PR #1) dan Bab 3 (PR #2) digabungkan. Pembaikan EN Bab 3 (PR #4) digabungkan. Bab 1 siap (dibina semula di atas main), PR menunggu semakan.** Bab seterusnya (Bab 4) bermula selepas PR Bab 1 digabungkan. Lihat bahagian 8 hingga 11.
 
 ---
 
@@ -33,9 +33,9 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 
 | Bab | Tajuk | Modul (SP) | Misi | Penjana soalan | Modul ulang kaji | Permainan |
 |---|---|---|---|---|---|---|
-| 1 | Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah | 8 (1.1.1–1.1.8) | 24 | 52 | Siap | Belum |
+| 1 | Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah | 8 (1.1.1–1.1.8) | 24 | 52 | Siap | Siap, PR menunggu semakan |
 | 2 | Asas Nombor | 4 (2.1.1–2.1.4) | 15 | 27 | Siap | Siap (PR #1 digabungkan) |
-| 3 | Penaakulan Logik | 12 (3.1.1–3.2.6) | 36 | 78 | Siap | Siap, PR menunggu semakan |
+| 3 | Penaakulan Logik | 12 (3.1.1–3.2.6) | 36 | 78 | Siap | Siap (PR #2 digabungkan) |
 | 4 | Operasi Set | 9 (4.1.1–4.3.3) | 28 | 52 | Siap | Belum |
 | 5 | Rangkaian dalam Teori Graf | 5 (5.1.1–5.1.5) | 19 | 35 | Siap | Belum |
 | 6 | Ketaksamaan Linear dalam Dua Pemboleh Ubah | 7 (6.1.1–6.2.4) | 22 | 46 | Siap | Belum |
@@ -139,8 +139,8 @@ Cara permainan berfungsi:
 | # | Cawangan | Isi | Status |
 |---|---|---|---|
 | 1 | `permainan/t4-bab02` | PROGRESS.md + enjin + skrip binaan + ujian + shell + butang Mod Permainan + `sw.js` + Bab 2 | Digabungkan (PR #1) |
-| 2 | `permainan/t4-bab03` | Mahkamah Logik (menguji Kad Pantas dan teks EN yang banyak) | PR menunggu semakan |
-| 3 | `permainan/t4-bab01` | Pendakian Parabola | Belum |
+| 2 | `permainan/t4-bab03` | Mahkamah Logik (menguji Kad Pantas dan teks EN yang banyak) | Digabungkan (PR #2) |
+| 3 | `permainan/t4-bab01-v2` | Pendakian Parabola | PR menunggu semakan |
 | 4 | `permainan/t4-bab04` | Lorek Venn (penjana baharu, contoh kepada guru dahulu) | Belum |
 | 5 | `permainan/t4-bab05` | Peta Rangkaian | Belum |
 | 6 | `permainan/t4-bab06` | Kawal Rantau | Belum |
@@ -199,7 +199,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 3 (PR dibuka), 1, 4, 5, 6, 7, 8, 9, 10
+- [ ] PR 2–10: Bab 3 (digabungkan), 1 (PR dibuka), 4, 5, 6, 7, 8, 9, 10
 - [ ] PR 11: Cabaran Campuran
 
 ### Ralat diketahui
@@ -263,7 +263,7 @@ Selesai. Lihat bahagian 9 (Bab 3).
 
 ## 9. Status Fasa 2: T4 Bab 3 (17 Dis 2026)
 
-Cawangan `permainan/t4-bab03` (daripada main selepas PR #1). **Siap, PR ke main menunggu semakan guru.**
+Cawangan `permainan/t4-bab03` (daripada main selepas PR #1). **Siap, digabungkan ke main (PR #2, 17 Dis 2026).**
 
 ### Apa yang dibina
 - `bab/bab03.js`: **Mahkamah Logik** (⚖️).
@@ -315,20 +315,78 @@ Cawangan `permainan/t4-bab03` (daripada main selepas PR #1). **Siap, PR ke main 
   - "(deduktif)" / "(induktif)" dalam "The following sentences form an argument (deduktif)." (SP 3.2.1);
   - pilihan dan penyelesaian "Sah" (Valid) (SP 3.2.2).
   - Juga tatabahasa EN janggal (bukan BM): "Some a prime number are even numbers", "All multiples of 4 is a multiple of 8".
-  Tidak dibaiki kerana modul siap tidak diubah tanpa arahan guru. Disenaraikan dalam `uji/diketahui.json`.
+  Pada masa itu tidak dibaiki kerana modul siap tidak diubah tanpa arahan guru. **Kemudian dibaiki atas arahan guru (PR #4,
+  bahagian 11).**
 - Belum diuji pada telefon sebenar.
 
 ### Langkah seterusnya
-1. Guru menyemak PR Bab 3 (main di telefon), termasuk peraturan dua pilihan = 0 mata, dan menggabungkannya.
-2. Guru memutuskan sama ada sisa terjemahan modul Bab 3 dibaiki (PR berasingan yang mengubah `index.html`).
-3. Selepas digabungkan: cawangan `permainan/t4-bab01` (Pendakian Parabola, Misi Berperingkat 8 peringkat + bos).
+1. Selesai: PR #2 digabungkan. Peraturan dua pilihan = 0 mata kekal (digabungkan bersama PR).
+2. Selesai: sisa terjemahan modul Bab 3 dibaiki atas arahan guru (PR #4, lihat bahagian 11).
 
 ---
 
-## Pembaikan terjemahan EN modul Bab 3 (17 Dis 2026)
+## 10. Status Fasa 2: T4 Bab 1 (17 Dis 2026)
+
+Cawangan `permainan/t4-bab01-v2` (dibina semula di atas main selepas PR #4; menggantikan PR #3 yang dibuka daripada
+`permainan/t4-bab01`). **Siap, PR ke main menunggu semakan guru.**
+
+### Apa yang dibina
+- `bab/bab01.js`: **Pendakian Parabola** (🧗), mod Misi Berperingkat sahaja.
+  - 8 peringkat menurut tertib SP 1.1.1 hingga 1.1.8, 3 soalan setiap peringkat, lulus 2 (tanpa Petak Jawapan; soalan dua
+    pilihan hanya dikira jika betul pada cubaan pertama).
+  - **Bos "Cabaran Puncak"** (🚩): 4 soalan daripada 4 SP berlainan (bergilir merentas main), **penjana Cabaran modul
+    sahaja**, guna bingkai modul yang sudah dimuat (tiada muatan baharu). Lulus **3 daripada 4**. Kursor bos berasingan
+    (`rotBos`, `rotBosG`), jadi giliran soalan peringkat biasa tidak terjejas.
+- `enjin.js`: sokongan pusingan bos (bingkai berbilang dalam satu pusingan, `P.M` ditetapkan bagi setiap soalan),
+  syarat lulus bagi setiap pusingan (`lulus`), label "Fasa 2" hanya dipaparkan jika bab ada lebih daripada satu fasa,
+  rentetan diputuskan apabila peringkat gagal dan rentetan terpanjang tidak mengira cubaan yang dibatalkan.
+  **Kesan pada bab yang sudah digabungkan:** peraturan rentetan ini juga terpakai pada Bab 3 (Misi Berperingkat). Label
+  "Fasa 2" dalam Bab 3 tidak berubah (Bab 3 ada dua fasa). Bab 2 tidak terjejas.
+- `bina.mjs`: `BAB = [1, 2, 3]`, `sw.js` VERSI `t4-pwa-15-permainan` (selepas PR #4 yang menggunakan 14). `index.html` tidak berubah.
+- `uji/uji.mjs`: peringkat yang sengaja digagalkan ditetapkan bagi setiap bab (modul 7 bagi Bab 1 dan Bab 3), laluan bos
+  (satu salah), semakan rentetan terpanjang, kata BM Bab 1.
+
+### Liputan soalan
+- 52 penjana (modul 1 hingga 8: 6, 7, 7, 7, 7, 6, 6, 6) didaftarkan. 3 setiap main: **3 kali main** meliputi semuanya
+  (cuba semula peringkat menggunakan penjana seterusnya; bos menggunakan kursor sendiri).
+- Perbezaan dengan modul asal (kekal dalam modul sahaja):
+  - Tangga langkah berpandu dalam 6 misi: 1.1.1 M2 (nilai a, b dan c), 1.1.3 M1 (titik maksimum/minimum dan paksi
+    simetri), 1.1.4 M1 (bina fungsi kuadratik daripada situasi), 1.1.6 M1 (kaedah pemfaktoran), 1.1.7 M1 (melakar graf),
+    1.1.8 M1 (penyelesaian masalah). Konsep yang sama diuji melalui penjana Cabaran SP yang sama, tanpa langkah berpandu.
+  - **Kemahiran melakar graf (1.1.7 M1) tidak dilatih dalam permainan.** Permainan hanya memadankan lakaran dengan fungsi
+    dan bertanya pintasan/koordinat.
+  - Penjelajah interaktif (gelangsar a, b, c dalam 1.1.3; graf dalam 1.1.2 dan 1.1.5) dan kad tip modul.
+
+### Keputusan ujian
+- `uji.mjs 1 2`: 2 kali main BM + 1 EN + 1 main gerbang (kursor modul 7 = 4: soalan dua pilihan dalam peringkat yang
+  digagalkan), 28/28 soalan sah setiap main. Diuji: salah lalu betul, dua pilihan (0 mata), dua kali salah (nombor),
+  Petak Jawapan, Petak Jawapan lalu soalan serupa, peringkat 7 gagal lalu cuba semula, bos dengan satu salah, betul
+  cubaan pertama. Skor = jangkaan; rentetan terpanjang ≤ betul cubaan pertama.
+- Main khas **bos gagal**: cubaan pertama bos 2/4 (dua Petak Jawapan) → gagal → cuba semula. Disahkan: skor dan betul
+  cubaan pertama kembali kepada nilai sebelum bos, cubaan bertambah, cubaan semula menggunakan SP lain, bingkai yang
+  dipaparkan sentiasa bingkai soalan semasa, main tamat dengan 28 soalan sah. Ralat konsol 0, internet disekat.
+- Soalan bergraf pada 320 px (rajah anak panah 1.1.2, graf 1.1.5, pilihan lakaran 1.1.7): tiada tatal ke tepi, tiada
+  SVG keluar skrin; tangkapan skrin disemak.
+- Imbasan EN setiap penjana Bab 1 (10 sampel, 520 soalan, termasuk label SVG): **tiada sisa BM**.
+- Regresi selepas perubahan enjin: `uji.mjs 3 3` (Bab 3, termasuk main gerbang) dan `uji.mjs 2 2` (Bab 2): semua LULUS.
+- Selepas dibina semula di atas main (termasuk PR #4): `uji.mjs 2 2`, `uji.mjs 3 3` dan `uji.mjs 1 2` (BM dan EN): semua LULUS.
+  Bab 3 EN kini tiada sisa BM (senarai DIKETAHUI kosong).
+
+### Ralat / perkara diketahui
+- Belum diuji pada telefon sebenar.
+- Saiz dan syarat bos (4 soalan, lulus 3) dipilih oleh Claude: untuk semakan guru.
+
+### Langkah seterusnya
+1. Guru menyemak PR Bab 1 dan menggabungkannya.
+2. Selepas digabungkan: Bab 4 (Lorek Venn). **Penjana rantau baharu**: contoh soalan dan jawapan dihantar kepada guru
+   untuk disahkan SEBELUM PR (keputusan guru 10).
+
+---
+
+## 11. Pembaikan terjemahan EN modul Bab 3 (17 Dis 2026)
 
 Cawangan `modul/t4-bab03-terjemahan-en` (daripada main). Atas arahan guru: "baiki perkataan BM yang tertinggal".
-**Siap, PR ke main menunggu semakan guru.**
+**Digabungkan ke main (PR #4, 17 Dis 2026).**
 
 - Hanya kamus terjemahan `hapt-src` dalam `index.html` diubah (bab 3). Kod modul dan versi BM tidak berubah
   (tampalan hanya digunakan apabila bahasa EN).
@@ -340,5 +398,5 @@ Cawangan `modul/t4-bab03-terjemahan-en` (daripada main). Atas arahan guru: "baik
 - Ujian: `uji/diketahui.json` dikosongkan; invarian membenarkan perubahan kamus `hapt-src` sahaja.
   - Imbasan EN 720 soalan Bab 3 (semua penjana): tiada sisa BM. Modul sebenar dalam `index.html` (modul 1, 2, 5,
     7, 8; 4 sampel setiap satu): tiada sisa. `uji.mjs 3 2` dan `uji.mjs 2 2`: semua LULUS.
-- Bertindih dengan PR Bab 1 pada fail jana (`permainan.html`, `sw.js`, `bina.mjs` SW_VERSI). PR yang digabungkan
-  kedua akan dibina semula oleh Claude selepas yang pertama digabungkan.
+- Bertindih dengan PR #3 (Bab 1) pada fail jana. Selepas PR #4 digabungkan, Bab 1 dibina semula di atas main dalam
+  cawangan `permainan/t4-bab01-v2` (lihat bahagian 10).
