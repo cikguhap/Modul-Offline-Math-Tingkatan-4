@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 17 Dis 2026
-- Status: **Fasa 2: Bab 2 (PR #1) dan Bab 3 (PR #2) digabungkan. Pembaikan EN Bab 3 (PR #4) digabungkan. Bab 1 siap (dibina semula di atas main), PR menunggu semakan.** Bab seterusnya (Bab 4) bermula selepas PR Bab 1 digabungkan. Lihat bahagian 8 hingga 11.
+- Status: **Fasa 2: Bab 2 (PR #1), Bab 3 (PR #2), pembaikan EN Bab 3 (PR #4) dan Bab 1 (PR #5) digabungkan.** Bab 4 (Lorek Venn): contoh soalan dihantar kepada guru, **menunggu pengesahan sebelum pembinaan**. Lihat bahagian 8 hingga 12.
 
 ---
 
@@ -33,10 +33,10 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 
 | Bab | Tajuk | Modul (SP) | Misi | Penjana soalan | Modul ulang kaji | Permainan |
 |---|---|---|---|---|---|---|
-| 1 | Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah | 8 (1.1.1–1.1.8) | 24 | 52 | Siap | Siap, PR menunggu semakan |
+| 1 | Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah | 8 (1.1.1–1.1.8) | 24 | 52 | Siap | Siap (PR #5 digabungkan) |
 | 2 | Asas Nombor | 4 (2.1.1–2.1.4) | 15 | 27 | Siap | Siap (PR #1 digabungkan) |
 | 3 | Penaakulan Logik | 12 (3.1.1–3.2.6) | 36 | 78 | Siap | Siap (PR #2 digabungkan) |
-| 4 | Operasi Set | 9 (4.1.1–4.3.3) | 28 | 52 | Siap | Belum |
+| 4 | Operasi Set | 9 (4.1.1–4.3.3) | 28 | 52 | Siap | Contoh soalan menunggu pengesahan guru |
 | 5 | Rangkaian dalam Teori Graf | 5 (5.1.1–5.1.5) | 19 | 35 | Siap | Belum |
 | 6 | Ketaksamaan Linear dalam Dua Pemboleh Ubah | 7 (6.1.1–6.2.4) | 22 | 46 | Siap | Belum |
 | 7 | Graf Gerakan | 7 (7.1.1–7.2.4) | 23 | 45 | Siap | Belum |
@@ -140,8 +140,8 @@ Cara permainan berfungsi:
 |---|---|---|---|
 | 1 | `permainan/t4-bab02` | PROGRESS.md + enjin + skrip binaan + ujian + shell + butang Mod Permainan + `sw.js` + Bab 2 | Digabungkan (PR #1) |
 | 2 | `permainan/t4-bab03` | Mahkamah Logik (menguji Kad Pantas dan teks EN yang banyak) | Digabungkan (PR #2) |
-| 3 | `permainan/t4-bab01-v2` | Pendakian Parabola | PR menunggu semakan |
-| 4 | `permainan/t4-bab04` | Lorek Venn (penjana baharu, contoh kepada guru dahulu) | Belum |
+| 3 | `permainan/t4-bab01-v2` | Pendakian Parabola | Digabungkan (PR #5; PR #3 ditutup, digantikan) |
+| 4 | `permainan/t4-bab04` | Lorek Venn (penjana baharu, contoh kepada guru dahulu) | Contoh dihantar, menunggu pengesahan (cawangan belum dibuat) |
 | 5 | `permainan/t4-bab05` | Peta Rangkaian | Belum |
 | 6 | `permainan/t4-bab06` | Kawal Rantau | Belum |
 | 7 | `permainan/t4-bab07` | Perlumbaan Perjalanan | Belum |
@@ -199,7 +199,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 3 (digabungkan), 1 (PR dibuka), 4, 5, 6, 7, 8, 9, 10
+- [ ] PR 2–10: Bab 3 (#2), pembaikan EN Bab 3 (#4) dan Bab 1 (#5) digabungkan; 4 (contoh menunggu pengesahan), 5, 6, 7, 8, 9, 10
 - [ ] PR 11: Cabaran Campuran
 
 ### Ralat diketahui
@@ -328,7 +328,7 @@ Cawangan `permainan/t4-bab03` (daripada main selepas PR #1). **Siap, digabungkan
 ## 10. Status Fasa 2: T4 Bab 1 (17 Dis 2026)
 
 Cawangan `permainan/t4-bab01-v2` (dibina semula di atas main selepas PR #4; menggantikan PR #3 yang dibuka daripada
-`permainan/t4-bab01`). **Siap, PR ke main menunggu semakan guru.**
+`permainan/t4-bab01`). **Siap, digabungkan ke main (PR #5, 17 Dis 2026). PR #3 ditutup tanpa digabungkan.**
 
 ### Apa yang dibina
 - `bab/bab01.js`: **Pendakian Parabola** (🧗), mod Misi Berperingkat sahaja.
@@ -377,7 +377,7 @@ Cawangan `permainan/t4-bab01-v2` (dibina semula di atas main selepas PR #4; meng
 - Saiz dan syarat bos (4 soalan, lulus 3) dipilih oleh Claude: untuk semakan guru.
 
 ### Langkah seterusnya
-1. Guru menyemak PR Bab 1 dan menggabungkannya.
+1. Selesai: PR #5 digabungkan.
 2. Selepas digabungkan: Bab 4 (Lorek Venn). **Penjana rantau baharu**: contoh soalan dan jawapan dihantar kepada guru
    untuk disahkan SEBELUM PR (keputusan guru 10).
 
@@ -400,3 +400,24 @@ Cawangan `modul/t4-bab03-terjemahan-en` (daripada main). Atas arahan guru: "baik
     7, 8; 4 sampel setiap satu): tiada sisa. `uji.mjs 3 2` dan `uji.mjs 2 2`: semua LULUS.
 - Bertindih dengan PR #3 (Bab 1) pada fail jana. Selepas PR #4 digabungkan, Bab 1 dibina semula di atas main dalam
   cawangan `permainan/t4-bab01-v2` (lihat bahagian 10).
+
+---
+
+## 12. Status semasa (17 Dis 2026, selepas PR #5)
+
+- main = `1e9e487` (Merge PR #5). Permainan T4: Bab 1, 2 dan 3. `sw.js` VERSI `t4-pwa-15-permainan`.
+- Ujian penuh pada main (BM dan EN, 320/360/390 px, internet disekat), semua LULUS, ralat konsol 0:
+  - `uji.mjs 1 2`: 79 semakan (termasuk main gerbang dan bos gagal).
+  - `uji.mjs 2 2`: 43 semakan.
+  - `uji.mjs 3 3`: 72 semakan (EN tanpa sisa BM selepas PR #4).
+
+### Bab 4 (Lorek Venn): menunggu pengesahan guru
+- **Permainan belum dibina.** Contoh soalan dan jawapan, jenis soalan baharu (ketik rantau Venn) dan cadangan bentuk
+  permainan dihantar kepada guru dalam fail berasingan `bab4_contoh_soalan.md` (di luar repo, tidak di-commit).
+- Penemuan: modul Bab 4 sudah ada alat lorek interaktif sendiri (`K.vshade`, misi "Lorek ..." dalam SP 4.1.1, 4.1.2,
+  4.2.1, 4.2.2, 4.3.1, 4.3.2) dengan penyemak `K.vregions`. Jenis soalan baharu dalam permainan ialah alat itu sebagai
+  satu soalan permainan. Ungkapan dan jawapan diambil daripada kumpulan ungkapan modul sendiri (tiada kandungan baharu).
+
+### Langkah seterusnya
+1. Guru mengesahkan (atau membetulkan) contoh dalam `bab4_contoh_soalan.md` dan menjawab soalan dalam bahagian akhirnya.
+2. Selepas disahkan: cawangan `permainan/t4-bab04` daripada main, bina, uji, PR.
