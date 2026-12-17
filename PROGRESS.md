@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 17 Dis 2026
-- Status: **Fasa 1 diluluskan. Fasa 2 (perintis Bab 2) seterusnya.**
+- Status: **Fasa 2 (perintis Bab 2) SEPARUH JALAN.** Commit WIP tempatan; belum ditolak, belum ada PR. Lihat bahagian 8.
 
 ---
 
@@ -34,7 +34,7 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | Bab | Tajuk | Modul (SP) | Misi | Penjana soalan | Modul ulang kaji | Permainan |
 |---|---|---|---|---|---|---|
 | 1 | Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah | 8 (1.1.1–1.1.8) | 24 | 52 | Siap | Belum |
-| 2 | Asas Nombor | 4 (2.1.1–2.1.4) | 15 | 27 | Siap | Belum (perintis) |
+| 2 | Asas Nombor | 4 (2.1.1–2.1.4) | 15 | 27 | Siap | Separuh jalan (WIP) |
 | 3 | Penaakulan Logik | 12 (3.1.1–3.2.6) | 36 | 78 | Siap | Belum |
 | 4 | Operasi Set | 9 (4.1.1–4.3.3) | 28 | 52 | Siap | Belum |
 | 5 | Rangkaian dalam Teori Graf | 5 (5.1.1–5.1.5) | 19 | 35 | Siap | Belum |
@@ -138,7 +138,7 @@ Cara permainan berfungsi:
 
 | # | Cawangan | Isi | Status |
 |---|---|---|---|
-| 1 | `permainan/t4-bab02` | PROGRESS.md + enjin + skrip binaan + ujian + shell + butang Mod Permainan + `sw.js` + Bab 2 | Seterusnya |
+| 1 | `permainan/t4-bab02` | PROGRESS.md + enjin + skrip binaan + ujian + shell + butang Mod Permainan + `sw.js` + Bab 2 | Separuh jalan (WIP) |
 | 2 | `permainan/t4-bab03` | Mahkamah Logik (menguji Kad Pantas dan teks EN yang banyak) | Belum |
 | 3 | `permainan/t4-bab01` | Pendakian Parabola | Belum |
 | 4 | `permainan/t4-bab04` | Lorek Venn (penjana baharu, contoh kepada guru dahulu) | Belum |
@@ -172,6 +172,20 @@ Setiap cawangan dibuat daripada `main` selepas PR sebelumnya digabungkan oleh gu
 
 ---
 
+## Templat arahan bab (diselaraskan dengan keputusan Fasa 1)
+
+```
+Bab: Tingkatan 4, Bab [N] - [tajuk bab]
+Cawangan: permainan/t4-bab[NN], dicipta daripada main selepas PR sebelumnya digabungkan
+Jenis permainan: [jenis dalam bahagian 3 PROGRESS.md ini]
+Fail sasaran: permainan.html (fail tunggal bagi seluruh T4, bab ini ditambah sebagai bahagian baharu)
+```
+
+Bahagian lain templat kekal. Satu-satunya perubahan yang dibenarkan pada `index.html` ialah butang
+Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait demi bait.
+
+---
+
 ## 7. Senarai tugasan
 
 ### Fasa 1
@@ -190,3 +204,48 @@ Setiap cawangan dibuat daripada `main` selepas PR sebelumnya digabungkan oleh gu
 
 ### Ralat diketahui
 - Tiada lagi (belum ada kod permainan).
+
+---
+
+## 8. Status Fasa 2: T4 Bab 2 (WIP, 17 Dis 2026)
+
+Cawangan `permainan/t4-bab02`. Commit "WIP: Fasa 2 (belum siap)" tempatan sahaja (guru akan push).
+
+### Sudah siap
+- `alat/permainan/bina.mjs`: jana `permainan.html` daripada `index.html` (blok bab 2, 9 blok `hx-*`, kamus `hapt-src` bab 2 + kit,
+  kod HAPT/HAPT_SRC/HAPT_RETRY disalin melalui penanda yang mesti wujud tepat sekali), tambah butang dalam `index.html`,
+  kemas kini `sw.js` (VERSI `t4-pwa-11-permainan`, `./permainan.html` dalam WAJIB). Arahan: `node alat/permainan/bina.mjs`.
+- `alat/permainan/jambatan.js`: dalam modul; daftar penjana (cangkuk U.challenge dan K.quiz), papar satu soalan dalam panel misi
+  asalnya guna U.choice/U.num modul (bantuan, Petak Jawapan, penyemak kekal), lapor salah/dibantu/betul.
+- `alat/permainan/enjin.js`, `shell.html`, `bab/bab02.js`: peta bab, Tetapan (BM/EN, pemasa lalai mati, bunyi, padam skor),
+  Perlumbaan Penukar Asas (4 pusingan = 4 SP, 3 soalan setiap pusingan, penjana bergilir merentas main), skor, rentetan,
+  trek perahu, keputusan, simpanan `T4-G-B02`.
+- `permainan.html` dijana (352 KB). `index.html` = main + satu blok butang sahaja (disahkan, abaikan CRLF).
+- `alat/permainan/uji/uji.mjs` (Node + Playwright + Edge, Playwright di luar repo melalui `HG_PW`).
+
+### Keputusan ujian setakat ini (larian terakhir terganggu, belum lengkap)
+- LULUS: invarian `index.html`; ujian paparan 320/360/390 px (sekurang-kurangnya ralat konsol 0 pada 390 px dilihat).
+- Larian awal: 4 soalan pertama Bab 2 (salah lalu betul, betul, betul, Petak Jawapan) berjalan seperti dijangka.
+- Keputusan penuh main BM dan EN dalam larian terakhir TIDAK disemak (output dipotong). Mesti dijalankan semula.
+- GAGAL/terganggu: ujian butang dalam `index.html` (versi butang lama). Butang kini terapung, tetapi belum diuji semula.
+
+### Separuh jalan
+- Butang **🎮 Mod Permainan** dalam `index.html`: kini butang terapung kanan bawah peta pulau (48 px, disembunyikan semasa
+  bab dibuka). Butang dalam bar atas DITOLAK kerana menolak ☰ Menu keluar skrin pada 320/360 px.
+  **Masalah diketahui:** pada 320 px butang terapung bertindih dengan cip "Pulau 0/10". Pembetulan dirancang (belum dibuat):
+  label pendek "🎮 Main" / "🎮 Play" pada skrin ≤ 420 px.
+
+### Ralat / perkara diketahui
+- Laluan "Tunjukkan penyelesaian" tidak berlaku dalam T4: lapisan bantuan membuang butang itu dan menggantikannya dengan
+  Petak Jawapan. Selepas Petak Jawapan, kawalan soalan ditutup (reka bentuk modul T4), jadi permainan papar "Teruskan"
+  dan rekod soalan sebagai "dibantu" (0 mata).
+- Lapisan `T4_LAYER` (rupa modul v5) tidak dipakai dalam permainan; soalan dipaparkan dengan gaya asal modul.
+- Ikon bunyi bar atas bertindih dengan logo pada 320 px: wujud sebelum perubahan ini (bukan regresi).
+
+### Langkah seterusnya (tepat)
+1. Dalam `alat/permainan/bina.mjs`, tukar label butang terapung kepada label pendek pada ≤ 420 px; `node alat/permainan/bina.mjs`.
+2. Semak tiada tindihan dengan cip "Pulau 0/10" pada 320/360/390 px (tangkapan skrin).
+3. Jalankan ujian penuh: `HG_PW=<folder playwright-core> node alat/permainan/uji/uji.mjs 2 3` dan simpan output penuh.
+4. Baiki apa-apa yang gagal (termasuk teks BM tertinggal dalam EN).
+5. Senaraikan perbezaan modul asal lawan permainan (tangga langkah, penjelajah, kad rahsia kekal dalam modul) dalam PR.
+6. Kemas kini PROGRESS.md (Bab 2 selesai), commit, push, buka PR ke main.

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<script src="pengawal.js" data-bilik="matematik-t4"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2545">
+<title>Mod Permainan · Matematik Tingkatan 4</title>
+<!-- DIJANA oleh alat/permainan/bina.mjs. Jangan sunting fail ini secara manual. Versi /*@VERSI@*/ -->
+<style>
+:root{--laut:#0b2545;--laut2:#13315c;--teal:#0c8181;--emas:#e0b252;--emas2:#f4d58d;--putih:#fff;--kabur:#c9d6ea;--hijau:#1f9d55;--merah:#c53030;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0b2545 0%,#134074 60%,#0c8181 100%);color:var(--putih);-webkit-tap-highlight-color:transparent}
+button,a.btn{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 16px;font-weight:700}
+.btn-emas{background:var(--emas);color:#1b1405}
+.btn-emas:active{filter:brightness(.92)}
+.btn-hantu{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--emas2);outline-offset:2px}
+[hidden]{display:none!important}
+.skrin{min-height:100%}
+
+/* ---------- Peta (menu) ---------- */
+#menu{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+.atas{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.atas h1{font-size:22px;margin:6px 0;flex:1 1 220px}
+.pengenalan{color:var(--kabur);font-size:15px;line-height:1.5;margin:4px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.kad{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px}
+.kad.aktif{background:linear-gradient(135deg,#1d4e89,#0c8181);border-color:var(--emas)}
+.kad .no{font-size:13px;color:var(--emas2);font-weight:700;letter-spacing:.02em}
+.kad h2{font-size:17px;margin:0;line-height:1.3}
+.kad .jenis{font-size:14px;color:#e8f0ff}
+.kad .status{font-size:13px;color:var(--kabur)}
+.kad button{margin-top:auto}
+.kad.tutup{opacity:.62}
+.nota{font-size:13px;color:var(--kabur);margin-top:18px;line-height:1.5}
+
+/* ---------- Permainan ---------- */
+#main{display:flex;flex-direction:column;height:100%}
+.hud{display:flex;align-items:center;gap:6px;padding:6px 8px;background:rgba(0,0,0,.25);flex:0 0 auto}
+.hud .tajuk{flex:1;font-weight:700;font-size:15px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pil{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 10px;font-weight:700;font-size:15px;white-space:nowrap}
+.pil.panas{background:#d9480f}
+.trek{position:relative;height:62px;margin:6px 10px 4px;flex:0 0 auto}
+.laut{position:absolute;left:0;right:0;top:26px;height:10px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 10px,transparent 10px 18px)}
+.titik{position:absolute;top:24px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#355c8a;border:2px solid #9fb8d8}
+.titik.ok{background:var(--hijau);border-color:#b7f0cf}
+.titik.lewat{background:#d69e2e;border-color:#f6e05e}
+.titik.bantu{background:#805ad5;border-color:#d6bcfa}
+.pulau{position:absolute;top:0;margin-left:-14px;font-size:22px;line-height:1}
+.pulau small{display:block;font-size:11px;color:var(--emas2);text-align:center;font-weight:700}
+.bot{position:absolute;top:14px;margin-left:-16px;font-size:30px;line-height:1;transition:left .6s ease;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.calm .bot{transition:none}
+#pentas{flex:1 1 auto;position:relative;background:#f6f8fc;border-radius:16px 16px 0 0;overflow:hidden;min-height:200px}
+#pentas iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#f6f8fc}
+.tindih{position:fixed;inset:0;z-index:20;background:rgba(6,18,38,.82);display:grid;place-items:center;padding:16px}
+.panel{background:#fff;color:#14213d;border-radius:20px;max-width:440px;width:100%;padding:22px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.panel h2{margin:4px 0 8px;font-size:22px}
+.panel p{margin:6px 0;line-height:1.5;color:#334155}
+.panel .besar{font-size:44px;line-height:1.1}
+.panel .bintang{font-size:34px;letter-spacing:4px;margin:6px 0}
+.panel .baris{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.panel table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;text-align:left}
+.panel td{padding:6px 4px;border-bottom:1px solid #e2e8f0}
+.panel td:last-child{text-align:right;font-weight:700}
+#roti{position:fixed;left:50%;top:118px;transform:translateX(-50%);z-index:15;background:#14213d;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .25s}
+#roti.on{opacity:1}
+#roti.baik{background:var(--hijau)}#roti.buruk{background:var(--merah)}#roti.bantu{background:#6b46c1}
+dialog{border:0;border-radius:20px;padding:0;max-width:420px;width:calc(100% - 24px)}
+dialog::backdrop{background:rgba(6,18,38,.7)}
+.tetapan{padding:20px;color:#14213d}
+.tetapan h2{margin:0 0 12px}
+.baris-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e2e8f0}
+.baris-t div{font-size:15px}.baris-t small{display:block;color:#64748b;font-size:13px}
+.suis{min-width:84px;background:#e2e8f0;color:#14213d}
+.suis[aria-pressed="true"]{background:var(--teal);color:#fff}
+.lang button{min-width:56px;background:#e2e8f0;color:#14213d}
+.lang button[aria-pressed="true"]{background:var(--laut);color:#fff}
+.btn-bahaya{background:#fde8e8;color:var(--merah)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:380px){.hud .tajuk{font-size:13px}.pil{padding:5px 8px;font-size:14px}.atas h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div id="menu" class="skrin">
+  <div class="atas">
+    <a class="btn btn-hantu" href="index.html" id="keModul"></a>
+    <button type="button" class="btn-hantu" id="bukaTetapan"></button>
+  </div>
+  <h1 id="tajukMenu"></h1>
+  <p class="pengenalan" id="pengenalan"></p>
+  <div class="grid" id="grid"></div>
+  <p class="nota" id="nota"></p>
+</div>
+
+<div id="main" class="skrin" hidden>
+  <div class="hud">
+    <button type="button" class="btn-hantu" id="keluar"></button>
+    <div class="tajuk" id="hudTajuk"></div>
+    <span class="pil" id="hudSkor">⭐ 0</span>
+    <span class="pil" id="hudRentetan">🔥 0</span>
+    <span class="pil" id="hudMasa" hidden>⏱ 0:00</span>
+  </div>
+  <div class="trek" id="trek" aria-hidden="true"></div>
+  <p class="sr" id="hudSr" aria-live="polite"></p>
+  <div id="pentas"></div>
+</div>
+
+<div class="tindih" id="tindih" hidden><div class="panel" id="tindihPanel" role="dialog" aria-modal="true"></div></div>
+<div id="roti" role="status"></div>
+
+<dialog id="dTetapan"><div class="tetapan">
+  <h2 id="tTajuk"></h2>
+  <div class="baris-t"><div><span id="tBahasa"></span><small id="tBahasaD"></small></div><div class="lang"><button type="button" data-lang="ms">BM</button> <button type="button" data-lang="en">EN</button></div></div>
+  <div class="baris-t"><div><span id="tPemasa"></span><small id="tPemasaD"></small></div><button type="button" class="suis" id="sPemasa"></button></div>
+  <div class="baris-t"><div><span id="tBunyi"></span><small id="tBunyiD"></small></div><button type="button" class="suis" id="sBunyi"></button></div>
+  <div class="baris-t"><div><span id="tPadam"></span><small id="tPadamD"></small></div><button type="button" class="btn-bahaya" id="sPadam"></button></div>
+  <div style="margin-top:16px;text-align:right"><button type="button" class="btn-emas" id="tTutup"></button></div>
+</div></dialog>
+
+<iframe id="pelancar" title="pelancar" hidden aria-hidden="true" tabindex="-1" style="display:none"></iframe>
+
+<!--@BLOK@-->
+
+<script>
+/* ===== Penterjemah modul (disalin daripada index.html oleh bina.mjs) ===== */
+var $=function(id){return document.getElementById(id)};
+var lang=(function(){ try{ return localStorage.getItem('modulT4-lang')==='en'?'en':'ms' }catch(e){ return 'ms' } })();
+var cur=-1;
+var SRC={}; try{ SRC=JSON.parse($('hapt-src').textContent) }catch(e){}
+function chapNo(c){ var m=/(\d+)\s*$/.exec(String(c)); return m?String(parseInt(m[1],10)):'' }
+/*@PENTERJEMAH@*/
+function unesc(t){ return t.split('<⁢').join('<') }
+var SH={}; function shared(id){ if(!(id in SH)){ var e=$('hx-'+id); SH[id]=e?unesc(e.textContent):'' } return SH[id] }
+window.HAPX=function(t){ return String(t).replace(/⁣([a-z0-9]+)⁣/g,function(a,id){ return shared(id) }) };
+</script>
+<script>
+/* ===== Konfigurasi bab ===== */
+window.HG_BAB={};
+/*@BAB@*/
+</script>
+<script>
+/* ===== Enjin permainan ===== */
+/*@ENJIN@*/
+</script>
+</body>
+</html>
