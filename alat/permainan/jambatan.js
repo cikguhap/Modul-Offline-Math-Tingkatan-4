@@ -16,7 +16,12 @@
     'html.hg section.hg-on{display:block!important;margin:0!important}' +
     'html.hg body{padding-bottom:260px}' +
     '.hg-teruskan{width:100%;min-height:52px;margin-top:14px;font-size:18px}' +
-    '.hg-stage .qcard{margin-top:0}';
+    '.hg-stage .qcard{margin-top:0}' +
+    /* Kad Pantas (html.hg-kad): rupa kad keputusan; soalan tetap dipaparkan oleh U.choice modul */
+    'html.hg-kad .hg-stage .qcard{border:3px solid #c9a227;box-shadow:0 8px 0 #e9d9a0,0 14px 24px #0002}' +
+    'html.hg-kad .hg-stage .opts>button{min-height:60px;font-size:1.08em}' +
+    'html.hg-kad .hg-stage .opts:has(>button:nth-child(2):last-child){display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
+    'html.hg-kad .hg-stage .opts:has(>button:nth-child(2):last-child)>button{margin:0;text-align:center;justify-content:center}';
   (doc.head || doc.documentElement).appendChild(gaya);
 
   var KOLAM = window.__HG || [];
@@ -57,6 +62,7 @@
 
   function tanya(i, cb, label, warisan) {
     label = label || {};
+    doc.documentElement.classList.toggle('hg-kad', label.gaya === 'kad');
     var e = SENARAI[i];
     if (!e) throw new Error('penjana tiada: ' + i);
     var Q = e.gen();
@@ -101,7 +107,8 @@
       if (sol) sol.classList.remove('hidden');
       teruskan.classList.remove('hidden');
       var didedah = !st.okDipanggil;          // "Tunjukkan penyelesaian" tanpa menjawab
-      cb({ jenis: 'betul', pertama: !!pertama && !st.dibantu && st.salah === 0 && !didedah, dibantu: st.dibantu, didedah: didedah });
+      cb({ jenis: 'betul', pertama: !!pertama && !st.dibantu && st.salah === 0 && !didedah, dibantu: st.dibantu, didedah: didedah,
+        pilihan: jenis === 'choice' ? (spec.opts || []).length : 0 });
       setTimeout(function () { try { teruskan.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (x) { } }, 80);
     }
     if (jenis === 'choice') { spec.onRight = betul; Uref.choice(pegang, spec); }

@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 17 Dis 2026
-- Status: **Fasa 2: Bab 2 siap, menunggu semakan PR.** Bab seterusnya (Bab 3) bermula selepas PR Bab 2 digabungkan. Lihat bahagian 8.
+- Status: **Fasa 2: Bab 2 digabungkan (PR #1). Bab 3 siap, PR menunggu semakan.** Bab seterusnya (Bab 1) bermula selepas PR Bab 3 digabungkan. Lihat bahagian 8 dan 9.
 
 ---
 
@@ -34,8 +34,8 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | Bab | Tajuk | Modul (SP) | Misi | Penjana soalan | Modul ulang kaji | Permainan |
 |---|---|---|---|---|---|---|
 | 1 | Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah | 8 (1.1.1–1.1.8) | 24 | 52 | Siap | Belum |
-| 2 | Asas Nombor | 4 (2.1.1–2.1.4) | 15 | 27 | Siap | Siap, PR menunggu semakan |
-| 3 | Penaakulan Logik | 12 (3.1.1–3.2.6) | 36 | 78 | Siap | Belum |
+| 2 | Asas Nombor | 4 (2.1.1–2.1.4) | 15 | 27 | Siap | Siap (PR #1 digabungkan) |
+| 3 | Penaakulan Logik | 12 (3.1.1–3.2.6) | 36 | 78 | Siap | Siap, PR menunggu semakan |
 | 4 | Operasi Set | 9 (4.1.1–4.3.3) | 28 | 52 | Siap | Belum |
 | 5 | Rangkaian dalam Teori Graf | 5 (5.1.1–5.1.5) | 19 | 35 | Siap | Belum |
 | 6 | Ketaksamaan Linear dalam Dua Pemboleh Ubah | 7 (6.1.1–6.2.4) | 22 | 46 | Siap | Belum |
@@ -138,8 +138,8 @@ Cara permainan berfungsi:
 
 | # | Cawangan | Isi | Status |
 |---|---|---|---|
-| 1 | `permainan/t4-bab02` | PROGRESS.md + enjin + skrip binaan + ujian + shell + butang Mod Permainan + `sw.js` + Bab 2 | PR menunggu semakan |
-| 2 | `permainan/t4-bab03` | Mahkamah Logik (menguji Kad Pantas dan teks EN yang banyak) | Belum |
+| 1 | `permainan/t4-bab02` | PROGRESS.md + enjin + skrip binaan + ujian + shell + butang Mod Permainan + `sw.js` + Bab 2 | Digabungkan (PR #1) |
+| 2 | `permainan/t4-bab03` | Mahkamah Logik (menguji Kad Pantas dan teks EN yang banyak) | PR menunggu semakan |
 | 3 | `permainan/t4-bab01` | Pendakian Parabola | Belum |
 | 4 | `permainan/t4-bab04` | Lorek Venn (penjana baharu, contoh kepada guru dahulu) | Belum |
 | 5 | `permainan/t4-bab05` | Peta Rangkaian | Belum |
@@ -198,8 +198,8 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 - [x] Pasang GitHub CLI
 
 ### Fasa 2 dan seterusnya
-- [ ] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 3, 1, 4, 5, 6, 7, 8, 9, 10
+- [x] PR 1 `permainan/t4-bab02`
+- [ ] PR 2–10: Bab 3 (PR dibuka), 1, 4, 5, 6, 7, 8, 9, 10
 - [ ] PR 11: Cabaran Campuran
 
 ### Ralat diketahui
@@ -209,7 +209,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ## 8. Status Fasa 2: T4 Bab 2 (17 Dis 2026)
 
-Cawangan `permainan/t4-bab02`. **Siap, PR ke main menunggu semakan guru.**
+Cawangan `permainan/t4-bab02`. **Siap, digabungkan ke main (PR #1, 17 Dis 2026).**
 
 ### Apa yang dibina
 - `alat/permainan/bina.mjs`: jana `permainan.html` daripada `index.html` (blok bab 2, 9 daripada 31 blok `hx-*`, kamus
@@ -257,6 +257,68 @@ Cawangan `permainan/t4-bab02`. **Siap, PR ke main menunggu semakan guru.**
 - Belum diuji pada telefon sebenar dan dengan Service Worker berdaftar melalui GitHub Pages (ujian guna `file://`).
 
 ### Langkah seterusnya
-1. Guru menyemak PR Bab 2 (main di telefon) dan menggabungkannya.
-2. Selepas digabungkan: cawangan baharu `permainan/t4-bab03` daripada main (Mahkamah Logik), tambah `3` dalam `BAB`
-   dalam `bina.mjs` dan fail `bab/bab03.js`, mod Kad Pantas + Misi.
+Selesai. Lihat bahagian 9 (Bab 3).
+
+---
+
+## 9. Status Fasa 2: T4 Bab 3 (17 Dis 2026)
+
+Cawangan `permainan/t4-bab03` (daripada main selepas PR #1). **Siap, PR ke main menunggu semakan guru.**
+
+### Apa yang dibina
+- `bab/bab03.js`: **Mahkamah Logik** (⚖️).
+  - **Fasa 1 Kad Pantas**: SP 3.1.1 hingga 3.1.6, 2 kad setiap SP (12 kad). Soalan dipaparkan sebagai kad; soalan dua
+    pilihan (Benar/Palsu) dipaparkan sebagai dua butang besar bersebelahan.
+  - **Fasa 2 Misi Berperingkat**: SP 3.2.1 hingga 3.2.5, 5 peringkat, 3 soalan setiap peringkat. Peringkat lulus jika
+    sekurang-kurangnya 2 soalan dijawab betul tanpa Petak Jawapan. Soalan dua pilihan hanya dikira jika betul pada cubaan
+    pertama (jika tidak, menekan kedua-dua butang sentiasa membuka peringkat). Jika gagal: keputusan cubaan itu dibatalkan
+    (mata, betul pertama, titik trek) dan peringkat dimulakan semula dengan soalan baharu, atau murid boleh ke modul.
+  - Kod SP dan nama modul diambil daripada pelancar bab dalam `index.html` (tidak ditaip semula; EN ikut kamus modul).
+- `enjin.js` (dikongsi): mod umum pusingan `kad` / `misi` / `pusingan` (Bab 2), bilangan soalan bagi setiap pusingan,
+  teks khusus bab (`teks.mula`, `teks.tamat`), trek padat untuk banyak pusingan dengan garis sempadan fasa, baris
+  "Peringkat diulang" dalam keputusan, panel tindih boleh ditatal (keputusan 11 SP pada 320 px).
+- **Peraturan mata baharu (untuk semakan guru):** soalan **dua pilihan**, betul selepas salah = **0 mata** (sebelum ini +4),
+  kerana selepas satu salah jawapan betul sudah pasti. Peraturan ini juga terpakai pada Bab 2 (soalan dua pilihan sahaja).
+- `jambatan.js`: rupa kad (CSS sahaja), bilangan pilihan dihantar kepada enjin. Soalan tetap dipaparkan oleh U.choice/U.num modul.
+- `bina.mjs`: `BAB = [2, 3]`, `sw.js` VERSI `t4-pwa-12-permainan` (telefon yang memasang PWA menerima `permainan.html` baharu).
+  `index.html` tidak berubah dalam PR ini.
+- `uji/uji.mjs` diumumkan untuk semua bab: kunci simpanan dan bilangan modul daripada konfigurasi, laluan gagal peringkat,
+  peraturan dua pilihan, kata BM Bab 3, teks diambil nod demi nod. `uji/diketahui.json`: sisa terjemahan modul asal.
+- `HG_UJI.muatModul(bab, modul)`: muat satu modul terus (untuk imbasan terjemahan setiap penjana).
+
+### Liputan soalan
+- 72 penjana (modul 1 hingga 11) didaftarkan. Kad Pantas: 7, 7, 7, 6, 6, 7 penjana, 2 setiap main: **4 kali main**
+  meliputi semuanya. Misi: 7, 6, 7, 6, 6 penjana, 3 setiap main: 3 kali main (cuba semula peringkat menggunakan penjana seterusnya).
+- Perbezaan dengan modul asal (kekal dalam modul sahaja):
+  - **SP 3.2.6 (modul 12, Penyelesaian masalah, 6 penjana jawapan nombor)**: tidak dimasukkan, seperti dalam pelan.
+  - Tangga langkah berpandu dalam 5 misi: 3.1.4 M1 (implikasi), 3.1.5 M1 (akas, songsangan, kontrapositif), 3.2.2 M1
+    (sah dan munasabah), 3.2.4 M1 (hujah induktif kuat atau lemah), 3.2.5 M1 (kesimpulan daripada pola nombor).
+    Konsep yang sama diuji melalui penjana Cabaran SP yang sama, tanpa langkah berpandu.
+  - Kad tip modul dan penjelajah.
+
+### Keputusan ujian (semua LULUS)
+- `uji.mjs 3 3`: 3 kali main BM + 1 EN, 27/27 soalan sah (30 dijawab). Diuji: salah lalu betul, dua pilihan salah lalu
+  betul (0 mata), dua kali salah (nombor), Petak Jawapan, Petak Jawapan lalu soalan serupa (kekal dibantu), **peringkat
+  gagal lalu cuba semula** (mata dibatalkan), betul cubaan pertama. Satu main tambahan dengan kursor modul 7 = 1 memastikan
+  soalan dua pilihan "salah lalu betul" tidak dikira untuk gerbang peringkat. Skor = jangkaan. Ralat konsol 0, internet disekat.
+- 320/360/390 px: tiada tatal mendatar, butang ≥ 44 px. Tangkapan skrin disemak (kad, kad dua pilihan, fasa, gagal, keputusan).
+- Regresi `uji.mjs 2 3` (Bab 2): LULUS.
+- Imbasan EN setiap penjana (10 sampel setiap penjana, 720 soalan Bab 3; 162 soalan Bab 2): tiada ralat.
+
+### Ralat / perkara diketahui
+- **Sisa terjemahan EN dalam modul asal Bab 3.** Disahkan dengan membuka `index.html` sendiri dalam EN (Playwright, modul 1, 2, 5, 7, 8):
+  teks yang sama dipaparkan oleh modul. Kamus `hapt-src` ada entri seperti "Akas" → "Converse", tetapi entri itu tidak
+  terpakai pada teks yang dijana oleh penjana soalan:
+  - "poligon" dalam "All poligon have ..." (SP 3.1.1, 3.1.2);
+  - "akas / songsangan / kontrapositif" dalam "Determine the truth value of the akas below" dan pilihan "Akas / Songsangan /
+    Kontrapositif" (SP 3.1.5);
+  - "(deduktif)" / "(induktif)" dalam "The following sentences form an argument (deduktif)." (SP 3.2.1);
+  - pilihan dan penyelesaian "Sah" (Valid) (SP 3.2.2).
+  - Juga tatabahasa EN janggal (bukan BM): "Some a prime number are even numbers", "All multiples of 4 is a multiple of 8".
+  Tidak dibaiki kerana modul siap tidak diubah tanpa arahan guru. Disenaraikan dalam `uji/diketahui.json`.
+- Belum diuji pada telefon sebenar.
+
+### Langkah seterusnya
+1. Guru menyemak PR Bab 3 (main di telefon), termasuk peraturan dua pilihan = 0 mata, dan menggabungkannya.
+2. Guru memutuskan sama ada sisa terjemahan modul Bab 3 dibaiki (PR berasingan yang mengubah `index.html`).
+3. Selepas digabungkan: cawangan `permainan/t4-bab01` (Pendakian Parabola, Misi Berperingkat 8 peringkat + bos).
