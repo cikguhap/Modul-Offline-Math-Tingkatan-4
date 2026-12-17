@@ -1,15 +1,3 @@
 {
-  "3": {
-    "poligon": "SP 3.1.1, 3.1.2: 'All poligon have ...' (sepatutnya 'polygons')",
-    "akas": "SP 3.1.5: 'Determine the truth value of the akas below' (converse)",
-    "songsangan": "SP 3.1.5: 'the songsangan below' (inverse)",
-    "kontrapositif": "SP 3.1.5: 'the kontrapositif below' (contrapositive)",
-    "Akas": "SP 3.1.5: pilihan jawapan 'Akas' (Converse)",
-    "Songsangan": "SP 3.1.5: pilihan jawapan 'Songsangan' (Inverse)",
-    "Kontrapositif": "SP 3.1.5: pilihan jawapan 'Kontrapositif' (Contrapositive)",
-    "deduktif": "SP 3.2.1: 'form an argument (deduktif)' (deductive)",
-    "induktif": "SP 3.2.1: 'form an argument (induktif)' (inductive)",
-    "Sah": "SP 3.2.2: pilihan dan penyelesaian 'Sah' (Valid)"
-  },
-  "_nota": "Sisa terjemahan EN yang SUDAH WUJUD dalam modul asal. Disahkan 17 Dis 2026 dengan membuka index.html sendiri dalam EN: teks sama. Permainan memaparkan soalan modul seadanya. Ujian melaporkannya sebagai DIKETAHUI, bukan GAGAL. Buang entri selepas modul dibaiki (dengan arahan guru)."
+  "_nota": "Sisa terjemahan EN yang SUDAH WUJUD dalam modul asal, mengikut bab: { \"N\": { \"kata\": \"penjelasan\" } }. Ujian melaporkannya sebagai DIKETAHUI, bukan GAGAL. Sisa Bab 3 (poligon, akas, songsangan, kontrapositif, deduktif, induktif, Sah) dibaiki dalam kamus hapt-src index.html atas arahan guru (17 Dis 2026), jadi senarai kini kosong."
 }

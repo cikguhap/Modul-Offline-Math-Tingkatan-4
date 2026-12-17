@@ -322,3 +322,23 @@ Cawangan `permainan/t4-bab03` (daripada main selepas PR #1). **Siap, PR ke main 
 1. Guru menyemak PR Bab 3 (main di telefon), termasuk peraturan dua pilihan = 0 mata, dan menggabungkannya.
 2. Guru memutuskan sama ada sisa terjemahan modul Bab 3 dibaiki (PR berasingan yang mengubah `index.html`).
 3. Selepas digabungkan: cawangan `permainan/t4-bab01` (Pendakian Parabola, Misi Berperingkat 8 peringkat + bos).
+
+---
+
+## Pembaikan terjemahan EN modul Bab 3 (17 Dis 2026)
+
+Cawangan `modul/t4-bab03-terjemahan-en` (daripada main). Atas arahan guru: "baiki perkataan BM yang tertinggal".
+**Siap, PR ke main menunggu semakan guru.**
+
+- Hanya kamus terjemahan `hapt-src` dalam `index.html` diubah (bab 3). Kod modul dan versi BM tidak berubah
+  (tampalan hanya digunakan apabila bahasa EN).
+  - Kamus: "Sah" → "Valid", "poligon" → "polygons".
+  - Tampalan templat kod: `(ded ? 'deduktif' : 'induktif')` → deductive/inductive; `FNAME` (akas, songsangan,
+    kontrapositif, implikasi asal) → converse, inverse, contrapositive, the original implication. Pilihan jawapan
+    "Converse / Inverse / Contrapositive" terhasil daripada FNAME yang sama.
+- `sw.js` VERSI `t4-pwa-14-permainan`; `permainan.html` dibina semula (kamus yang sama).
+- Ujian: `uji/diketahui.json` dikosongkan; invarian membenarkan perubahan kamus `hapt-src` sahaja.
+  - Imbasan EN 720 soalan Bab 3 (semua penjana): tiada sisa BM. Modul sebenar dalam `index.html` (modul 1, 2, 5,
+    7, 8; 4 sampel setiap satu): tiada sisa. `uji.mjs 3 2` dan `uji.mjs 2 2`: semua LULUS.
+- Bertindih dengan PR Bab 1 pada fail jana (`permainan.html`, `sw.js`, `bina.mjs` SW_VERSI). PR yang digabungkan
+  kedua akan dibina semula oleh Claude selepas yang pertama digabungkan.

@@ -266,7 +266,11 @@ function ujiInvarian() {
   const lama = execSync('git show main:index.html', { cwd: ROOT, maxBuffer: 1e9 }).toString('utf8').replace(/\r\n/g, '\n').replace(jalur, '');
   const baru = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
   const tanpa = baru.replace(jalur, '');
-  lulus(tanpa === lama, 'index.html = main kecuali jalur butang (blok bab tidak berubah)');
+  /* kamus terjemahan (hapt-src) boleh dibaiki atas arahan guru; selain itu index.html mesti sama dengan main */
+  const kamus = /<script type="application\/json" id="hapt-src">[\s\S]*?<\/script>/;
+  const kamusBerubah = (tanpa.match(kamus) || [''])[0] !== (lama.match(kamus) || [''])[0];
+  lulus(tanpa.replace(kamus, '') === lama.replace(kamus, ''), 'index.html = main kecuali jalur butang dan kamus hapt-src (blok bab tidak berubah)');
+  if (kamusBerubah) console.log('  NOTA: kamus hapt-src berbeza daripada main (pembaikan terjemahan)');
 }
 
 ujiInvarian();
