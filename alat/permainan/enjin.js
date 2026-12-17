@@ -24,7 +24,17 @@
       soalan: function (a, b) { return 'Soalan ' + a + ' / ' + b; },
       mula: 'Mula ›', mulaPerlumbaan: 'Mula perlumbaan ›', memuat: 'Memuatkan soalan…',
       introPusingan: function (n) { return n + ' soalan. Jawab dengan betul pada cubaan pertama untuk mata penuh dan rentetan 🔥.'; },
-      peraturan: 'Peraturan: betul pada cubaan pertama +10 mata. Rentetan 3 atau lebih: bonus +5. Betul selepas cubaan salah: +4. Selepas Petak Jawapan: tiada mata.',
+      peraturan: 'Peraturan: betul pada cubaan pertama +10 mata. Rentetan 3 atau lebih: bonus +5. Betul selepas cubaan salah: +4 (soalan dua pilihan: 0). Selepas Petak Jawapan: tiada mata.',
+      tamatUmum: 'Permainan tamat!', mulaUmum: 'Mula ›',
+      kadPantas: function (a, b) { return 'Kad Pantas ' + a + ' / ' + b; },
+      peringkat: function (a, b) { return 'Peringkat ' + a + ' / ' + b; },
+      jalurSP: function (sp, nama) { return 'SP ' + sp + ': ' + nama; },
+      fasaKad: 'Fasa 1 · Kad Pantas', fasaKadD: function (n) { return n + ' kad untuk setiap SP. Buat keputusan dengan cepat dan tepat.'; },
+      fasaMisi: 'Fasa 2 · Misi Berperingkat',
+      fasaMisiD: function (n, l) { return 'Setiap peringkat ada ' + n + ' soalan. Jawab betul sekurang-kurangnya ' + l + ' soalan tanpa Petak Jawapan untuk membuka peringkat seterusnya. Soalan dua pilihan hanya dikira jika betul pada cubaan pertama.'; },
+      gagal: 'Peringkat belum lulus', gagalD: function (a, n, l) { return 'Betul ' + a + ' daripada ' + n + '. Perlu ' + l + '. Cuba soalan baharu bagi peringkat ini, atau ulang kaji modulnya dahulu.'; },
+      cubaSemula: 'Cuba semula peringkat ›', diulang: 'Peringkat diulang', lulusP: '🔓 Peringkat lulus!', peringkatLulus: 'Peringkat lulus',
+      rLewat0: '✅ Betul (soalan dua pilihan: tiada mata selepas salah)',
       teruskan: 'Teruskan ›', penyelesaian: 'Penyelesaian', tunjuk: 'Tunjukkan penyelesaian',
       rBetul: function (m) { return '✅ Betul! +' + m; }, rBonus: function (m, r) { return '🔥 Rentetan ' + r + '! +' + m; },
       rLewat: function (m) { return '✅ Betul +' + m; }, rSalah: '❌ Cuba lagi. Rentetan terputus.',
@@ -48,7 +58,17 @@
       soalan: function (a, b) { return 'Question ' + a + ' / ' + b; },
       mula: 'Start ›', mulaPerlumbaan: 'Start the race ›', memuat: 'Loading questions…',
       introPusingan: function (n) { return n + ' questions. Answer correctly on the first try for full points and a 🔥 streak.'; },
-      peraturan: 'Rules: correct on the first try +10 points. Streak of 3 or more: +5 bonus. Correct after a wrong try: +4. After the Answer Box: no points.',
+      peraturan: 'Rules: correct on the first try +10 points. Streak of 3 or more: +5 bonus. Correct after a wrong try: +4 (two-option questions: 0). After the Answer Box: no points.',
+      tamatUmum: 'Game finished!', mulaUmum: 'Start ›',
+      kadPantas: function (a, b) { return 'Quick Cards ' + a + ' / ' + b; },
+      peringkat: function (a, b) { return 'Level ' + a + ' / ' + b; },
+      jalurSP: function (sp, nama) { return 'LS ' + sp + ': ' + nama; },
+      fasaKad: 'Phase 1 · Quick Cards', fasaKadD: function (n) { return n + ' cards for each learning standard. Decide quickly and accurately.'; },
+      fasaMisi: 'Phase 2 · Level Missions',
+      fasaMisiD: function (n, l) { return 'Each level has ' + n + ' questions. Answer at least ' + l + ' correctly without the Answer Box to unlock the next level. Two-option questions count only if correct on the first try.'; },
+      gagal: 'Level not passed yet', gagalD: function (a, n, l) { return a + ' of ' + n + ' correct. You need ' + l + '. Try new questions for this level, or revise its module first.'; },
+      cubaSemula: 'Retry the level ›', diulang: 'Levels retried', lulusP: '🔓 Level passed!', peringkatLulus: 'Level passed',
+      rLewat0: '✅ Correct (two-option question: no points after a wrong try)',
       teruskan: 'Continue ›', penyelesaian: 'Solution', tunjuk: 'Show the solution',
       rBetul: function (m) { return '✅ Correct! +' + m; }, rBonus: function (m, r) { return '🔥 Streak ' + r + '! +' + m; },
       rLewat: function (m) { return '✅ Correct +' + m; }, rSalah: '❌ Try again. Streak broken.',
@@ -63,6 +83,9 @@
     }
   };
   function t(k) { return TEKS[lang][k]; }
+  /* teks khusus bab (cfg.teks.kunci = {ms, en}), jika tiada guna lalai */
+  function tb(cfg, k, lalai) { return cfg && cfg.teks && cfg.teks[k] ? cfg.teks[k][lang] : lalai; }
+  function bil(lp, cfg) { return lp.soalan || cfg.soalan; }
   function bintangTeks(b) { var s = ''; for (var i = 0; i < 3; i++) s += i < b ? '⭐' : '☆'; return s; }
   function sGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function sSet(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
@@ -200,7 +223,7 @@
       var src = L.decorateModule(L.decodeModule(m.b64), { key: kunci(n) + '-modul' + i });
       src = pasangCangkuk(src);
       var f = document.createElement('iframe');
-      f.title = t('perlumbaan');
+      f.title = P && P.cfg ? P.cfg.tajuk[lang] : t('perlumbaan');
       f.hidden = true;
       $('pentas').appendChild(f);
       menunggu.push({ win: function () { return f.contentWindow; }, ok: function (w) {
@@ -213,11 +236,15 @@
   }
 
   /* ---------- Trek ---------- */
-  function lukisTrek(cfg) {
-    var N = cfg.pusingan.length * cfg.soalan, tr = $('trek'), h = '<div class="laut"></div>';
-    for (var k = 0; k < N; k++) h += '<span class="titik" id="titik' + k + '" style="left:' + xTrek(k + 1, N) + '%"></span>';
-    cfg.pusingan.forEach(function (p, j) { h += '<span class="pulau" style="left:' + xTrek((j + 1) * cfg.soalan, N) + '%">' + p.pulau + '<small>' + p.sp + '</small></span>'; });
-    h += '<span class="bot" id="bot" style="left:' + xTrek(0, N) + '%">' + cfg.ikon + '</span>';
+  function lukisTrek() {
+    var ps = P.ps, N = P.N, tr = $('trek'), h = '<div class="laut"></div>', k = 0;
+    tr.classList.toggle('padat', ps.length > 6);
+    ps.forEach(function (p, j) {
+      if (j > 0 && p.jenis !== ps[j - 1].jenis) h += '<span class="fasa" style="left:' + xTrek(k + 0.5, N) + '%"></span>';
+      for (var q = 0; q < p.n; q++, k++) h += '<span class="titik" id="titik' + k + '" style="left:' + xTrek(k + 1, N) + '%"></span>';
+      h += '<span class="pulau" style="left:' + xTrek(k, N) + '%">' + p.pulau + '<small>' + esc(p.sp) + '</small></span>';
+    });
+    h += '<span class="bot" id="bot" style="left:' + xTrek(P.k, N) + '%">' + P.cfg.ikon + '</span>';
     tr.innerHTML = h;
   }
   function xTrek(k, N) { return (3 + k / N * 92).toFixed(2); }
@@ -235,14 +262,16 @@
   function mulaBab(n) {
     var cfg = window.HG_BAB[n];
     cur = n - 1;
-    P = { n: n, cfg: cfg, skor: 0, rentetan: 0, rentetanMaks: 0, pertama: 0, N: cfg.pusingan.length * cfg.soalan, k: 0,
+    P = { n: n, cfg: cfg, skor: 0, rentetan: 0, rentetanMaks: 0, pertama: 0, k: 0,
       lap: 0, hasil: [], pemasa: pemasaHidup(), mulaMasa: 0, frames: [], d: simpanan(n), sah: true };
+    /* pusingan: sp dan nama diambil daripada pelancar bab jika tidak ditulis dalam konfigurasi */
+    P.ps = cfg.pusingan.map(function (lp) { return { modul: lp.modul, jenis: lp.jenis || 'pusingan', pulau: lp.pulau, sp: lp.sp || '', nama: lp.nama || null, n: bil(lp, cfg) }; });
+    P.N = P.ps.reduce(function (a, p) { return a + p.n; }, 0);
     $('menu').hidden = true; $('main').hidden = false;
     $('keluar').textContent = t('keluar'); $('keluar').setAttribute('aria-label', t('keluarAria'));
     $('hudTajuk').textContent = cfg.ikon + ' ' + cfg.tajuk[lang];
     $('hudMasa').hidden = !P.pemasa;
-    lukisTrek(cfg); hud();
-    var lp = cfg.pusingan[0];
+    lukisTrek(); hud();
     tindih('<div class="besar">' + cfg.ikon + '</div><h2>' + esc(cfg.tajuk[lang]) + '</h2><p>' + esc(cfg.ringkas[lang]) + '</p><p><small>' + esc(t('peraturan')) + '</small></p>',
       [{ teks: t('memuat'), id: 'hgMula', klik: function () { } }]);
     var btn = $('hgMula'); btn.disabled = true;
@@ -250,9 +279,15 @@
     muatPelancar(n).then(function (L) {
       if (P !== sesi) return;
       P.L = L;
+      P.ps.forEach(function (p) {
+        var m = L.modules[p.modul - 1] || {};
+        if (!p.sp) p.sp = String(m.sp || '').replace(/^SP\s*/i, '');
+        if (!p.nama) p.nama = { ms: m.title || '', en: m.title || '' };
+      });
+      lukisTrek();
       return sediaPusingan(0).then(function () {
         if (P !== sesi) return;
-        btn.disabled = false; btn.textContent = t('mulaPerlumbaan');
+        btn.disabled = false; btn.textContent = tb(cfg, 'mula', cfg.mod === 'perlumbaan' ? t('mulaPerlumbaan') : t('mulaUmum'));
         btn.onclick = function () { P.mulaMasa = Date.now(); if (P.pemasa) P.jam = setInterval(hud, 1000); mulaPusingan(0); };
         btn.focus();
       });
@@ -264,35 +299,45 @@
   }
   /* muat modul pusingan j (dan simpan dalam P.frames) */
   function sediaPusingan(j) {
-    var lp = P.cfg.pusingan[j];
+    var lp = P.ps[j];
     if (!lp) return Promise.resolve(null);
     if (P.frames[j]) return P.frames[j];
-    var sesi = P;
     P.frames[j] = muatModul(P.L, P.n, lp.modul).then(function (M) {
-      if (P !== sesi) return M;
-      /* pilih soalan: bergilir merentas semua penjana modul */
-      var senarai = M.win.HG.senarai(), nn = senarai.length;
-      var rot = P.d.rot || (P.d.rot = {}), c = rot[lp.modul] || 0, pilih = [];
-      for (var q = 0; q < P.cfg.soalan; q++) pilih.push((c + q) % nn);
-      rot[lp.modul] = (c + P.cfg.soalan) % nn;
-      simpan(P.n, P.d);
-      M.pilih = pilih; M.jumlahPenjana = nn;
+      M.jumlahPenjana = M.win.HG.senarai().length;
       return M;
     });
     return P.frames[j];
   }
+  /* pilih soalan: bergilir merentas semua penjana modul (kursor disimpan antara main) */
+  function pilihSoalan(M, lp) {
+    var nn = M.jumlahPenjana, rot = P.d.rot || (P.d.rot = {}), c = rot[lp.modul] || 0, pilih = [];
+    for (var q = 0; q < lp.n; q++) pilih.push((c + q) % nn);
+    rot[lp.modul] = (c + lp.n) % nn;
+    simpan(P.n, P.d);
+    return pilih;
+  }
+  function tajukPusingan(lp, j) {
+    var sama = P.ps.filter(function (x) { return x.jenis === lp.jenis; }), ke = sama.indexOf(lp) + 1;
+    if (lp.jenis === 'kad') return t('kadPantas')(ke, sama.length);
+    if (lp.jenis === 'misi') return t('peringkat')(ke, sama.length);
+    return t('pusingan')(j + 1, P.ps.length);
+  }
   function mulaPusingan(j) {
-    var lp = P.cfg.pusingan[j], sesi = P;
+    var lp = P.ps[j], sesi = P, cfg = P.cfg;
     P.lap = j;
-    tindih('<div class="besar">' + lp.pulau + '</div><h2>' + esc(t('pusingan')(j + 1, P.cfg.pusingan.length)) + '</h2><p><b>' +
-      esc(t('jalur')(j + 1, lp.sp, lp.nama[lang])) + '</b></p><p>' + esc(t('introPusingan')(P.cfg.soalan)) + '</p>',
+    var fasaBaru = j === 0 || P.ps[j - 1].jenis !== lp.jenis, fasa = '';
+    if (fasaBaru && lp.jenis === 'kad') fasa = '<p class="fasa-t"><b>' + esc(t('fasaKad')) + '</b><br>' + esc(t('fasaKadD')(lp.n)) + '</p>';
+    if (fasaBaru && lp.jenis === 'misi') fasa = '<p class="fasa-t"><b>' + esc(t('fasaMisi')) + '</b><br>' + esc(t('fasaMisiD')(lp.n, cfg.lulus || 2)) + '</p>';
+    var jalur = lp.jenis === 'pusingan' ? t('jalur')(j + 1, lp.sp, lp.nama[lang]) : t('jalurSP')(lp.sp, lp.nama[lang]);
+    tindih('<div class="besar">' + lp.pulau + '</div>' + fasa + '<h2>' + esc(tajukPusingan(lp, j)) + '</h2><p><b>' +
+      esc(jalur) + '</b></p><p>' + esc(t('introPusingan')(lp.n)) + '</p>',
       [{ teks: t('memuat'), id: 'hgLap', klik: function () { } }]);
     var b = $('hgLap'); b.disabled = true;
     sediaPusingan(j).then(function (M) {
       if (P !== sesi) return;
       sediaPusingan(j + 1);                  /* pramuat pusingan seterusnya */
       b.disabled = false; b.textContent = t('mula'); b.focus();
-      b.onclick = function () { tutupTindih(); P.M = M; P.q = 0; tunjukModul(M); tanya(); };
+      b.onclick = function () { tutupTindih(); P.M = M; P.q = 0; M.pilih = pilihSoalan(M, lp); P.mulaK = P.k; tunjukModul(M); tanya(); };
     }).catch(gagalMuat);
   }
   function tunjukModul(M) {
@@ -301,7 +346,7 @@
   }
   function tanya() {
     var M = P.M, sesi = P, idx = M.pilih[P.q];
-    var rek = { lap: P.lap, penjana: idx, salah: 0, hasil: null };
+    var rek = { lap: P.lap, penjana: idx, salah: 0, hasil: null, sah: true };
     P.hasil.push(rek);
     $('hudSr').textContent = t('soalan')(P.k + 1, P.N);
     M.win.HG.tanya(idx, function (ev) {
@@ -310,10 +355,11 @@
       else if (ev.jenis === 'dibantu') { P.rentetan = 0; hud(); }
       else if (ev.jenis === 'betul') selesaiSoalan(rek, ev);
       else if (ev.jenis === 'teruskan') seterusnya();
-    }, { teruskan: t('teruskan'), penyelesaian: t('penyelesaian'), tunjuk: t('tunjuk') });
+    }, { teruskan: t('teruskan'), penyelesaian: t('penyelesaian'), tunjuk: t('tunjuk'), gaya: P.ps[P.lap].jenis });
   }
   function selesaiSoalan(rek, ev) {
     var m = 0, kelas;
+    rek.pilihan = ev.pilihan || 0;
     if (ev.pertama) {
       P.rentetan++; P.pertama++;
       m = MATA.pertama + (P.rentetan >= 3 ? MATA.bonus : 0);
@@ -321,6 +367,7 @@
       roti(P.rentetan >= 3 ? t('rBonus')(m, P.rentetan) : t('rBetul')(m), 'baik');
     } else if (ev.dibantu) { P.rentetan = 0; rek.hasil = 'dibantu'; kelas = 'bantu'; roti(t('rBantu'), 'bantu'); }
     else if (ev.didedah) { P.rentetan = 0; rek.hasil = 'didedah'; kelas = 'bantu'; roti(t('rDedah'), 'bantu'); }
+    else if (ev.pilihan && ev.pilihan <= 2) { P.rentetan = 0; rek.hasil = 'lewat'; kelas = 'lewat'; roti(t('rLewat0'), 'baik'); }
     else { P.rentetan = 0; m = MATA.lewat; rek.hasil = 'lewat'; kelas = 'lewat'; roti(t('rLewat')(m), 'baik'); }
     P.skor += m; rek.mata = m;
     P.rentetanMaks = Math.max(P.rentetanMaks, P.rentetan);
@@ -331,14 +378,41 @@
   }
   function seterusnya() {
     P.q++;
-    if (P.q < P.cfg.soalan) { tanya(); return; }
-    if (P.lap + 1 < P.cfg.pusingan.length) { mulaPusingan(P.lap + 1); return; }
+    var lp = P.ps[P.lap];
+    if (P.q < lp.n) { tanya(); return; }
+    if (lp.jenis === 'misi') {
+      var j = P.lap, rek = P.hasil.filter(function (x) { return x.lap === j && x.sah; });
+      /* dikira: betul cubaan pertama, atau betul selepas salah kecuali soalan dua pilihan (jawapan sudah pasti) */
+      var ok = rek.filter(function (x) { return x.hasil === 'pertama' || (x.hasil === 'lewat' && !(x.pilihan && x.pilihan <= 2)); }).length, perlu = P.cfg.lulus || 2;
+      if (ok < perlu) { gagalPeringkat(j, ok, perlu); return; }
+      roti(t('lulusP'), 'baik');
+    }
+    if (P.lap + 1 < P.ps.length) { mulaPusingan(P.lap + 1); return; }
     tamat();
+  }
+  /* peringkat gagal: keputusan cubaan itu dibatalkan (mata, betul pertama, titik) dan peringkat dimulakan semula dengan soalan baharu */
+  function gagalPeringkat(j, ok, perlu) {
+    var lp = P.ps[j], n = P.N;
+    tindih('<div class="besar">🔒</div><h2>' + esc(t('gagal')) + '</h2><p>' + esc(t('gagalD')(ok, lp.n, perlu)) + '</p>',
+      [{ teks: t('cubaSemula'), id: 'hgUlang', klik: function () {
+        P.hasil.forEach(function (x) {
+          if (x.lap !== j || !x.sah) return;
+          x.sah = false; P.skor -= x.mata || 0; if (x.hasil === 'pertama') P.pertama--;
+        });
+        P.cubaan = (P.cubaan || 0) + 1;
+        for (var k = P.mulaK; k < P.k; k++) { var d = $('titik' + k); if (d) d.className = 'titik'; }
+        P.k = P.mulaK;
+        var bot = $('bot'); if (bot) bot.style.left = xTrek(P.k, n) + '%';
+        hud(); mulaPusingan(j);
+      } },
+       { teks: t('ulangModul') + P.n, kelas: 'btn-hantu', href: 'index.html#bab-' + P.n }]);
+    $('tindihPanel').querySelectorAll('.btn-hantu').forEach(function (x) { x.style.color = '#14213d'; x.style.borderColor = '#cbd5e1'; });
   }
   function tamat() {
     if (P.jam) clearInterval(P.jam);
     var masa = Date.now() - P.mulaMasa;
     var b = 0; for (var i = 0; i < BINTANG.length; i++) if (P.pertama >= Math.round(BINTANG[i] * P.N / 12)) b = i + 1;
+    var sahSahaja = P.hasil.filter(function (x) { return x.sah; });
     var d = P.d, rekod = d.terbaik == null || P.skor > d.terbaik;
     d.main = (d.main || 0) + 1;
     if (rekod) d.terbaik = P.skor;
@@ -349,13 +423,14 @@
     bunyiMenang();
     var baris = '<tr><td>' + esc(t('pertama')) + '</td><td>' + P.pertama + ' / ' + P.N + '</td></tr>' +
       '<tr><td>' + esc(t('rentetanMaks')) + '</td><td>🔥 ' + P.rentetanMaks + '</td></tr>' +
-      (P.pemasa ? '<tr><td>' + esc(t('masa')) + '</td><td>⏱ ' + masaTeks(masa) + '</td></tr>' : '');
-    P.cfg.pusingan.forEach(function (lp, j) {
-      var r = P.hasil.filter(function (x) { return x.lap === j; }), ok = r.filter(function (x) { return x.hasil === 'pertama'; }).length;
-      baris += '<tr><td>' + lp.pulau + ' SP ' + lp.sp + '</td><td>' + ok + ' / ' + r.length + '</td></tr>';
+      (P.pemasa ? '<tr><td>' + esc(t('masa')) + '</td><td>⏱ ' + masaTeks(masa) + '</td></tr>' : '') +
+      (P.cubaan ? '<tr><td>' + esc(t('diulang')) + '</td><td>🔁 ' + P.cubaan + '</td></tr>' : '');
+    P.ps.forEach(function (lp, j) {
+      var r = sahSahaja.filter(function (x) { return x.lap === j; }), ok = r.filter(function (x) { return x.hasil === 'pertama'; }).length;
+      baris += '<tr><td>' + lp.pulau + ' SP ' + esc(lp.sp) + '</td><td>' + ok + ' / ' + r.length + '</td></tr>';
     });
     var n = P.n;
-    tindih('<div class="besar">🏆</div><h2>' + esc(t('tamat')) + '</h2><div class="bintang" aria-label="' + b + ' / 3">' + bintangTeks(b) + '</div>' +
+    tindih('<div class="besar">🏆</div><h2>' + esc(tb(P.cfg, 'tamat', P.cfg.mod === 'perlumbaan' ? t('tamat') : t('tamatUmum'))) + '</h2><div class="bintang" aria-label="' + b + ' / 3">' + bintangTeks(b) + '</div>' +
       '<p><b>' + esc(t('skor')) + ': ' + P.skor + '</b></p>' + (rekod ? '<p>' + esc(t('rekodBaharu')) + '</p>' : '') +
       '<table>' + baris + '</table>',
       [{ teks: t('mainLagi'), id: 'hgLagi', klik: function () { keMenu(); mulaBab(n); } },
@@ -391,9 +466,13 @@
 
   /* ---------- Untuk ujian automatik ---------- */
   window.HG_UJI = {
-    keadaan: function () { return P ? { skor: P.skor, rentetan: P.rentetan, k: P.k, N: P.N, lap: P.lap, q: P.q, pertama: P.pertama, hasil: P.hasil.slice() } : null; },
+    keadaan: function () { return P ? { skor: P.skor, rentetan: P.rentetan, k: P.k, N: P.N, lap: P.lap, q: P.q, pertama: P.pertama, hasil: P.hasil.filter(function (x) { return x.sah; }), semua: P.hasil.slice(), cubaan: P.cubaan || 0, ps: P.ps } : null; },
     modul: function () { return P && P.M ? P.M.win : null; },
-    mulaBab: mulaBab, keMenu: keMenu
+    mulaBab: mulaBab, keMenu: keMenu,
+    /* muat satu modul terus (imbasan terjemahan setiap penjana); bingkai dalam HG_UJI._m.frame */
+    muatModul: function (n, i) {
+      return muatPelancar(n).then(function (L) { return muatModul(L, n, i); }).then(function (M) { window.HG_UJI._m = M; return M.win.HG.senarai().length; });
+    }
   };
 
   lukisMenu();
