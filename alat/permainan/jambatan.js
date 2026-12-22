@@ -117,6 +117,30 @@
     return { jenis: 'lorek', panel: e.panel, sumber: e.sumber };
   }
 
+  /* Ungkapan matematik (.m, white-space:nowrap dalam modul) yang lebih lebar daripada kad, contohnya senarai data panjang
+     Bab 8 "21, 22, 23, 34, ...", dibenarkan dibalut supaya tidak terkeluar skrin telefon. Ungkapan pendek kekal satu baris. */
+  function balutPanjang() {
+    var s = doc.querySelector('section.hg-on .hg-stage');
+    if (!s) return;
+    var m = s.querySelectorAll('.m'), had = doc.documentElement.clientWidth;
+    for (var i = 0; i < m.length; i++) {
+      var e = m[i];
+      /* ungkapan diikuti terus oleh elemen tanpa ruang (cth. Bab 8: '... 79</span><b>Choose'): beri titik pecah baris */
+      var nx = e.nextSibling;
+      if (nx && nx.nodeType === 1 && nx.tagName !== 'WBR' && nx.tagName !== 'BR') e.parentNode.insertBefore(doc.createElement('wbr'), nx);
+      if (e.style.whiteSpace === 'normal') continue;
+      /* hujung kanan ungkapan melepasi pentas (ungkapan panjang, atau bermula di tengah baris dan tidak muat) */
+      var bekas = e.parentElement && e.parentElement.closest('.q,.qcard,.hg-stage') || s;
+      var kanan = Math.min(bekas.getBoundingClientRect().right, had);
+      if (e.getBoundingClientRect().right > kanan + 1) {
+        e.style.whiteSpace = 'normal';
+        /* ungkapan inline-block yang panjang: baris sendiri, supaya teks yang melekat selepasnya (tanpa ruang) boleh turun */
+        if (getComputedStyle(e).display === 'inline-block') e.style.display = 'block';
+      }
+    }
+  }
+  window.addEventListener('resize', balutPanjang);
+
   function tanya(i, cb, label, warisan) {
     label = label || {};
     doc.documentElement.classList.toggle('hg-kad', label.gaya === 'kad');
@@ -171,6 +195,7 @@
     }
     if (jenis === 'choice') { spec.onRight = betul; Uref.choice(pegang, spec); }
     else Uref.num(pegang, spec, betul);
+    balutPanjang();
     try { window.scrollTo(0, 0); } catch (x) { }
     return { jenis: jenis, panel: e.panel, sumber: e.sumber };
   }
@@ -178,6 +203,7 @@
   window.HG = {
     senarai: function () { return SENARAI.map(function (e) { return { panel: e.panel, sumber: e.sumber, gi: e.gi }; }); },
     tanya: tanya,
+    balut: balutPanjang,
     /* untuk ujian automatik sahaja: jawapan soalan aktif */
     _uji: function () {
       var s = doc.querySelector('section.hg-on .hg-stage');
