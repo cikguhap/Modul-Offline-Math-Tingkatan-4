@@ -69,12 +69,11 @@ async function modulFrame(page) {
   throw new Error('bingkai modul tiada');
 }
 
-/* Bab 9: kunci Petak Jawapan modul ialah perpuluhan yang dibundarkan 4 angka bererti (cth. 1/6 -> 0.1667), tetapi penyemak
-   hanya menerima pecahan atau perpuluhan tepat (PROGRESS.md bahagian 18, isu 4). Cari pecahan termudah yang membundar ke nilai itu. */
-function pecahan(t) {
-  if (!t.includes('.') || t.replace(/^[0.]+/, '').replace('.', '').length < 4) return t;
-  const x = +t, had = 0.5001 * Math.pow(10, -t.split('.')[1].length);
-  for (let d = 2; d <= 2000; d++) { const n = Math.round(x * d); if (Math.abs(n / d - x) <= had) return n + '/' + d; }
+/* Bab 9: kunci Petak Jawapan modul dibundarkan (cth. 1/6 -> "0.1667", 8/21 -> "0.381"), tetapi penyemak hanya menerima
+   pecahan atau perpuluhan tepat (PROGRESS.md bahagian 18, isu 4). Jika kunci tidak tepat, hantar pecahan bagi nilai tepat. */
+function pecahan(t, ans) {
+  if (typeof ans !== 'number' || Math.abs(+t - ans) < 1e-12) return t;
+  for (let d = 2; d <= 100000; d++) { const n = Math.round(ans * d); if (Math.abs(n / d - ans) < 1e-10) return n + '/' + d; }
   return t;
 }
 
@@ -120,7 +119,7 @@ async function jawab(fr, mod) {
     if (dedah) throw new Error('butang Tunjukkan penyelesaian masih ada');
     return jawab(fr, 'betul');
   }
-  if (pilihan) await klikPilihan(kunci.index); else await hantarNombor(BAB === 9 ? pecahan(kunci.text) : kunci.text);
+  if (pilihan) await klikPilihan(kunci.index); else await hantarNombor(BAB === 9 ? pecahan(kunci.text, kunci.tepat) : kunci.text);
   return pilihan ? 'pilihan' : 'nombor';
 }
 
@@ -179,13 +178,17 @@ const BM_KATA = new RegExp('\\b(' + [
   'rantau', 'Rantau', 'ketaksamaan', 'Ketaksamaan', 'memuaskan', 'sempadan', 'garis', 'Garis', 'putus', 'lurus', 'sistem', 'atas', 'bawah', 'kiri', 'kanan', 'paling', 'sekurang', 'selebih', 'tidak melebihi', 'kurang', 'lebih',
   'laju', 'Laju', 'jarak', 'Jarak', 'masa', 'Masa', 'pecutan', 'nyahpecutan', 'pegun', 'purata', 'perjalanan', 'Perjalanan', 'minit', 'jam', 'saat', 'luas', 'Luas', 'kecerunan', 'seragam', 'tempoh', 'bergerak', 'Pecutan',
   'serakan', 'Serakan', 'julat', 'Julat', 'kuartil', 'Kuartil', 'varians', 'Varians', 'sisihan piawai', 'Sisihan', 'plot kotak', 'batang', 'daun', 'pencilan', 'konsisten', 'markah', 'set data', 'cerapan',
-  'kebarangkalian', 'Kebarangkalian', 'peristiwa', 'bergabung', 'bersandar', 'Bersandar', 'saling eksklusif', 'kesudahan', 'ruang sampel', 'Ruang sampel', 'guli', 'dadu', 'syiling', 'dilambung', 'diputar', 'pemutar', 'rawak', 'pemulangan', 'Pemulangan', 'Konjektur', 'Pendaraban', 'Rumus', 'keping', 'kad', 'merah', 'biru', 'hijau', 'kuning', 'gambar', 'angka', 'gol', 'sepakan', 'lulus', 'hujan', 'ganjil', 'genap', 'bernombor'
+  'kebarangkalian', 'Kebarangkalian', 'peristiwa', 'bergabung', 'bersandar', 'Bersandar', 'saling eksklusif', 'kesudahan', 'ruang sampel', 'Ruang sampel', 'guli', 'dadu', 'syiling', 'dilambung', 'diputar', 'pemutar', 'rawak', 'pemulangan', 'Pemulangan', 'Konjektur', 'Pendaraban', 'Rumus', 'keping', 'kad', 'merah', 'biru', 'hijau', 'kuning', 'gambar', 'angka', 'gol', 'sepakan', 'lulus', 'hujan', 'ganjil', 'genap', 'bernombor',
+  'simpanan', 'Simpanan', 'menyimpan', 'perbelanjaan', 'Perbelanjaan', 'pendapatan', 'Pendapatan', 'gaji', 'Keperluan', 'keperluan', 'Kehendak', 'kehendak', 'matlamat', 'Matlamat', 'kewangan', 'Kewangan', 'sebulan', 'bulanan', 'tetap', 'Tetap', 'Kelaskan', 'harga', 'berharga', 'sewa', 'bil', 'wang', 'tabung', 'Langkah', 'langkah', 'pelan', 'Pelan', 'Aliran tunai'
 ].join('|') + ')\\b');
 const kunciSimpan = 'T4-G-B' + String(BAB).padStart(2, '0');
 /* sisa terjemahan yang sudah wujud dalam modul asal (bukan ralat permainan) */
 const DIKETAHUI = (JSON.parse(fs.readFileSync(path.join(DIR, 'diketahui.json'), 'utf8'))[BAB]) || {};
 
 async function kiraPilihan(fr) { return fr.evaluate(() => document.querySelectorAll('section.hg-on .hg-stage .opts > button').length); }
+
+/* bos: Bab 10 hanya ada dua SP, jadi cubaan semula dibezakan mengikut penjana, bukan modul sahaja */
+const cap = (x) => BAB === 10 ? x.modul + ':' + x.penjana : x.modul;
 
 async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, gagalBos = false) {
   semakKosong = 0;
@@ -201,7 +204,7 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, 
   const { N, ps } = await page.evaluate(() => HG_UJI.keadaan());
   const misiPertama = ps.findIndex((p) => p.jenis === 'misi');
   /* peringkat yang sengaja digagalkan (cubaan pertama): modul ditetapkan bagi setiap bab, jika tiada guna misi pertama */
-  const GAGAL_MODUL = { 1: 7, 3: 7, 4: 7, 6: 7, 9: 3 };
+  const GAGAL_MODUL = { 1: 7, 3: 7, 4: 7, 6: 7, 9: 3, 10: 2 };
   const lapGagal = GAGAL_MODUL[BAB] ? ps.findIndex((p) => p.modul === GAGAL_MODUL[BAB] && !p.bos) : misiPertama;
   const lapBos = ps.findIndex((p) => p.bos);
   let bosDilihat = false, bosSalah = false, bosGagalSelesai = false, sebelumBos = null, bosUlang = null;
@@ -218,7 +221,7 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, 
       const st = await page.evaluate(() => HG_UJI.keadaan());
       lulus(st.lap === lapGagal || (gagalBos && st.lap === lapBos), `peringkat ${st.lap + 1} gagal seperti dirancang`);
       if (gagalBos && st.lap === lapBos && !bosGagalSelesai) {
-        const modulCubaan1 = st.semua.filter((x) => x.lap === lapBos).map((x) => x.modul);
+        const modulCubaan1 = st.semua.filter((x) => x.lap === lapBos).map(cap);
         await page.click('#hgUlang'); gagalDiuji = true; bosGagalSelesai = true; rentetan = 0;
         log.filter((x) => x.lap === st.lap && x.sah).forEach((x) => { x.sah = false; jangka -= x.mata; });
         await page.waitForSelector('#tindih:not([hidden]) #hgLap:not([disabled])', { timeout: 30000 });
@@ -303,7 +306,8 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, 
   const modulUnik = new Set(ps.filter((p) => !p.bos).map((p) => p.modul)).size;
   if (lapBos >= 0) lulus(bosDilihat && bosSalah, 'bos dicapai, satu jawapan salah, kemudian tamat');
   if (gagalBos) {
-    const modulCubaan2 = akhir.st.hasil.filter((x) => x.lap === lapBos).map((x) => x.modul);
+    const modulCubaan2 = akhir.st.hasil.filter((x) => x.lap === lapBos).map(cap);
+    if (BAB === 10) lulus(akhir.st.hasil.filter((x) => x.lap === lapBos).map((x) => x.modul).sort().join() === '1,1,2,2', 'bos: 2 soalan daripada setiap SP');
     const beza = !bosUlang || modulCubaan2.join() !== bosUlang.modulCubaan1.join();
     lulus(bosGagalSelesai && beza, `bos gagal lalu cuba semula dengan SP lain: cubaan 1 modul ${bosUlang && bosUlang.modulCubaan1.join(',')}, cubaan 2 modul ${modulCubaan2.join(',')}`);
   }
@@ -404,8 +408,8 @@ ujiInvarian();
 for (let i = 1; i <= ULANG; i++) { await mainSekali('ms', i); }
 await mainSekali('en', 1);
 /* bab dengan Misi Berperingkat: pastikan soalan ke-2 peringkat pertama ialah penjana dua pilihan (kursor 1 bagi Bab 3, modul 7) */
-const HG_BAB_ADA_BOS = { 1: true, 4: true, 5: true, 6: true, 8: true, 9: true };
-const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 }, 5: { 1: 4 }, 6: { 7: 3 }, 8: { 1: 1 }, 9: { 3: 4 } };
+const HG_BAB_ADA_BOS = { 1: true, 4: true, 5: true, 6: true, 8: true, 9: true, 10: true };
+const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 }, 5: { 1: 4 }, 6: { 7: 3 }, 8: { 1: 1 }, 9: { 3: 4 }, 10: { 2: 4 } };
 if (GERBANG_DUA[BAB]) await mainSekali('ms', 'gerbang', { rot: GERBANG_DUA[BAB] }, true);
 /* bab dengan bos: bos gagal pada cubaan pertama, kemudian cuba semula */
 if (HG_BAB_ADA_BOS[BAB]) await mainSekali('ms', 'bos-gagal', null, false, true);

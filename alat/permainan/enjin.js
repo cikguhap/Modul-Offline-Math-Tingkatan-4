@@ -272,7 +272,7 @@
     P = { n: n, cfg: cfg, skor: 0, rentetan: 0, rentetanMaks: 0, pertama: 0, k: 0,
       lap: 0, hasil: [], pemasa: pemasaHidup(), mulaMasa: 0, frames: [], d: simpanan(n), sah: true };
     /* pusingan: sp dan nama diambil daripada pelancar bab jika tidak ditulis dalam konfigurasi */
-    P.ps = cfg.pusingan.map(function (lp) { return { modul: lp.modul || 0, jenis: lp.jenis || 'pusingan', bos: !!lp.bos, lorek: lp.lorek || 0, lulus: lp.lulus || cfg.lulus || 2, pulau: lp.pulau, sp: lp.sp || '', nama: lp.nama || null, n: bil(lp, cfg) }; });
+    P.ps = cfg.pusingan.map(function (lp) { return { modul: lp.modul || 0, jenis: lp.jenis || 'pusingan', bos: !!lp.bos, lorek: lp.lorek || 0, penjana: lp.penjana || null, lulus: lp.lulus || cfg.lulus || 2, pulau: lp.pulau, sp: lp.sp || '', nama: lp.nama || null, n: bil(lp, cfg) }; });
     P.berfasa = P.ps.some(function (p) { return p.jenis !== P.ps[0].jenis; });
     P.N = P.ps.reduce(function (a, p) { return a + p.n; }, 0);
     $('menu').hidden = true; $('main').hidden = false;
@@ -340,8 +340,12 @@
   function pilihSoalan(M, lp) {
     var k = kumpulan(M), nL = Math.min(lp.lorek || 0, k.lorek.length ? lp.n : 0), pilih = [];
     for (var a = 0; a < nL; a++) pilih.push(k.lorek[a % k.lorek.length]);
-    var nn = k.biasa.length, rot = P.d.rot || (P.d.rot = {}), c = rot[lp.modul] || 0, baki = lp.n - nL;
-    for (var q = 0; q < baki; q++) pilih.push(k.biasa[(c + q) % nn]);
+    /* lp.penjana (Bab 10): hadkan pusingan kepada penjana tertentu. Kad Pantas yang dihadkan mempunyai kursor sendiri (rotKad),
+       supaya tidak berkongsi kursor dengan peringkat misi modul yang sama. */
+    var biasa = lp.penjana ? k.biasa.filter(function (i) { return lp.penjana.indexOf(i) > -1; }) : k.biasa;
+    var stor = lp.penjana && lp.jenis === 'kad' ? 'rotKad' : 'rot';
+    var nn = biasa.length, rot = P.d[stor] || (P.d[stor] = {}), c = rot[lp.modul] || 0, baki = lp.n - nL;
+    for (var q = 0; q < baki; q++) pilih.push(biasa[(c + q) % nn]);
     rot[lp.modul] = (c + baki) % nn;
     simpan(P.n, P.d);
     return pilih;
@@ -352,6 +356,10 @@
   function pilihBos(B, lp) {
     var d = P.d, c = d.rotBos || 0, g = d.rotBosG || (d.rotBosG = {}), out = [], guna = {};
     var biasa = P.ps.filter(function (p) { return !p.bos; });
+    /* modul yang muncul dalam lebih daripada satu pusingan (Bab 10) dikira sekali sahaja */
+    var unik = biasa.map(function (p, i) { return i; }).filter(function (i) { return biasa.map(function (p) { return p.modul; }).indexOf(biasa[i].modul) === i; });
+    B = { Ms: unik.map(function (i) { return B.Ms[i]; }) };
+    biasa = unik.map(function (i) { return biasa[i]; });
     var Lm = [];
     if (lp.lorek) B.Ms.forEach(function (M, mi) { if (kumpulan(M).lorek.length) Lm.push(mi); });
     var nL = Math.min(lp.lorek || 0, Lm.length), lorek = [], cL = d.rotBosL || 0;
