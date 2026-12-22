@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 22 Dis 2026
-- Status: **Fasa 2: Bab 1 hingga Bab 10 pada main (`041d4fe`, PR #13). Empat isu modul asal dibaiki dalam `modul/t4-empat-isu`, menunggu semakan guru.** Seterusnya Cabaran Campuran. Ringkasan semasa: **bahagian 21**.
+- Status: **Fasa 2: Bab 1 hingga Bab 10 pada main; pembaikan modul digabungkan (PR #14, `0173fc1`). Pertarungan Pulau (Cabaran Campuran) dalam `permainan/t4-campuran`, menunggu semakan guru.** Ringkasan semasa: **bahagian 22**.
 
 ---
 
@@ -43,7 +43,7 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | 8 | Sukatan Serakan Data Tak Terkumpul | 8 (8.1.1–8.2.6) | 26 | 53 | Siap | Siap (PR #10 digabungkan) |
 | 9 | Kebarangkalian Peristiwa Bergabung | 8 (9.1.1–9.4.1) | 24 | 51 | Siap | Siap (PR #12 digabungkan) |
 | 10 | Matematik Pengguna: Pengurusan Kewangan | 2 (10.1.1–10.1.2) | 9 | 14 | Siap | Siap (PR #13 digabungkan) |
-| – | Cabaran Campuran | – | – | – | Siap | Belum |
+| – | Cabaran Campuran | – | – | – | Siap | Menunggu semakan (bahagian 22) |
 
 ---
 
@@ -148,7 +148,7 @@ Cara permainan berfungsi:
 | 8 | `permainan/t4-bab08` | Detektif Data | Digabungkan (PR #10) |
 | 9 | `permainan/t4-bab09` | Pokok Peluang | Digabungkan (PR #12) |
 | 10 | `permainan/t4-bab10` | Misi Bajet Bulanan | Digabungkan (PR #13) |
-| 11 | `permainan/t4-campuran` | Pertarungan Pulau | Belum |
+| 11 | `permainan/t4-campuran` | Pertarungan Pulau | Menunggu semakan |
 
 Setiap cawangan dibuat daripada `main` selepas PR sebelumnya digabungkan oleh guru.
 
@@ -199,8 +199,8 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 1, 3, 4, 5, 6, 7, 8 dan pembaikan EN Bab 3 digabungkan (PR #2, #4 hingga #10); Bab 9 digabungkan (PR #12); Bab 10 digabungkan (PR #13)
-- [ ] PR 11: Cabaran Campuran
+- [x] PR 2–10: semua bab dan pembaikan EN digabungkan (PR #2, #4 hingga #10, #12, #13); pembaikan modul (PR #14)
+- [ ] PR 11: Cabaran Campuran (dibuka, menunggu guru)
 
 ### Ralat diketahui
 - Lihat bahagian 18 (isu modul asal yang belum selesai).
@@ -744,7 +744,7 @@ dikomit.
 
 ### Langkah seterusnya
 1. Bab 9 (Pokok Peluang 🌳): siap, lihat bahagian 19.
-2. Bab 10: siap, lihat bahagian 20. Kemudian Cabaran Campuran (Pertarungan Pulau).
+2. Bab 10: siap, lihat bahagian 20. Cabaran Campuran: lihat bahagian 22.
 3. Selesai: pembaikan modul bagi empat isu di atas (bahagian 21).
 4. Ujian pada telefon sebenar selepas GitHub Pages dikemas kini.
 
@@ -831,7 +831,7 @@ Cawangan `permainan/t4-bab10` (daripada main `01eb5e3`, selepas PR #12). **Siap,
 
 ### Langkah seterusnya
 1. Selesai: PR #13 digabungkan.
-2. Seterusnya: Cabaran Campuran (Pertarungan Pulau) dalam `permainan/t4-campuran`.
+2. Cabaran Campuran (Pertarungan Pulau): lihat bahagian 22.
 
 ---
 
@@ -848,9 +848,7 @@ Cawangan `modul/t4-empat-isu` (daripada main `041d4fe`). **Menunggu semakan guru
 | 4 | `hx-cd5c23cd9`: `PH()` memberi Petak Jawapan pecahan sahaja (`help.answer`, `help.accepted`); kamus bab 9 | Bab 9 |
 
 - Penyemak jawapan tidak diubah: perpuluhan tepat masih diterima.
-- Cabaran Campuran tidak memuatkan Petak Jawapan, tetapi masalah serupa wujud di situ (lihat "Masih terbuka").
-- Soalan **bilangan** (jawapan nombor bulat) Bab 9 masih memaparkan julat lama dalam Petak Jawapan, contohnya
-  "5.999999999994 hingga 6.000000000006". Nilai yang dipaparkan betul dan diterima. Tidak diubah (di luar arahan).
+- Cabaran Campuran tidak memuatkan Petak Jawapan, tetapi masalah serupa wujud di situ (dibaiki, lihat di bawah).
 - `permainan.html` dibina semula (VERSI 1.9.1), `sw.js` VERSI `t4-pwa-23-permainan`.
 - `uji.mjs`: invarian kekal ketat secara lalai; bagi cawangan ini jalankan dengan
   `HG_BLOK_DIUBAH=hx-cc8997f5e,hx-cd5c23cd9`. Sisa Bab 2 dan 7 dibuang daripada `diketahui.json`.
@@ -876,3 +874,34 @@ perpuluhan dipaparkan sebagai jawapan.
 ### Bab 10 "motosikal" (arahan guru: "terjemahkan kepada BI")
 Kamus `hapt-src` bab 10 dan 11 (`raw`): "motosikal" menjadi "a motorcycle" dalam EN. VERSI 1.9.3, `sw.js` `t4-pwa-25-permainan`.
 Disahkan dalam `index.html`, permainan dan Cabaran Campuran; `uji.mjs 10 3` LULUS. `diketahui.json` kosong.
+
+---
+
+## 22. Pertarungan Pulau (Cabaran Campuran), 22 Dis 2026
+
+Cawangan `permainan/t4-campuran` daripada main (`0173fc1`). Permainan terakhir dalam pelan.
+
+### Reka bentuk
+- Kad kesebelas dalam menu permainan (`permainan.html#bab-11`). Satu pusingan = 10 soalan, **satu daripada setiap bab**,
+  tertib bab rawak. Mod Perlumbaan: peraturan mata sama seperti bab lain, tanpa nyawa dan tanpa lawan.
+- Soalan datang daripada modul Bab 1 hingga 10 (bukan dokumen Cabaran Campuran modul), supaya "Saya tersangkut",
+  Petak Jawapan dan penandaan "dibantu" sama seperti permainan bab. Soalan lorek Venn (Bab 4) tidak dimasukkan.
+- Modul dan penjana setiap bab digilirkan antara main. Simpanan `T4-G-B11`; kemajuan permainan bab lain tidak disentuh.
+- Tiada panel antara soalan. Hanya bingkai soalan semasa dan seterusnya disimpan (ingatan telefon).
+- Tajuk semasa bermain hanya "Bab N" (label dengan SP terpotong pada 320 dan 360 px). SP dipaparkan dalam jadual keputusan.
+
+### Kod
+- `bab/campuran.js` (baharu), `enjin.js` (`susunCampur`, `pilihCampur`, `mulaPulau`; muatan pelancar kini beratur),
+  `bina.mjs` VERSI 2.0.0, `sw.js` `t4-pwa-26-permainan`. `index.html` tidak diubah dalam PR ini.
+- Pelancar bab disimpan dalam satu bingkai sahaja, jadi versi lama boleh mengguna semula pelancar yang sudah diganti.
+  Kini hanya pelancar yang masih dalam bingkai diguna semula.
+
+### Ujian
+- `uji.mjs 11 2`: LULUS (satu soalan setiap bab, skor, dibantu, 69/69 modul dalam BM dan EN, tiada sisa BM, tukar
+  permainan dan keluar semasa memuat, 320/360/390 px).
+- `uji.mjs` Bab 1 hingga 10: semua LULUS, invarian `index.html` ketat (tanpa `HG_BLOK_DIUBAH`).
+- Tidak dapat diuji: telefon sebenar, Safari iPhone, Service Worker melalui GitHub Pages, bunyi, getaran.
+
+### Untuk keputusan guru
+- Permainan ini tidak menawarkan pilihan bab (modul Cabaran Campuran menawarkannya). Boleh ditambah jika mahu.
+- Panjang pusingan tetap 10 soalan.

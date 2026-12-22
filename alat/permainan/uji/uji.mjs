@@ -77,6 +77,8 @@ function pecahan(t, ans) {
   return t;
 }
 
+/* bab bagi soalan semasa (Bab 11: berubah setiap soalan) */
+let babSoalan = BAB;
 async function jawab(fr, mod) {
   // mod: 'betul' | 'salah' | 'bantu' | 'dedah'
   const kunci = await fr.evaluate(() => HG._uji());
@@ -119,7 +121,7 @@ async function jawab(fr, mod) {
     if (dedah) throw new Error('butang Tunjukkan penyelesaian masih ada');
     return jawab(fr, 'betul');
   }
-  if (pilihan) await klikPilihan(kunci.index); else await hantarNombor(BAB === 9 ? pecahan(kunci.text, kunci.tepat) : kunci.text);
+  if (pilihan) await klikPilihan(kunci.index); else await hantarNombor(babSoalan === 9 ? pecahan(kunci.text, kunci.tepat) : kunci.text);
   return pilihan ? 'pilihan' : 'nombor';
 }
 
@@ -350,8 +352,12 @@ async function ujiSkrin() {
     await page.click('#main' + BAB);
     await page.waitForSelector('#hgMula:not([disabled])', { timeout: 30000 });
     await page.click('#hgMula');
-    await page.waitForSelector('#hgLap:not([disabled])', { timeout: 30000 });
-    await page.click('#hgLap');
+    if (BAB === 11) {
+      await page.waitForFunction(() => HG_UJI.keadaan().hasil.length === 1);
+      const potong = await page.evaluate(() => { const t = document.getElementById('hudTajuk'), asal = t.textContent; const o = ['Bab 10', 'Chapter 10'].map((x) => { document.getElementById('hudSkor').textContent = '⭐ 125'; document.getElementById('hudRentetan').textContent = '🔥 10'; t.textContent = x; return t.scrollWidth - t.clientWidth; }); t.textContent = asal; return Math.max(...o); });
+      lulus(potong <= 0, w + 'px: tajuk "Chapter 10" tidak terpotong (' + potong + ')');
+    }
+    if (BAB !== 11) { await page.waitForSelector('#hgLap:not([disabled])', { timeout: 30000 }); await page.click('#hgLap'); }
     const fr = await modulFrame(page);
     await fr.waitForSelector('section.hg-on .hg-stage .qcard');
     const m2 = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -408,7 +414,139 @@ function ujiInvarian() {
   if (kamusBerubah) console.log('  NOTA: kamus hapt-src berbeza daripada main (pembaikan terjemahan)');
 }
 
+/* ---------- Bab 11: Pertarungan Pulau ---------- */
+async function soalanCampur(page, k) {
+  await page.waitForFunction((n) => { const s = HG_UJI.keadaan(); return s && s.lap === n && s.semua.length === n + 1 && !!HG_UJI.modul() && document.getElementById('tindih').hidden; }, k, { timeout: 30000 });
+  const fr = await modulFrame(page);
+  await fr.waitForSelector('section.hg-on .hg-stage .qcard', { timeout: 15000 });
+  const info = await page.evaluate(() => { const s = HG_UJI.keadaan(); return { rek: s.hasil[s.hasil.length - 1], cur: window.cur, bingkai: document.querySelectorAll('#pentas iframe').length, nampak: [...document.querySelectorAll('#pentas iframe')].filter((f) => !f.hidden).length, tajuk: document.getElementById('hudTajuk').textContent }; });
+  babSoalan = info.rek.bab;
+  return { fr, ...info };
+}
+/* main satu pusingan Pertarungan Pulau; pelan(k) memberi cara menjawab */
+async function pusinganCampur(page, lang, pelan, bm) {
+  await page.waitForSelector('#hgMula:not([disabled])', { timeout: 30000 });
+  await page.click('#hgMula');
+  let jangka = 0, rentetan = 0, betulPertama = 0; const bab = [], modul = [], salahan = [], jenis = new Set();
+  for (let k = 0; k < 10; k++) {
+    const q = await soalanCampur(page, k);
+    bab.push(q.rek.bab); modul.push(q.rek.bab + '-' + q.rek.modul);
+    if (q.cur !== q.rek.bab - 1) salahan.push(`soalan ${k + 1}: cur ${q.cur} bagi bab ${q.rek.bab}`);
+    if (q.bingkai > 2 || q.nampak !== 1) salahan.push(`soalan ${k + 1}: bingkai ${q.bingkai}, nampak ${q.nampak}`);
+    if (q.tajuk !== (lang === 'en' ? 'Chapter ' : 'Bab ') + q.rek.bab) salahan.push(`soalan ${k + 1}: tajuk "${q.tajuk}"`);
+    if (lang === 'en') {
+      const teks = await q.fr.evaluate(() => { const w = document.createTreeWalker(document.querySelector('section.hg-on .hg-stage'), NodeFilter.SHOW_TEXT); const a = []; while (w.nextNode()) { const p = w.currentNode.parentElement; if (p && p.closest('.hidden,[hidden]')) continue; a.push(w.currentNode.nodeValue); } return a.join(' '); });
+      const semua = teks.match(new RegExp(BM_KATA.source, 'g')) || [];
+      if (semua.length) bm.push(`bab ${q.rek.bab} "${semua.join(', ')}" dalam: ${teks.replace(/\s+/g, ' ').slice(0, 160)}`);
+    }
+    const mod = pelan(k), nPilihan = await kiraPilihan(q.fr), hasil = await jawab(q.fr, mod);
+    jenis.add(hasil);
+    await q.fr.waitForSelector('section.hg-on .hg-teruskan:not(.hidden)', { timeout: 5000 });
+    let mata = 0, jh;
+    if (mod === 'salah' || mod === 'salah2') { rentetan = 0; mata = hasil === 'pilihan' && nPilihan <= 2 ? 0 : MATA.lewat; jh = 'lewat'; }
+    else if (mod === 'bantu' || mod === 'bantuUlang') { rentetan = 0; jh = 'dibantu'; }
+    else { rentetan++; betulPertama++; mata = MATA.pertama + (rentetan >= 3 ? MATA.bonus : 0); jh = 'pertama'; }
+    jangka += mata;
+    if (mod === 'bantu') await q.fr.click('section.hg-on .hg-teruskan');
+    const rek = await page.evaluate((i) => HG_UJI.keadaan().hasil[i], k);
+    if (rek.hasil !== jh) salahan.push(`soalan ${k + 1} (bab ${q.rek.bab}): hasil ${rek.hasil}, jangka ${jh}`);
+    if (mod !== 'bantu') await q.fr.click('section.hg-on .hg-teruskan');
+  }
+  await page.waitForSelector('#hgLagi', { timeout: 10000 });
+  const simpan = JSON.parse(await page.evaluate(() => localStorage.getItem('T4-G-B11')) || '{}');
+  return { jangka, betulPertama, bab, modul, salahan, jenis, simpan };
+}
+const PELAN = ['salah', 'betul', 'betul', 'bantu', 'salah2', 'betul', 'betul', 'betul', 'bantuUlang', 'betul'];
+async function mainCampur(lang, ke) {
+  console.log(`\n== Pertarungan Pulau, ${lang.toUpperCase()}, main ke-${ke} ==`);
+  const { ctx, luar, ralat } = await konteks(lang, 360);
+  const page = await ctx.newPage(); dengar(page, ralat);
+  await page.goto(url('permainan.html'));
+  await page.click('#main11');
+  const bm = [], r = await pusinganCampur(page, lang, (k) => PELAN[k], bm);
+  lulus(r.bab.slice().sort((a, b) => a - b).join() === '1,2,3,4,5,6,7,8,9,10', 'satu soalan daripada setiap bab: ' + r.bab.join(','));
+  lulus(r.salahan.length === 0, 'bab, tajuk, bingkai dan hasil setiap soalan' + r.salahan.map((x) => '\n    ' + x).join(''));
+  lulus(r.simpan.akhir && r.simpan.akhir.skor === r.jangka, `skor ${r.simpan.akhir && r.simpan.akhir.skor} = jangkaan ${r.jangka}`);
+  lulus(r.simpan.akhir && r.simpan.akhir.pertama === r.betulPertama && r.simpan.akhir.N === 10, 'betul cubaan pertama ' + r.betulPertama + ' / 10');
+  const lain = await page.evaluate(() => Object.keys(localStorage).filter((k) => /^T4/.test(k) && !/^T4-G-B11(-|$)/.test(k)));
+  lulus(lain.length === 0, 'kemajuan bab lain dan modul tidak disentuh' + (lain.length ? ': ' + lain.join(', ') : ''));
+  lulus(ralat.length === 0, 'ralat konsol: ' + ralat.length + (ralat.length ? '\n    ' + ralat.slice(0, 5).join('\n    ') : ''));
+  lulus(luar.every((u) => /script\.google\.com/.test(u)), 'tiada permintaan luar selain semakan sesi pengawal (disekat)');
+  if (lang === 'en') lulus(bm.length === 0, 'teks BM tertinggal dalam EN: ' + bm.length + bm.slice(0, 6).map((x) => '\n    ' + x).join(''));
+  await ctx.close();
+}
+/* main berturut-turut sehingga setiap modul dalam konfigurasi Bab 1-10 pernah muncul */
+async function liputanCampur(lang) {
+  console.log(`\n== Pertarungan Pulau, ${lang.toUpperCase()}: setiap modul setiap bab ==`);
+  const { ctx, ralat } = await konteks(lang, 360);
+  const page = await ctx.newPage(); dengar(page, ralat);
+  await page.goto(url('permainan.html'));
+  const perlu = await page.evaluate(() => { const o = []; for (let b = 1; b <= 10; b++) { const m = [...new Set(HG_BAB[b].pusingan.filter((p) => !p.bos).map((p) => p.modul))]; m.forEach((x) => o.push(b + '-' + x)); } return o; });
+  const bil = Math.max(...Array.from({ length: 10 }, (_, i) => perlu.filter((x) => x.startsWith((i + 1) + '-')).length));
+  const dilihat = new Set(), bm = [], salahan = [], urutan = new Set();
+  await page.click('#main11');
+  for (let i = 0; i < bil; i++) {
+    const r = await pusinganCampur(page, lang, () => 'betul', bm);
+    r.modul.forEach((x) => dilihat.add(x)); salahan.push(...r.salahan); urutan.add(r.bab.join());
+    if (i < bil - 1) await page.click('#hgLagi');
+  }
+  const tiada = perlu.filter((x) => !dilihat.has(x));
+  lulus(tiada.length === 0, `${bil} pusingan: ${dilihat.size}/${perlu.length} modul muncul` + (tiada.length ? ', tiada: ' + tiada.join(' ') : ''));
+  lulus(urutan.size > 1, 'tertib bab berbeza antara pusingan (' + urutan.size + ' tertib)');
+  lulus(salahan.length === 0, `${bil * 10} soalan dijawab betul` + salahan.slice(0, 6).map((x) => '\n    ' + x).join(''));
+  if (lang === 'en') lulus(bm.length === 0, 'teks BM tertinggal dalam EN: ' + bm.length + bm.slice(0, 6).map((x) => '\n    ' + x).join(''));
+  lulus(ralat.length === 0, 'ralat konsol: ' + ralat.length + (ralat.length ? '\n    ' + ralat.slice(0, 5).join('\n    ') : ''));
+  await ctx.close();
+}
+/* keluar semasa memuat, kemudian tukar antara permainan bab dan Pertarungan Pulau dalam halaman yang sama */
+async function tukarPermainan() {
+  console.log('\n== Tukar permainan dalam halaman yang sama ==');
+  const { ctx, ralat } = await konteks('ms', 360);
+  const page = await ctx.newPage(); dengar(page, ralat);
+  await page.goto(url('permainan.html'));
+  async function mula(n) {
+    await page.click('#main' + n);
+    await page.waitForSelector('#hgMula:not([disabled])', { timeout: 30000 });
+    await page.click('#hgMula');
+    if (n !== 11) { await page.waitForSelector('#hgLap:not([disabled])', { timeout: 30000 }); await page.click('#hgLap'); }
+    const fr = await modulFrame(page);
+    await fr.waitForSelector('section.hg-on .hg-stage .qcard', { timeout: 15000 });
+    await page.click('#keluar');
+  }
+  let ok = true, di = '';
+  try {
+    for (const n of [2, 3, 2, 11, 2, 11]) { di = 'permainan ' + n; await mula(n); }
+    for (const tunggu of [0, 100, 400]) {
+      di = 'keluar selepas ' + tunggu + ' ms';
+      await page.click('#main11'); await page.waitForTimeout(tunggu);
+      await page.evaluate(() => HG_UJI.keMenu());
+      await mula(11); await mula(7);
+    }
+    await page.waitForTimeout(21000);       /* masa tamat muatan lama tidak boleh memaparkan ralat pada permainan baharu */
+    di = 'menu';
+    /* keluar sebaik soalan 1 muncul (pramuat soalan 2 sedang berjalan) dan kekal di menu */
+    await mula(11);
+    await page.waitForTimeout(21000);
+    di = 'menu selepas pramuat ditinggalkan';
+    if (await page.evaluate(() => !document.getElementById('tindih').hidden || document.getElementById('menu').hidden)) throw new Error('panel muncul di menu');
+  } catch (e) { ok = false; di += ': ' + e.message.split('\n')[0]; }
+  lulus(ok, 'bab 2, 3, 2, Pulau, 2, Pulau, dan keluar semasa memuat' + (ok ? '' : ' (' + di + ')'));
+  lulus(ralat.length === 0, 'ralat konsol: ' + ralat.length + (ralat.length ? '\n    ' + ralat.slice(0, 5).join('\n    ') : ''));
+  await ctx.close();
+}
+
 ujiInvarian();
+if (BAB === 11) {
+  for (let i = 1; i <= ULANG; i++) { await mainCampur('ms', i); await mainCampur('en', i); }
+  await liputanCampur('ms');
+  await liputanCampur('en');
+  await tukarPermainan();
+  await ujiSkrin();
+  await ujiButang();
+  await br.close();
+  console.log(gagal ? `\n${gagal} semakan GAGAL` : '\nSemua semakan LULUS');
+  process.exit(gagal ? 1 : 0);
+}
 for (let i = 1; i <= ULANG; i++) { await mainSekali('ms', i); }
 await mainSekali('en', 1);
 /* bab dengan Misi Berperingkat: pastikan soalan ke-2 peringkat pertama ialah penjana dua pilihan (kursor 1 bagi Bab 3, modul 7) */
