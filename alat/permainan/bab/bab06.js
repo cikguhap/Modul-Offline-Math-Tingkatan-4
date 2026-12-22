@@ -31,6 +31,6 @@ window.HG_BAB[6] = {
     { jenis: 'misi', modul: 4, pulau: '🧾' },
     { jenis: 'misi', modul: 6, pulau: '🗺️' },
     { jenis: 'misi', modul: 7, pulau: '🏭' },
-    { jenis: 'misi', bos: true, soalan: 4, lulus: 3, pulau: '🚩' }
+    { jenis: 'misi', bos: true, soalan: 4, lulus: 3, sp: '6.1.1–6.2.4', pulau: '🚩' }
   ]
 };
