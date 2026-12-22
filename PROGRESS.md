@@ -675,7 +675,7 @@ seperti PR #4, selepas guru memberi arahan.
 | 1 | Bab 8, SP 8.2.3 (plot kotak) | Teks bercantum: "… 68, 69Choose the correct box plot" (BM: "…69Pilih plot kotak yang betul") | BM dan EN | Penjana soalan menulis `</span><b>` tanpa ruang atau baris baharu selepas senarai data tersusun | Tambah ruang atau `<br>` dalam penjana soalan modul 5 Bab 8. Sejak PR #10, teks tidak lagi terkeluar skrin dalam permainan, tetapi masih bercantum |
 | 2 | Bab 2, SP 2.1.4 (penyelesaian masalah) | Kata BM dalam soalan EN: "200 pupils were asked how they get to school: 40% **kereta** and 25% **bas** …" (juga "berbasikal") | EN | Nama kategori pengangkutan dalam penjana peratusan tidak diterjemah oleh kamus `hapt-src` bab 2 | Tambah entri kamus (kereta → car, bas → bus, berbasikal → cycling), atau tampalan templat seperti PR #4 |
 | 3 | Bab 7, SP 7.1.2 dan SP 7.2.3 | Label soalan EN: "**Laju purata\|Average speed**" dan "**Pecutan\|Acceleration**" | EN | Kamus `hapt-src` bab 7 mempunyai entri corak "BM\|EN" (untuk padanan ungkapan dalam kod) yang turut terkena label yang dipaparkan | Hadkan entri itu kepada kod padanan, atau tambah entri label yang lebih khusus ("Laju purata" pada label → "Average speed") |
-| 4 | Bab 9, soalan kebarangkalian (Petak Jawapan) | Petak Jawapan memaparkan jawapan dibundarkan, contohnya "P = 0.1667", tetapi penyemak hanya menerima 0.1666665 hingga 0.1666668 atau pecahan setara. Murid yang menaip nilai yang ditunjukkan akan ditolak | BM dan EN | Kunci dipaparkan dengan 4 angka bererti, sedangkan toleransi penyemak ialah ±0% | Paparkan pecahan (1/6) dalam Petak Jawapan, atau terima perpuluhan yang dibundarkan. Disahkan dalam `index.html` sendiri (SP 9.2.2) |
+| 4 | Bab 9, soalan kebarangkalian (Petak Jawapan) | Petak Jawapan memaparkan jawapan dibundarkan, contohnya "P = 0.1667", tetapi penyemak hanya menerima 0.1666665 hingga 0.1666668 atau pecahan setara. Petak input ditutup selepas Petak Jawapan, tetapi murid yang meniru format itu (0.1667) pada soalan serupa akan ditolak. Soalan berkenaan meminta "pecahan (contohnya 3/8) atau perpuluhan tepat" | BM dan EN | Kunci dipaparkan dengan 4 angka bererti, sedangkan toleransi penyemak ialah ±0% | Paparkan pecahan (1/6) dalam Petak Jawapan, atau terima perpuluhan yang dibundarkan. Paparan dan julat yang diterima disahkan dalam `index.html` sendiri (SP 9.2.2); penolakan nilai bundar diuji melalui permainan |
 
 Isu 2 dan 3 direkod dalam `alat/permainan/uji/diketahui.json`, supaya ujian melaporkannya sebagai DIKETAHUI, bukan GAGAL.
 Selepas dibaiki, keluarkan entri itu supaya ujian mengawasinya semula.
@@ -700,6 +700,7 @@ semula; keputusan cubaan yang gagal dibatalkan.
 | 6 | 🗺️ Kawal Rantau | Kad Pantas, kemudian Misi | Kad SP 6.1.2, 6.2.2 × 3; misi SP 6.1.1, 6.1.3, 6.2.1, 6.2.3, 6.2.4 × 3 | 25 | 46, guna semula | Kawal Penuh |
 | 7 | 🏎️ Perlumbaan Perjalanan | Perlumbaan | 7 pusingan (SP 7.1.1–7.2.4) × 3 | 21 | 45, guna semula | – |
 | 8 | 🕵️ Detektif Data | Misi Berperingkat | 8 peringkat (SP 8.1.1–8.2.6) × 3 | 28 | 53, guna semula | Kes Terakhir |
+| 9 (menunggu PR) | 🌳 Pokok Peluang | Kad Pantas, kemudian Misi | Kad SP 9.2.1, 9.3.1 × 3; misi SP 9.1.1, 9.2.2, 9.2.3, 9.3.2, 9.3.3, 9.4.1 × 3 | 28 | 51, guna semula | Puncak Pokok |
 
 Penjana bergilir merentas main (kursor disimpan dalam `localStorage` `T4-G-B0N`). Dengan itu, 3 hingga 4 kali main meliputi semua
 penjana setiap bab. Konfigurasi setiap bab dalam `alat/permainan/bab/babNN.js`.
@@ -780,7 +781,10 @@ Cawangan `permainan/t4-bab09` (daripada main `c13f69c`, selepas PR #11). **Siap,
 
 ### Ralat / perkara diketahui
 - Isu 4 (bahagian 18): Petak Jawapan memaparkan perpuluhan bundar yang tidak diterima oleh penyemak.
-- Tulisan dalam gambar rajah pokok kecil pada skrin 320 px (rajah modul diskalakan). Belum diuji pada telefon sebenar.
+- Tulisan dalam gambar rajah pokok kecil pada skrin 320 px (rajah modul diskalakan).
+- Untuk semakan guru (teks modul asal, "EN tiada sisa BM" di atas hanya meliputi senarai kata ujian): huruf singkatan BM kekal
+  dalam EN, contohnya "red marbles (M)", "green marbles (H)", "yellow marbles (K)"; gambar pada syiling diterjemah sebagai "picture".
+- Belum diuji: telefon sebenar, Safari iPhone, Service Worker melalui GitHub Pages, bunyi dan getaran.
 - Label SP bos Bab 6 memaparkan "6.1.2–6.2.4" (sepatutnya bermula 6.1.1), kerana julat diambil daripada pusingan pertama
   dan Bab 6 bermula dengan kad SP 6.1.2. Ralat permainan yang kecil, belum dibaiki. Bab 9 menetapkan julatnya sendiri.
 
