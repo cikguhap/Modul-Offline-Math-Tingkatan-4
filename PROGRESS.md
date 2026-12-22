@@ -873,6 +873,6 @@ VERSI 1.9.2, `sw.js` `t4-pwa-24-permainan`. Invarian ujian: `HG_BLOK_DIUBAH=hx-c
 Disahkan: 150 sampel setiap penjana Bab 9 (dalam `index.html`, permainan dan Cabaran Campuran, BM dan EN): tiada
 perpuluhan dipaparkan sebagai jawapan.
 
-### Masih terbuka
-- Bab 10, SP 10.1.1 (EN): "wants to buy **motosikal**". Kamus bab 10 tiada entri motosikal. Dikesan oleh ujian penuh
-  selepas perkataan itu ditambah dalam senarai kata BM.
+### Bab 10 "motosikal" (arahan guru: "terjemahkan kepada BI")
+Kamus `hapt-src` bab 10 dan 11 (`raw`): "motosikal" menjadi "a motorcycle" dalam EN. VERSI 1.9.3, `sw.js` `t4-pwa-25-permainan`.
+Disahkan dalam `index.html`, permainan dan Cabaran Campuran; `uji.mjs 10 3` LULUS. `diketahui.json` kosong.
