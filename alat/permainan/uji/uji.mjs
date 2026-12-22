@@ -165,7 +165,8 @@ const BM_KATA = new RegExp('\\b(' + [
   'Objek', 'Imej', 'Rajah', 'Graf', 'graf', 'paksi simetri', 'punca', 'Punca', 'ungkapan kuadratik', 'pintasan', 'Selesaikan',
   'Lakaran', 'lakaran', 'persamaan', 'fungsi', 'berbentuk', 'kolam', 'dawai', 'laluan', 'titik', 'lengkok', 'sempit', 'lebar', 'Cari', 'nombor',
   'Lorek', 'lorek', 'lorekan', 'dilorek', 'berlorek', 'kawasan', 'mewakili', 'Semak', 'Tunjukkan', 'Senaraikan', 'unsur', 'bilangan', 'sahaja',
-  'murid', 'orang', 'Tekan', 'butang', 'bulatan', 'pelengkap', 'persilangan', 'kesatuan', 'manakah', 'Hitung', 'dan'
+  'murid', 'orang', 'Tekan', 'butang', 'bulatan', 'pelengkap', 'persilangan', 'kesatuan', 'manakah', 'Hitung', 'dan',
+  'bucu', 'Bucu', 'tepi', 'Tepi', 'darjah', 'Darjah', 'terarah', 'berpemberat', 'subgraf', 'pokok', 'rangkaian', 'Rangkaian', 'jarak', 'terpendek', 'jalan', 'stesen', 'kereta', 'Nama'
 ].join('|') + ')\\b');
 const kunciSimpan = 'T4-G-B' + String(BAB).padStart(2, '0');
 /* sisa terjemahan yang sudah wujud dalam modul asal (bukan ralat permainan) */
@@ -373,8 +374,8 @@ ujiInvarian();
 for (let i = 1; i <= ULANG; i++) { await mainSekali('ms', i); }
 await mainSekali('en', 1);
 /* bab dengan Misi Berperingkat: pastikan soalan ke-2 peringkat pertama ialah penjana dua pilihan (kursor 1 bagi Bab 3, modul 7) */
-const HG_BAB_ADA_BOS = { 1: true, 4: true };
-const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 } };
+const HG_BAB_ADA_BOS = { 1: true, 4: true, 5: true };
+const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 }, 5: { 1: 4 } };
 if (GERBANG_DUA[BAB]) await mainSekali('ms', 'gerbang', { rot: GERBANG_DUA[BAB] }, true);
 /* bab dengan bos: bos gagal pada cubaan pertama, kemudian cuba semula */
 if (HG_BAB_ADA_BOS[BAB]) await mainSekali('ms', 'bos-gagal', null, false, true);
