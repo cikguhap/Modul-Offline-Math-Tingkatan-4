@@ -24,6 +24,7 @@
     'html.hg-kad .hg-stage .opts>button{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}html.hg-kad .hg-stage .opts>button .m{white-space:normal}' +
     'html.hg-kad .hg-stage .opts:has(>button:nth-child(2):last-child){display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     'html.hg-kad .hg-stage .opts:has(>button:nth-child(2):last-child)>button{margin:0;text-align:center;justify-content:center}' +
+    '.hg-stage .hg-rapat table{min-width:0!important;width:100%;font-size:.8rem}.hg-stage .hg-rapat th,.hg-stage .hg-rapat td{padding:5px 4px!important;white-space:normal!important;overflow-wrap:normal}' +
     /* soalan lorek: sasaran sentuh >= 44 px */
     '.hg-stage .hg-lorek .vchips button,.hg-stage .hg-lorek .actions button{min-height:44px;min-width:44px}';
   (doc.head || doc.documentElement).appendChild(gaya);
@@ -122,6 +123,9 @@
   function balutPanjang() {
     var s = doc.querySelector('section.hg-on .hg-stage');
     if (!s) return;
+    /* jadual yang lebih lebar daripada bekasnya (Bab 10 pada 320-360 px: lajur "Sebenar" terlindung) dirapatkan */
+    var tb = s.querySelectorAll('.tblwrap');
+    for (var j = 0; j < tb.length; j++) if (tb[j].scrollWidth > tb[j].clientWidth + 2) tb[j].classList.add('hg-rapat');
     var m = s.querySelectorAll('.m'), had = doc.documentElement.clientWidth;
     for (var i = 0; i < m.length; i++) {
       var e = m[i];
@@ -161,6 +165,7 @@
 
     var kad = Uref.h('div', 'qcard', (Q.tag ? '<span class="tag">' + Q.tag + '</span>' : '') + (Q.q ? '<div class="q">' + Q.q + '</div>' : ''));
     kad.setAttribute('data-hap-gen', String(e.gi));
+    st.ans = spec.ans;          /* untuk ujian automatik sahaja (_uji) */
     s.appendChild(kad);
     var pegang = Uref.h('div', '');
     kad.appendChild(pegang);
@@ -211,7 +216,7 @@
       var vs = s.querySelector('.vshade[data-ans]');
       if (vs) return { type: 'lorek', ans: vs.getAttribute('data-ans').split(',').filter(Boolean) };
       var hh = window.HAP_HELP && window.HAP_HELP.handles || [];
-      for (var i = hh.length - 1; i >= 0; i--) { var h = hh[i]; if (h.el && s.contains(h.el) && h.key) return h.key(); }
+      for (var i = hh.length - 1; i >= 0; i--) { var h = hh[i]; if (h.el && s.contains(h.el) && h.key) { var k = h.key(); if (k && k.type === 'num' && semasa) k.tepat = semasa.ans; return k; } }
       return null;
     }
   };

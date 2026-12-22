@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 22 Dis 2026
-- Status: **Fasa 2: Bab 1 hingga Bab 8 pada main (`c13f69c`, selepas PR #11). Bab 9 (Pokok Peluang) siap dalam `permainan/t4-bab09`, menunggu semakan guru.** Empat isu modul asal menunggu arahan guru. Ringkasan semasa: **bahagian 19**.
+- Status: **Fasa 2: Bab 1 hingga Bab 9 pada main (`01eb5e3`, PR #12). Bab 10 (Misi Bajet Bulanan) siap dalam `permainan/t4-bab10`, menunggu semakan guru.** Seterusnya Cabaran Campuran. Empat isu modul asal menunggu arahan guru. Ringkasan semasa: **bahagian 20**.
 
 ---
 
@@ -41,8 +41,8 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | 6 | Ketaksamaan Linear dalam Dua Pemboleh Ubah | 7 (6.1.1–6.2.4) | 22 | 46 | Siap | Siap (PR #8 digabungkan) |
 | 7 | Graf Gerakan | 7 (7.1.1–7.2.4) | 23 | 45 | Siap | Siap (PR #9 digabungkan) |
 | 8 | Sukatan Serakan Data Tak Terkumpul | 8 (8.1.1–8.2.6) | 26 | 53 | Siap | Siap (PR #10 digabungkan) |
-| 9 | Kebarangkalian Peristiwa Bergabung | 8 (9.1.1–9.4.1) | 24 | 51 | Siap | Siap dalam cawangan (menunggu PR digabungkan) |
-| 10 | Matematik Pengguna: Pengurusan Kewangan | 2 (10.1.1–10.1.2) | 9 | 14 | Siap | Belum |
+| 9 | Kebarangkalian Peristiwa Bergabung | 8 (9.1.1–9.4.1) | 24 | 51 | Siap | Siap (PR #12 digabungkan) |
+| 10 | Matematik Pengguna: Pengurusan Kewangan | 2 (10.1.1–10.1.2) | 9 | 14 | Siap | Siap dalam cawangan (menunggu PR digabungkan) |
 | – | Cabaran Campuran | – | – | – | Siap | Belum |
 
 ---
@@ -146,8 +146,8 @@ Cara permainan berfungsi:
 | 6 | `permainan/t4-bab06` | Kawal Rantau | Digabungkan (PR #8) |
 | 7 | `permainan/t4-bab07` | Perlumbaan Perjalanan | Digabungkan (PR #9) |
 | 8 | `permainan/t4-bab08` | Detektif Data | Digabungkan (PR #10) |
-| 9 | `permainan/t4-bab09` | Pokok Peluang | PR dibuka, menunggu semakan guru |
-| 10 | `permainan/t4-bab10` | Misi Bajet Bulanan | Belum |
+| 9 | `permainan/t4-bab09` | Pokok Peluang | Digabungkan (PR #12) |
+| 10 | `permainan/t4-bab10` | Misi Bajet Bulanan | PR dibuka, menunggu semakan guru |
 | 11 | `permainan/t4-campuran` | Pertarungan Pulau | Belum |
 
 Setiap cawangan dibuat daripada `main` selepas PR sebelumnya digabungkan oleh guru.
@@ -199,7 +199,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 1, 3, 4, 5, 6, 7, 8 dan pembaikan EN Bab 3 digabungkan (PR #2, #4 hingga #10); Bab 9 menunggu semakan; Bab 10 belum
+- [ ] PR 2–10: Bab 1, 3, 4, 5, 6, 7, 8 dan pembaikan EN Bab 3 digabungkan (PR #2, #4 hingga #10); Bab 9 digabungkan (PR #12); Bab 10 menunggu semakan
 - [ ] PR 11: Cabaran Campuran
 
 ### Ralat diketahui
@@ -664,6 +664,7 @@ Cawangan `permainan/t4-bab08` (daripada main `d4cf84e`, selepas PR #9). **Siap, 
 | 6 | #8 (digabungkan) | `permainan/t4-bab06` |
 | 7 | #9 (digabungkan) | `permainan/t4-bab07` |
 | 8 | #10 (digabungkan) | `permainan/t4-bab08` |
+| 9 | #12 (digabungkan) | `permainan/t4-bab09` |
 
 ### Isu modul asal yang belum selesai (menunggu arahan guru)
 PR #11 (PROGRESS.md dan `diketahui.json`) kemudian digabungkan ke main (`c13f69c`). Keempat-empat isu wujud dalam modul ulang kaji (`index.html`), bukan dalam kod permainan. Permainan memaparkan teks modul
@@ -700,7 +701,8 @@ semula; keputusan cubaan yang gagal dibatalkan.
 | 6 | 🗺️ Kawal Rantau | Kad Pantas, kemudian Misi | Kad SP 6.1.2, 6.2.2 × 3; misi SP 6.1.1, 6.1.3, 6.2.1, 6.2.3, 6.2.4 × 3 | 25 | 46, guna semula | Kawal Penuh |
 | 7 | 🏎️ Perlumbaan Perjalanan | Perlumbaan | 7 pusingan (SP 7.1.1–7.2.4) × 3 | 21 | 45, guna semula | – |
 | 8 | 🕵️ Detektif Data | Misi Berperingkat | 8 peringkat (SP 8.1.1–8.2.6) × 3 | 28 | 53, guna semula | Kes Terakhir |
-| 9 (menunggu PR) | 🌳 Pokok Peluang | Kad Pantas, kemudian Misi | Kad SP 9.2.1, 9.3.1 × 3; misi SP 9.1.1, 9.2.2, 9.2.3, 9.3.2, 9.3.3, 9.4.1 × 3 | 28 | 51, guna semula | Puncak Pokok |
+| 9 | 🌳 Pokok Peluang | Kad Pantas, kemudian Misi | Kad SP 9.2.1, 9.3.1 × 3; misi SP 9.1.1, 9.2.2, 9.2.3, 9.3.2, 9.3.3, 9.4.1 × 3 | 28 | 51, guna semula | Puncak Pokok |
+| 10 (menunggu PR) | 💰 Misi Bajet Bulanan | Kad Pantas, kemudian Misi | Kad SP 10.1.1 × 6; misi SP 10.1.1, 10.1.2 × 3 | 16 | 14, guna semula | Bajet Akhir (2 setiap SP) |
 
 Penjana bergilir merentas main (kursor disimpan dalam `localStorage` `T4-G-B0N`). Dengan itu, 3 hingga 4 kali main meliputi semua
 penjana setiap bab. Konfigurasi setiap bab dalam `alat/permainan/bab/babNN.js`.
@@ -710,6 +712,7 @@ Perubahan dikongsi yang terkumpul dalam `jambatan.js`:
 - Bab 6: pilihan panjang dalam Kad Pantas dibalut.
 - Bab 8: ungkapan matematik yang lebih lebar daripada kad dibalut, dan `<wbr>` dimasukkan selepas ungkapan yang melekat
   pada teks seterusnya.
+- Bab 10: jadual yang lebih lebar daripada bekasnya dirapatkan; `_uji().tepat` (nilai jawapan tepat) untuk ujian sahaja.
 
 ### Cara ujian
 Semua ujian dijalankan dengan Node, Playwright dan Microsoft Edge. Playwright dipasang di luar repo; tiada `package.json`
@@ -743,7 +746,7 @@ dikomit.
 
 ### Langkah seterusnya
 1. Bab 9 (Pokok Peluang 🌳): siap, lihat bahagian 19.
-2. Bab 10 (Misi Bajet Bulanan), kemudian Cabaran Campuran (Pertarungan Pulau).
+2. Bab 10: siap, lihat bahagian 20. Kemudian Cabaran Campuran (Pertarungan Pulau).
 3. PR pembaikan modul bagi empat isu di atas, jika guru mengarahkan.
 4. Ujian pada telefon sebenar selepas GitHub Pages dikemas kini.
 
@@ -751,7 +754,7 @@ dikomit.
 
 ## 19. Status Fasa 2: T4 Bab 9 (22 Dis 2026)
 
-Cawangan `permainan/t4-bab09` (daripada main `c13f69c`, selepas PR #11). **Siap, menunggu semakan guru.**
+Cawangan `permainan/t4-bab09` (daripada main `c13f69c`, selepas PR #11). **Siap, digabungkan ke main (PR #12, 22 Dis 2026; main `01eb5e3`).**
 
 ### Apa yang dibina
 - `bab/bab09.js`: **Pokok Peluang** (🌳), mengikut pelan bahagian 3 (Kad Pantas, kemudian Misi Berperingkat).
@@ -789,5 +792,45 @@ Cawangan `permainan/t4-bab09` (daripada main `c13f69c`, selepas PR #11). **Siap,
   dan Bab 6 bermula dengan kad SP 6.1.2. Ralat permainan yang kecil, belum dibaiki. Bab 9 menetapkan julatnya sendiri.
 
 ### Langkah seterusnya
+1. Selesai: PR #12 digabungkan.
+2. Bab 10: lihat bahagian 20.
+
+---
+
+## 20. Status Fasa 2: T4 Bab 10 (22 Dis 2026)
+
+Cawangan `permainan/t4-bab10` (daripada main `01eb5e3`, selepas PR #12). **Siap, menunggu semakan guru.**
+
+### Apa yang dibina
+- `bab/bab10.js`: **Misi Bajet Bulanan** (💰), mengikut pelan bahagian 3 (Kad Pantas, kemudian Misi Berperingkat).
+  - **Fasa 1 Kad Pantas**: SP 10.1.1, 6 kad daripada penjana aneka pilihan (0, 3 dan 7 modul 1).
+  - **Fasa 2 Misi Berperingkat**: SP 10.1.1 (penjana 1, 2, 4, 5, 6) dan SP 10.1.2, 3 soalan setiap peringkat, lulus 2.
+  - Bos **Bajet Akhir** (🚩): 4 soalan Cabaran, lulus 3. **Untuk semakan guru:** bab ini hanya ada dua SP, jadi bos mengambil
+    2 soalan daripada setiap SP (bab lain: 4 SP berlainan).
+  - Semua soalan ialah penjana modul sedia ada. **Tiada penjana baharu.**
+- `enjin.js`: pilihan `penjana` bagi setiap pusingan (hadkan penjana; Kad Pantas yang dihadkan mempunyai kursor `rotKad`),
+  dan bos mengira setiap modul sekali sahaja. Bab 1 hingga 9 tidak menggunakan `penjana` dan tidak berubah.
+- `jambatan.js`: jadual yang lebih lebar daripada bekasnya dirapatkan. Sebelum ini pada 320 px lajur "Sebenar (RM)" dalam
+  jadual perbelanjaan terlindung di sebelah kanan. Paparan dalam permainan sahaja; modul tidak diubah.
+- `bina.mjs`: `BAB = [1, ..., 10]`, VERSI 1.9.0, `sw.js` VERSI `t4-pwa-22-permainan`. `index.html` tidak berubah.
+- `uji/uji.mjs`: Bab 10 (bos, main gerbang dua pilihan modul 2 kursor 4, kata BM); cubaan semula bos dibezakan mengikut penjana.
+
+### Liputan soalan
+- 14 penjana (modul 1: 8, modul 2: 6). 16 soalan setiap main: **2 kali main** meliputi semuanya.
+- Perbezaan dengan modul asal (kekal dalam modul sahaja): tangga langkah berpandu, kad tip dan penjelajah interaktif.
+
+### Keputusan ujian
+- `uji.mjs 10 3`: 3 kali main BM + 1 EN + main gerbang + main bos gagal, 16/16 soalan sah setiap main, skor = jangkaan,
+  ralat konsol 0, internet disekat, EN tiada sisa BM.
+- Imbasan setiap penjana (20 sampel, 280 soalan) BM dan EN pada 320, 360 dan 390 px: tiada limpahan, ralat 0. Pada 360 px,
+  setiap kunci nombor diterima seperti dipaparkan (termasuk perpuluhan dan tanda tolak) dan jawapan salah ditolak.
+  Diulang dengan 150 sampel setiap penjana (2 100 soalan, 1 066 jawapan nombor, BM 360 px): 0 ditolak.
+- Regresi (`enjin.js` dan `jambatan.js` berubah): Bab 1 hingga 9: semua LULUS (Bab 9 tiga larian).
+- Pembetulan ujian Bab 9: fungsi `pecahan` (PR #12) meneka pecahan daripada kunci yang dipaparkan dan terlepas nilai seperti
+  8/21 ("0.381"), jadi ujian boleh gagal secara rawak. Kini ujian menggunakan nilai tepat daripada `_uji().tepat` (`jambatan.js`,
+  untuk ujian sahaja). Disemak dengan 5 452 jawapan nombor Bab 9: semua diterima. Permainan tidak terjejas.
+- Belum diuji: telefon sebenar, Safari iPhone, Service Worker melalui GitHub Pages, bunyi dan getaran.
+
+### Langkah seterusnya
 1. Guru menyemak dan menggabungkan PR.
-2. Selepas digabungkan: Bab 10 (Misi Bajet Bulanan) dalam `permainan/t4-bab10`.
+2. Selepas digabungkan: Cabaran Campuran (Pertarungan Pulau) dalam `permainan/t4-campuran`.
