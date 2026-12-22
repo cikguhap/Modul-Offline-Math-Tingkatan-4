@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 22 Dis 2026
-- Status: **Fasa 2: Bab 1 hingga Bab 9 pada main (`01eb5e3`, PR #12). Bab 10 (Misi Bajet Bulanan) siap dalam `permainan/t4-bab10`, menunggu semakan guru.** Seterusnya Cabaran Campuran. Empat isu modul asal menunggu arahan guru. Ringkasan semasa: **bahagian 20**.
+- Status: **Fasa 2: Bab 1 hingga Bab 10 pada main (`041d4fe`, PR #13). Empat isu modul asal dibaiki dalam `modul/t4-empat-isu`, menunggu semakan guru.** Seterusnya Cabaran Campuran. Ringkasan semasa: **bahagian 21**.
 
 ---
 
@@ -42,7 +42,7 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | 7 | Graf Gerakan | 7 (7.1.1–7.2.4) | 23 | 45 | Siap | Siap (PR #9 digabungkan) |
 | 8 | Sukatan Serakan Data Tak Terkumpul | 8 (8.1.1–8.2.6) | 26 | 53 | Siap | Siap (PR #10 digabungkan) |
 | 9 | Kebarangkalian Peristiwa Bergabung | 8 (9.1.1–9.4.1) | 24 | 51 | Siap | Siap (PR #12 digabungkan) |
-| 10 | Matematik Pengguna: Pengurusan Kewangan | 2 (10.1.1–10.1.2) | 9 | 14 | Siap | Siap dalam cawangan (menunggu PR digabungkan) |
+| 10 | Matematik Pengguna: Pengurusan Kewangan | 2 (10.1.1–10.1.2) | 9 | 14 | Siap | Siap (PR #13 digabungkan) |
 | – | Cabaran Campuran | – | – | – | Siap | Belum |
 
 ---
@@ -147,7 +147,7 @@ Cara permainan berfungsi:
 | 7 | `permainan/t4-bab07` | Perlumbaan Perjalanan | Digabungkan (PR #9) |
 | 8 | `permainan/t4-bab08` | Detektif Data | Digabungkan (PR #10) |
 | 9 | `permainan/t4-bab09` | Pokok Peluang | Digabungkan (PR #12) |
-| 10 | `permainan/t4-bab10` | Misi Bajet Bulanan | PR dibuka, menunggu semakan guru |
+| 10 | `permainan/t4-bab10` | Misi Bajet Bulanan | Digabungkan (PR #13) |
 | 11 | `permainan/t4-campuran` | Pertarungan Pulau | Belum |
 
 Setiap cawangan dibuat daripada `main` selepas PR sebelumnya digabungkan oleh guru.
@@ -199,7 +199,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 1, 3, 4, 5, 6, 7, 8 dan pembaikan EN Bab 3 digabungkan (PR #2, #4 hingga #10); Bab 9 digabungkan (PR #12); Bab 10 menunggu semakan
+- [ ] PR 2–10: Bab 1, 3, 4, 5, 6, 7, 8 dan pembaikan EN Bab 3 digabungkan (PR #2, #4 hingga #10); Bab 9 digabungkan (PR #12); Bab 10 digabungkan (PR #13)
 - [ ] PR 11: Cabaran Campuran
 
 ### Ralat diketahui
@@ -665,8 +665,9 @@ Cawangan `permainan/t4-bab08` (daripada main `d4cf84e`, selepas PR #9). **Siap, 
 | 7 | #9 (digabungkan) | `permainan/t4-bab07` |
 | 8 | #10 (digabungkan) | `permainan/t4-bab08` |
 | 9 | #12 (digabungkan) | `permainan/t4-bab09` |
+| 10 | #13 (digabungkan) | `permainan/t4-bab10` |
 
-### Isu modul asal yang belum selesai (menunggu arahan guru)
+### Isu modul asal (dibaiki 22 Dis 2026, lihat bahagian 21)
 PR #11 (PROGRESS.md dan `diketahui.json`) kemudian digabungkan ke main (`c13f69c`). Keempat-empat isu wujud dalam modul ulang kaji (`index.html`), bukan dalam kod permainan. Permainan memaparkan teks modul
 sebagaimana adanya. Modul tidak diubah tanpa arahan guru (keputusan guru 2). Cadangan: satu PR pembaikan modul berasingan,
 seperti PR #4, selepas guru memberi arahan.
@@ -702,7 +703,7 @@ semula; keputusan cubaan yang gagal dibatalkan.
 | 7 | 🏎️ Perlumbaan Perjalanan | Perlumbaan | 7 pusingan (SP 7.1.1–7.2.4) × 3 | 21 | 45, guna semula | – |
 | 8 | 🕵️ Detektif Data | Misi Berperingkat | 8 peringkat (SP 8.1.1–8.2.6) × 3 | 28 | 53, guna semula | Kes Terakhir |
 | 9 | 🌳 Pokok Peluang | Kad Pantas, kemudian Misi | Kad SP 9.2.1, 9.3.1 × 3; misi SP 9.1.1, 9.2.2, 9.2.3, 9.3.2, 9.3.3, 9.4.1 × 3 | 28 | 51, guna semula | Puncak Pokok |
-| 10 (menunggu PR) | 💰 Misi Bajet Bulanan | Kad Pantas, kemudian Misi | Kad SP 10.1.1 × 6; misi SP 10.1.1, 10.1.2 × 3 | 16 | 14, guna semula | Bajet Akhir (2 setiap SP) |
+| 10 | 💰 Misi Bajet Bulanan | Kad Pantas, kemudian Misi | Kad SP 10.1.1 × 6; misi SP 10.1.1, 10.1.2 × 3 | 16 | 14, guna semula | Bajet Akhir (2 setiap SP) |
 
 Penjana bergilir merentas main (kursor disimpan dalam `localStorage` `T4-G-B0N`). Dengan itu, 3 hingga 4 kali main meliputi semua
 penjana setiap bab. Konfigurasi setiap bab dalam `alat/permainan/bab/babNN.js`.
@@ -799,7 +800,7 @@ Cawangan `permainan/t4-bab09` (daripada main `c13f69c`, selepas PR #11). **Siap,
 
 ## 20. Status Fasa 2: T4 Bab 10 (22 Dis 2026)
 
-Cawangan `permainan/t4-bab10` (daripada main `01eb5e3`, selepas PR #12). **Siap, menunggu semakan guru.**
+Cawangan `permainan/t4-bab10` (daripada main `01eb5e3`, selepas PR #12). **Siap, digabungkan ke main (PR #13, 22 Dis 2026; main `041d4fe`).**
 
 ### Apa yang dibina
 - `bab/bab10.js`: **Misi Bajet Bulanan** (💰), mengikut pelan bahagian 3 (Kad Pantas, kemudian Misi Berperingkat).
@@ -832,5 +833,37 @@ Cawangan `permainan/t4-bab10` (daripada main `01eb5e3`, selepas PR #12). **Siap,
 - Belum diuji: telefon sebenar, Safari iPhone, Service Worker melalui GitHub Pages, bunyi dan getaran.
 
 ### Langkah seterusnya
-1. Guru menyemak dan menggabungkan PR.
-2. Selepas digabungkan: Cabaran Campuran (Pertarungan Pulau) dalam `permainan/t4-campuran`.
+1. Selesai: PR #13 digabungkan.
+2. Seterusnya: Cabaran Campuran (Pertarungan Pulau) dalam `permainan/t4-campuran`.
+
+---
+
+## 21. Pembaikan empat isu modul asal (22 Dis 2026)
+
+Cawangan `modul/t4-empat-isu` (daripada main `041d4fe`). **Menunggu semakan guru.** Arahan guru: "1. buat baris baru,
+2. terjemah kepada car, bus, cycling. 3. english saja. 4. paparkan pecahan sahaja".
+
+| # | Perubahan dalam `index.html` | Meliputi |
+|---|---|---|
+| 1 | `hx-cc8997f5e`, `fromStep`: `<br>` sebelum arahan soalan pilihan | Bab 8, Cabaran Campuran |
+| 2 | Kamus `hapt-src` bab 2 dan 11 (`raw`): bus, car, walking, cycling, motorcycle | Bab 2, Cabaran Campuran (EN) |
+| 3 | Kamus `hapt-src` bab 7 (`raw`): tag soalan "Average speed" dan "Acceleration" | Bab 7 (EN) |
+| 4 | `hx-cd5c23cd9`: `PH()` memberi Petak Jawapan pecahan sahaja (`help.answer`, `help.accepted`); kamus bab 9 | Bab 9 |
+
+- Penyemak jawapan tidak diubah: perpuluhan tepat masih diterima.
+- Cabaran Campuran tidak memuatkan Petak Jawapan, jadi isu 4 tidak wujud di situ.
+- Soalan **bilangan** (jawapan nombor bulat) Bab 9 masih memaparkan julat lama dalam Petak Jawapan, contohnya
+  "5.999999999994 hingga 6.000000000006". Nilai yang dipaparkan betul dan diterima. Tidak diubah (di luar arahan).
+- `permainan.html` dibina semula (VERSI 1.9.1), `sw.js` VERSI `t4-pwa-23-permainan`.
+- `uji.mjs`: invarian kekal ketat secara lalai; bagi cawangan ini jalankan dengan
+  `HG_BLOK_DIUBAH=hx-cc8997f5e,hx-cd5c23cd9`. `diketahui.json` dikosongkan.
+
+### Keputusan ujian
+- 150 sampel setiap penjana, dalam `index.html` sendiri dan dalam permainan, BM dan EN, Bab 2, 7, 8, 9: isu tidak lagi
+  wujud. Bab 9: setiap pecahan yang dipaparkan (termasuk langkah berpandu pertama) ditaip semula dan diterima.
+- Cabaran Campuran (100 sampel setiap penjana Bab 2, 7, 8, 9): isu 1 hingga 3 tidak lagi wujud.
+- `uji.mjs` Bab 1 hingga 10: semua LULUS.
+- Belum diuji: telefon sebenar, Safari iPhone, Service Worker melalui GitHub Pages, bunyi dan getaran.
+
+### Masih terbuka
+- Label SP bos Bab 6 memaparkan "6.1.2–6.2.4" (sepatutnya 6.1.1–6.2.4).

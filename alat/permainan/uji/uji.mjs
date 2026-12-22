@@ -179,7 +179,7 @@ const BM_KATA = new RegExp('\\b(' + [
   'laju', 'Laju', 'jarak', 'Jarak', 'masa', 'Masa', 'pecutan', 'nyahpecutan', 'pegun', 'purata', 'perjalanan', 'Perjalanan', 'minit', 'jam', 'saat', 'luas', 'Luas', 'kecerunan', 'seragam', 'tempoh', 'bergerak', 'Pecutan',
   'serakan', 'Serakan', 'julat', 'Julat', 'kuartil', 'Kuartil', 'varians', 'Varians', 'sisihan piawai', 'Sisihan', 'plot kotak', 'batang', 'daun', 'pencilan', 'konsisten', 'markah', 'set data', 'cerapan',
   'kebarangkalian', 'Kebarangkalian', 'peristiwa', 'bergabung', 'bersandar', 'Bersandar', 'saling eksklusif', 'kesudahan', 'ruang sampel', 'Ruang sampel', 'guli', 'dadu', 'syiling', 'dilambung', 'diputar', 'pemutar', 'rawak', 'pemulangan', 'Pemulangan', 'Konjektur', 'Pendaraban', 'Rumus', 'keping', 'kad', 'merah', 'biru', 'hijau', 'kuning', 'gambar', 'angka', 'gol', 'sepakan', 'lulus', 'hujan', 'ganjil', 'genap', 'bernombor',
-  'simpanan', 'Simpanan', 'menyimpan', 'perbelanjaan', 'Perbelanjaan', 'pendapatan', 'Pendapatan', 'gaji', 'Keperluan', 'keperluan', 'Kehendak', 'kehendak', 'matlamat', 'Matlamat', 'kewangan', 'Kewangan', 'sebulan', 'bulanan', 'tetap', 'Tetap', 'Kelaskan', 'harga', 'berharga', 'sewa', 'bil', 'wang', 'tabung', 'Langkah', 'langkah', 'pelan', 'Pelan', 'Aliran tunai'
+  'simpanan', 'Simpanan', 'menyimpan', 'perbelanjaan', 'Perbelanjaan', 'pendapatan', 'Pendapatan', 'gaji', 'Keperluan', 'keperluan', 'Kehendak', 'kehendak', 'matlamat', 'Matlamat', 'kewangan', 'Kewangan', 'sebulan', 'bulanan', 'tetap', 'Tetap', 'Kelaskan', 'harga', 'berharga', 'sewa', 'bil', 'wang', 'tabung', 'Langkah', 'langkah', 'pelan', 'Pelan', 'Aliran tunai', 'bas', 'berbasikal', 'motosikal', 'berjalan'
 ].join('|') + ')\\b');
 const kunciSimpan = 'T4-G-B' + String(BAB).padStart(2, '0');
 /* sisa terjemahan yang sudah wujud dalam modul asal (bukan ralat permainan) */
@@ -400,7 +400,11 @@ function ujiInvarian() {
   /* kamus terjemahan (hapt-src) boleh dibaiki atas arahan guru; selain itu index.html mesti sama dengan main */
   const kamus = /<script type="application\/json" id="hapt-src">[\s\S]*?<\/script>/;
   const kamusBerubah = (tanpa.match(kamus) || [''])[0] !== (lama.match(kamus) || [''])[0];
-  lulus(tanpa.replace(kamus, '') === lama.replace(kamus, ''), 'index.html = main kecuali jalur butang dan kamus hapt-src (blok bab tidak berubah)');
+  /* pembaikan modul yang diarahkan guru: senaraikan id blok dalam HG_BLOK_DIUBAH (dipisah koma); lalai: tiada */
+  const dikecualikan = (process.env.HG_BLOK_DIUBAH || '').split(',').filter(Boolean);
+  const tanpaBlok = (s) => dikecualikan.reduce((t, id) => t.replace(new RegExp('<script type="text/plain" id="' + id + '">[\\s\\S]*?</script>'), ''), s.replace(kamus, ''));
+  if (dikecualikan.length) console.log('  NOTA: blok dikecualikan daripada invarian: ' + dikecualikan.join(', '));
+  lulus(tanpaBlok(tanpa) === tanpaBlok(lama), 'index.html = main kecuali jalur butang dan kamus hapt-src (blok bab tidak berubah)');
   if (kamusBerubah) console.log('  NOTA: kamus hapt-src berbeza daripada main (pembaikan terjemahan)');
 }
 
