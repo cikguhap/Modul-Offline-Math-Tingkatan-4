@@ -168,7 +168,8 @@ const BM_KATA = new RegExp('\\b(' + [
   'murid', 'orang', 'Tekan', 'butang', 'bulatan', 'pelengkap', 'persilangan', 'kesatuan', 'manakah', 'Hitung', 'dan',
   'bucu', 'Bucu', 'tepi', 'Tepi', 'darjah', 'Darjah', 'terarah', 'berpemberat', 'subgraf', 'pokok', 'rangkaian', 'Rangkaian', 'jarak', 'terpendek', 'jalan', 'stesen', 'kereta', 'Nama',
   'rantau', 'Rantau', 'ketaksamaan', 'Ketaksamaan', 'memuaskan', 'sempadan', 'garis', 'Garis', 'putus', 'lurus', 'sistem', 'atas', 'bawah', 'kiri', 'kanan', 'paling', 'sekurang', 'selebih', 'tidak melebihi', 'kurang', 'lebih',
-  'laju', 'Laju', 'jarak', 'Jarak', 'masa', 'Masa', 'pecutan', 'nyahpecutan', 'pegun', 'purata', 'perjalanan', 'Perjalanan', 'minit', 'jam', 'saat', 'luas', 'Luas', 'kecerunan', 'seragam', 'tempoh', 'bergerak', 'Pecutan'
+  'laju', 'Laju', 'jarak', 'Jarak', 'masa', 'Masa', 'pecutan', 'nyahpecutan', 'pegun', 'purata', 'perjalanan', 'Perjalanan', 'minit', 'jam', 'saat', 'luas', 'Luas', 'kecerunan', 'seragam', 'tempoh', 'bergerak', 'Pecutan',
+  'serakan', 'Serakan', 'julat', 'Julat', 'kuartil', 'Kuartil', 'varians', 'Varians', 'sisihan piawai', 'Sisihan', 'plot kotak', 'batang', 'daun', 'pencilan', 'konsisten', 'markah', 'set data', 'cerapan'
 ].join('|') + ')\\b');
 const kunciSimpan = 'T4-G-B' + String(BAB).padStart(2, '0');
 /* sisa terjemahan yang sudah wujud dalam modul asal (bukan ralat permainan) */
@@ -393,8 +394,8 @@ ujiInvarian();
 for (let i = 1; i <= ULANG; i++) { await mainSekali('ms', i); }
 await mainSekali('en', 1);
 /* bab dengan Misi Berperingkat: pastikan soalan ke-2 peringkat pertama ialah penjana dua pilihan (kursor 1 bagi Bab 3, modul 7) */
-const HG_BAB_ADA_BOS = { 1: true, 4: true, 5: true, 6: true };
-const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 }, 5: { 1: 4 }, 6: { 7: 3 } };
+const HG_BAB_ADA_BOS = { 1: true, 4: true, 5: true, 6: true, 8: true };
+const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 }, 5: { 1: 4 }, 6: { 7: 3 }, 8: { 1: 1 } };
 if (GERBANG_DUA[BAB]) await mainSekali('ms', 'gerbang', { rot: GERBANG_DUA[BAB] }, true);
 /* bab dengan bos: bos gagal pada cubaan pertama, kemudian cuba semula */
 if (HG_BAB_ADA_BOS[BAB]) await mainSekali('ms', 'bos-gagal', null, false, true);

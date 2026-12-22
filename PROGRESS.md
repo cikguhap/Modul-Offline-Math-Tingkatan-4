@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 22 Dis 2026
-- Status: **Fasa 2: Bab 1 hingga Bab 6 digabungkan (PR #1, #2, #4, #5, #6, #7, #8).** Bab 7 (Perlumbaan Perjalanan) dibina dalam `permainan/t4-bab07`, **PR menunggu semakan guru**. Lihat bahagian 16.
+- Status: **Fasa 2: Bab 1 hingga Bab 7 digabungkan (PR #1, #2, #4 hingga #9).** Bab 8 (Detektif Data) dibina dalam `permainan/t4-bab08`, **PR menunggu semakan guru**. Lihat bahagian 17.
 
 ---
 
@@ -39,8 +39,8 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | 4 | Operasi Set | 9 (4.1.1–4.3.3) | 28 | 52 | Siap | Siap (PR #6 digabungkan) |
 | 5 | Rangkaian dalam Teori Graf | 5 (5.1.1–5.1.5) | 19 | 35 | Siap | Siap (PR #7 digabungkan) |
 | 6 | Ketaksamaan Linear dalam Dua Pemboleh Ubah | 7 (6.1.1–6.2.4) | 22 | 46 | Siap | Siap (PR #8 digabungkan) |
-| 7 | Graf Gerakan | 7 (7.1.1–7.2.4) | 23 | 45 | Siap | Siap (PR menunggu semakan guru) |
-| 8 | Sukatan Serakan Data Tak Terkumpul | 8 (8.1.1–8.2.6) | 26 | 53 | Siap | Belum |
+| 7 | Graf Gerakan | 7 (7.1.1–7.2.4) | 23 | 45 | Siap | Siap (PR #9 digabungkan) |
+| 8 | Sukatan Serakan Data Tak Terkumpul | 8 (8.1.1–8.2.6) | 26 | 53 | Siap | Siap (PR menunggu semakan guru) |
 | 9 | Kebarangkalian Peristiwa Bergabung | 8 (9.1.1–9.4.1) | 24 | 51 | Siap | Belum |
 | 10 | Matematik Pengguna: Pengurusan Kewangan | 2 (10.1.1–10.1.2) | 9 | 14 | Siap | Belum |
 | – | Cabaran Campuran | – | – | – | Siap | Belum |
@@ -144,8 +144,8 @@ Cara permainan berfungsi:
 | 4 | `permainan/t4-bab04` | Lorek Venn (soalan lorek daripada misi Lorek modul; contoh disahkan guru 22 Dis) | Digabungkan (PR #6) |
 | 5 | `permainan/t4-bab05` | Peta Rangkaian | Digabungkan (PR #7) |
 | 6 | `permainan/t4-bab06` | Kawal Rantau | Digabungkan (PR #8) |
-| 7 | `permainan/t4-bab07` | Perlumbaan Perjalanan | PR dibuka, menunggu semakan guru |
-| 8 | `permainan/t4-bab08` | Detektif Data | Belum |
+| 7 | `permainan/t4-bab07` | Perlumbaan Perjalanan | Digabungkan (PR #9) |
+| 8 | `permainan/t4-bab08` | Detektif Data | PR dibuka, menunggu semakan guru |
 | 9 | `permainan/t4-bab09` | Pokok Peluang | Belum |
 | 10 | `permainan/t4-bab10` | Misi Bajet Bulanan | Belum |
 | 11 | `permainan/t4-campuran` | Pertarungan Pulau | Belum |
@@ -199,7 +199,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 3 (#2), pembaikan EN Bab 3 (#4) dan Bab 1 (#5) digabungkan; 4 (#6) digabungkan; 5 (#7) digabungkan; 6 (#8) digabungkan; 7 (PR dibuka), 7, 8, 9, 10
+- [ ] PR 2–10: Bab 3 (#2), pembaikan EN Bab 3 (#4) dan Bab 1 (#5) digabungkan; 4 (#6) digabungkan; 5 (#7) digabungkan; 6 (#8) digabungkan; 7 (#9) digabungkan; 8 (PR dibuka), 7, 8, 9, 10
 - [ ] PR 11: Cabaran Campuran
 
 ### Ralat diketahui
@@ -566,7 +566,7 @@ Cawangan `permainan/t4-bab06` (daripada main `cdbca2c`, selepas PR #7). **Siap, 
 
 ## 16. Status Fasa 2: T4 Bab 7 (22 Dis 2026)
 
-Cawangan `permainan/t4-bab07` (daripada main `985fee1`, selepas PR #8). **Siap, PR dibuka, menunggu semakan guru.**
+Cawangan `permainan/t4-bab07` (daripada main `985fee1`, selepas PR #8). **Siap, digabungkan ke main (PR #9, 22 Dis 2026).**
 
 ### Apa yang dibina
 - `bab/bab07.js`: **Perlumbaan Perjalanan** (🏎️), mod Perlumbaan seperti Bab 2 (tiada gerbang peringkat, tiada bos).
@@ -601,3 +601,46 @@ Cawangan `permainan/t4-bab07` (daripada main `985fee1`, selepas PR #8). **Siap, 
 ### Langkah seterusnya
 1. Guru menyemak dan menggabungkan PR.
 2. Selepas digabungkan: Bab 8 (Detektif Data) dalam `permainan/t4-bab08`.
+
+---
+
+## 17. Status Fasa 2: T4 Bab 8 (22 Dis 2026)
+
+Cawangan `permainan/t4-bab08` (daripada main `d4cf84e`, selepas PR #9). **Siap, PR dibuka, menunggu semakan guru.**
+
+### Apa yang dibina
+- `bab/bab08.js`: **Detektif Data** (🕵️), Misi Berperingkat (pelan bahagian 3).
+  - 8 peringkat menurut tertib SP 8.1.1 hingga 8.2.6; perbandingan dua set data (SP 8.2.5) dan penyelesaian masalah
+    (SP 8.2.6) di peringkat akhir. 3 soalan setiap peringkat, lulus 2.
+  - Bos **Kes Terakhir** (🚩): 4 soalan Cabaran daripada SP berlainan, lulus 3 (sama dengan Bab 1, 4, 5, 6).
+  - Semua soalan ialah penjana modul sedia ada. **Tiada penjana baharu.**
+- `jambatan.js` (dikongsi): **pembaikan limpahan skrin.** Senarai data panjang dalam ungkapan matematik modul
+  (`.m`, tidak boleh dibalut), contohnya "Arranged: 22, 29, 29, 31, ... 69", terkeluar skrin pada 320 hingga 390 px
+  (27 daripada 530 soalan pada 320 px). Kini hanya ungkapan yang melepasi kad dibenarkan dibalut; ungkapan pendek kekal
+  satu baris. Ungkapan yang diikuti terus oleh teks tebal tanpa ruang ("...69</span><b>Choose...") diberi titik pecah
+  baris `<wbr>`. Perubahan hanya pada paparan dalam permainan; modul tidak diubah. Regresi Bab 1 hingga 7 LULUS.
+- `bina.mjs`: `BAB = [1, ..., 8]`, VERSI 1.7.0, `sw.js` VERSI `t4-pwa-20-permainan`. `index.html` tidak berubah.
+- `uji/uji.mjs`: Bab 8 ada bos dan main gerbang dua pilihan (modul 1, kursor 1); kata BM Bab 8.
+
+### Liputan soalan
+- 53 penjana (modul 1 hingga 8: 7, 8, 6, 7, 6, 7, 6, 6). 3 setiap main: **3 kali main** meliputi semuanya.
+- Perbezaan dengan modul asal (kekal dalam modul sahaja): tangga langkah berpandu (termasuk membina plot kotak langkah demi
+  langkah), kad tip dan penjelajah.
+
+### Keputusan ujian (semua LULUS)
+- `uji.mjs 8 3`: 3 kali main BM + 1 EN + main gerbang + main bos gagal, 28/28 soalan sah setiap main, skor = jangkaan,
+  ralat konsol 0, internet disekat, EN tiada sisa BM.
+- Imbasan setiap penjana (10 sampel, 530 soalan) BM dan EN pada 320, 360 dan 390 px: tiada limpahan selepas pembaikan, ralat 0,
+  EN tiada sisa BM (aksara "|" yang dijumpai ialah kekunci plot batang-dan-daun, contohnya "3 | 0 means 30").
+- Regresi Bab 1 hingga 7 dan imbasan Kad Pantas Bab 6: LULUS.
+
+### Ralat / perkara diketahui
+- **Modul asal SP 8.2.3:** tiada ruang antara senarai data tersusun dan arahan, contohnya "... 68, 69Choose the correct box
+  plot" (BM: "...69Pilih plot kotak yang betul"). Kini tidak lagi terkeluar skrin, tetapi teks masih bercantum. Pembaikan
+  memerlukan perubahan modul (arahan guru).
+- Sisa terjemahan Bab 2 dan Bab 7 masih menunggu arahan guru (bahagian 15 dan 16).
+- Belum diuji pada telefon sebenar.
+
+### Langkah seterusnya
+1. Guru menyemak dan menggabungkan PR.
+2. Selepas digabungkan: Bab 9 (Pokok Peluang) dalam `permainan/t4-bab09`.
