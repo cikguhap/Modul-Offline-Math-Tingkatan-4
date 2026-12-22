@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 22 Dis 2026
-- Status: **Fasa 2: Bab 1 hingga Bab 8 digabungkan ke main (PR #1, #2, #4 hingga #10; main `ad0a221`).** Seterusnya Bab 9 (Pokok Peluang). Tiga isu modul asal menunggu arahan guru. Ringkasan semasa: **bahagian 18**.
+- Status: **Fasa 2: Bab 1 hingga Bab 8 pada main (`c13f69c`, selepas PR #11). Bab 9 (Pokok Peluang) siap dalam `permainan/t4-bab09`, menunggu semakan guru.** Empat isu modul asal menunggu arahan guru. Ringkasan semasa: **bahagian 19**.
 
 ---
 
@@ -41,7 +41,7 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | 6 | Ketaksamaan Linear dalam Dua Pemboleh Ubah | 7 (6.1.1–6.2.4) | 22 | 46 | Siap | Siap (PR #8 digabungkan) |
 | 7 | Graf Gerakan | 7 (7.1.1–7.2.4) | 23 | 45 | Siap | Siap (PR #9 digabungkan) |
 | 8 | Sukatan Serakan Data Tak Terkumpul | 8 (8.1.1–8.2.6) | 26 | 53 | Siap | Siap (PR #10 digabungkan) |
-| 9 | Kebarangkalian Peristiwa Bergabung | 8 (9.1.1–9.4.1) | 24 | 51 | Siap | Belum |
+| 9 | Kebarangkalian Peristiwa Bergabung | 8 (9.1.1–9.4.1) | 24 | 51 | Siap | Siap dalam cawangan (menunggu PR digabungkan) |
 | 10 | Matematik Pengguna: Pengurusan Kewangan | 2 (10.1.1–10.1.2) | 9 | 14 | Siap | Belum |
 | – | Cabaran Campuran | – | – | – | Siap | Belum |
 
@@ -146,7 +146,7 @@ Cara permainan berfungsi:
 | 6 | `permainan/t4-bab06` | Kawal Rantau | Digabungkan (PR #8) |
 | 7 | `permainan/t4-bab07` | Perlumbaan Perjalanan | Digabungkan (PR #9) |
 | 8 | `permainan/t4-bab08` | Detektif Data | Digabungkan (PR #10) |
-| 9 | `permainan/t4-bab09` | Pokok Peluang | Seterusnya (cawangan belum dibuat) |
+| 9 | `permainan/t4-bab09` | Pokok Peluang | PR dibuka, menunggu semakan guru |
 | 10 | `permainan/t4-bab10` | Misi Bajet Bulanan | Belum |
 | 11 | `permainan/t4-campuran` | Pertarungan Pulau | Belum |
 
@@ -199,7 +199,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 1, 3, 4, 5, 6, 7, 8 dan pembaikan EN Bab 3 digabungkan (PR #2, #4 hingga #10); Bab 9 dan 10 belum
+- [ ] PR 2–10: Bab 1, 3, 4, 5, 6, 7, 8 dan pembaikan EN Bab 3 digabungkan (PR #2, #4 hingga #10); Bab 9 menunggu semakan; Bab 10 belum
 - [ ] PR 11: Cabaran Campuran
 
 ### Ralat diketahui
@@ -647,7 +647,7 @@ Cawangan `permainan/t4-bab08` (daripada main `d4cf84e`, selepas PR #9). **Siap, 
 
 ---
 
-## 18. Status semasa (22 Dis 2026, selepas PR #10)
+## 18. Status selepas PR #10 (22 Dis 2026)
 
 ### Status PR
 - **PR #10 (Bab 8, Detektif Data): digabungkan** ke main pada 22 Dis 2026 (main `ad0a221`).
@@ -666,7 +666,7 @@ Cawangan `permainan/t4-bab08` (daripada main `d4cf84e`, selepas PR #9). **Siap, 
 | 8 | #10 (digabungkan) | `permainan/t4-bab08` |
 
 ### Isu modul asal yang belum selesai (menunggu arahan guru)
-Ketiga-tiga isu wujud dalam modul ulang kaji (`index.html`), bukan dalam kod permainan. Permainan memaparkan teks modul
+PR #11 (PROGRESS.md dan `diketahui.json`) kemudian digabungkan ke main (`c13f69c`). Keempat-empat isu wujud dalam modul ulang kaji (`index.html`), bukan dalam kod permainan. Permainan memaparkan teks modul
 sebagaimana adanya. Modul tidak diubah tanpa arahan guru (keputusan guru 2). Cadangan: satu PR pembaikan modul berasingan,
 seperti PR #4, selepas guru memberi arahan.
 
@@ -675,6 +675,7 @@ seperti PR #4, selepas guru memberi arahan.
 | 1 | Bab 8, SP 8.2.3 (plot kotak) | Teks bercantum: "… 68, 69Choose the correct box plot" (BM: "…69Pilih plot kotak yang betul") | BM dan EN | Penjana soalan menulis `</span><b>` tanpa ruang atau baris baharu selepas senarai data tersusun | Tambah ruang atau `<br>` dalam penjana soalan modul 5 Bab 8. Sejak PR #10, teks tidak lagi terkeluar skrin dalam permainan, tetapi masih bercantum |
 | 2 | Bab 2, SP 2.1.4 (penyelesaian masalah) | Kata BM dalam soalan EN: "200 pupils were asked how they get to school: 40% **kereta** and 25% **bas** …" (juga "berbasikal") | EN | Nama kategori pengangkutan dalam penjana peratusan tidak diterjemah oleh kamus `hapt-src` bab 2 | Tambah entri kamus (kereta → car, bas → bus, berbasikal → cycling), atau tampalan templat seperti PR #4 |
 | 3 | Bab 7, SP 7.1.2 dan SP 7.2.3 | Label soalan EN: "**Laju purata\|Average speed**" dan "**Pecutan\|Acceleration**" | EN | Kamus `hapt-src` bab 7 mempunyai entri corak "BM\|EN" (untuk padanan ungkapan dalam kod) yang turut terkena label yang dipaparkan | Hadkan entri itu kepada kod padanan, atau tambah entri label yang lebih khusus ("Laju purata" pada label → "Average speed") |
+| 4 | Bab 9, soalan kebarangkalian (Petak Jawapan) | Petak Jawapan memaparkan jawapan dibundarkan, contohnya "P = 0.1667", tetapi penyemak hanya menerima 0.1666665 hingga 0.1666668 atau pecahan setara. Petak input ditutup selepas Petak Jawapan, tetapi murid yang meniru format itu (0.1667) pada soalan serupa akan ditolak. Soalan berkenaan meminta "pecahan (contohnya 3/8) atau perpuluhan tepat" | BM dan EN | Kunci dipaparkan dengan 4 angka bererti, sedangkan toleransi penyemak ialah ±0% | Paparkan pecahan (1/6) dalam Petak Jawapan, atau terima perpuluhan yang dibundarkan. Paparan dan julat yang diterima disahkan dalam `index.html` sendiri (SP 9.2.2); penolakan nilai bundar diuji melalui permainan |
 
 Isu 2 dan 3 direkod dalam `alat/permainan/uji/diketahui.json`, supaya ujian melaporkannya sebagai DIKETAHUI, bukan GAGAL.
 Selepas dibaiki, keluarkan entri itu supaya ujian mengawasinya semula.
@@ -699,6 +700,7 @@ semula; keputusan cubaan yang gagal dibatalkan.
 | 6 | 🗺️ Kawal Rantau | Kad Pantas, kemudian Misi | Kad SP 6.1.2, 6.2.2 × 3; misi SP 6.1.1, 6.1.3, 6.2.1, 6.2.3, 6.2.4 × 3 | 25 | 46, guna semula | Kawal Penuh |
 | 7 | 🏎️ Perlumbaan Perjalanan | Perlumbaan | 7 pusingan (SP 7.1.1–7.2.4) × 3 | 21 | 45, guna semula | – |
 | 8 | 🕵️ Detektif Data | Misi Berperingkat | 8 peringkat (SP 8.1.1–8.2.6) × 3 | 28 | 53, guna semula | Kes Terakhir |
+| 9 (menunggu PR) | 🌳 Pokok Peluang | Kad Pantas, kemudian Misi | Kad SP 9.2.1, 9.3.1 × 3; misi SP 9.1.1, 9.2.2, 9.2.3, 9.3.2, 9.3.3, 9.4.1 × 3 | 28 | 51, guna semula | Puncak Pokok |
 
 Penjana bergilir merentas main (kursor disimpan dalam `localStorage` `T4-G-B0N`). Dengan itu, 3 hingga 4 kali main meliputi semua
 penjana setiap bab. Konfigurasi setiap bab dalam `alat/permainan/bab/babNN.js`.
@@ -740,12 +742,52 @@ dikomit.
 5. **Belum diuji:** telefon sebenar, Safari iPhone, Service Worker melalui GitHub Pages, bunyi dan getaran.
 
 ### Langkah seterusnya
-1. **Bab 9 (Pokok Peluang 🌳)**, cawangan `permainan/t4-bab09` daripada main `ad0a221`:
-   - Mengikut pelan bahagian 3: Kad Pantas dahulu (klasifikasi peristiwa: bersandar/tak bersandar, saling eksklusif;
-     52 sampel ialah 2 pilihan), kemudian Misi Berperingkat untuk pengiraan kebarangkalian (143 sampel nombor).
-   - 8 modul (SP 9.1.1–9.4.1), 51 penjana, semua guna semula. Tiada penjana baharu, jadi tiada contoh perlu disahkan dahulu.
-   - Perlu disemak: susunan kad berbanding tertib SP (seperti Bab 6), bos, imbasan gambar rajah pokok dan Venn pada 320 px,
-     dan sisa EN.
+1. Bab 9 (Pokok Peluang 🌳): siap, lihat bahagian 19.
 2. Bab 10 (Misi Bajet Bulanan), kemudian Cabaran Campuran (Pertarungan Pulau).
-3. PR pembaikan modul bagi tiga isu di atas, jika guru mengarahkan.
+3. PR pembaikan modul bagi empat isu di atas, jika guru mengarahkan.
 4. Ujian pada telefon sebenar selepas GitHub Pages dikemas kini.
+
+---
+
+## 19. Status Fasa 2: T4 Bab 9 (22 Dis 2026)
+
+Cawangan `permainan/t4-bab09` (daripada main `c13f69c`, selepas PR #11). **Siap, menunggu semakan guru.**
+
+### Apa yang dibina
+- `bab/bab09.js`: **Pokok Peluang** (🌳), mengikut pelan bahagian 3 (Kad Pantas, kemudian Misi Berperingkat).
+  - **Fasa 1 Kad Pantas**: SP 9.2.1 (bersandar atau tak bersandar) dan SP 9.3.1 (saling eksklusif atau tidak), 3 kad
+    setiap SP. Satu daripada 6 penjana SP 9.2.1 meminta jawapan nombor, jadi kad itu memaparkan petak nombor.
+  - **Fasa 2 Misi Berperingkat**: SP 9.1.1, 9.2.2, 9.2.3, 9.3.2, 9.3.3, 9.4.1 menurut tertib, 3 soalan setiap peringkat, lulus 2.
+  - Bos **Puncak Pokok** (🚩): 4 soalan Cabaran daripada SP berlainan, lulus 3.
+  - Semua soalan ialah penjana modul sedia ada. **Tiada penjana baharu.** `enjin.js` dan `jambatan.js` tidak diubah.
+  - **Untuk semakan guru:** SP 9.2.1 dan 9.3.1 dimainkan sebelum SP 9.1.1 (fasa kad dahulu, seperti Bab 3 dan 6).
+- `bina.mjs`: `BAB = [1, ..., 9]`, VERSI 1.8.0, `sw.js` VERSI `t4-pwa-21-permainan`. `index.html` tidak berubah.
+- `uji/uji.mjs`: Bab 9 ada bos dan main gerbang dua pilihan (modul 3, kursor 4); kata BM Bab 9; fungsi `pecahan`
+  menukar kunci perpuluhan yang dibundarkan kepada pecahan (isu 4, bahagian 18).
+
+### Liputan soalan
+- 51 penjana (modul 1 hingga 8: 7, 6, 6, 6, 7, 6, 7, 6). 3 setiap main: **3 kali main** meliputi semuanya.
+- Perbezaan dengan modul asal (kekal dalam modul sahaja): tangga langkah berpandu, kad tip dan penjelajah interaktif.
+  Permainan tidak meminta murid melukis gambar rajah pokok sendiri.
+
+### Keputusan ujian
+- `uji.mjs 9 3`: 3 kali main BM + 1 EN + main gerbang + main bos gagal, 28/28 soalan sah setiap main, skor = jangkaan,
+  ralat konsol 0, internet disekat, EN tiada sisa BM.
+- Imbasan setiap penjana (20 sampel, 1 020 soalan) BM dan EN pada 320, 360 dan 390 px: tiada limpahan skrin, tiada "|",
+  ralat 0, EN tiada sisa BM. Pada 360 px, setiap soalan nombor juga dijawab: kunci (sebagai pecahan jika dibundarkan)
+  diterima dan jawapan salah ditolak.
+- Tangkapan skrin 320 px disemak: gambar rajah pokok, Venn, jadual ruang sampel dan kad dua butang.
+- Regresi (uji.mjs dikongsi berubah): Bab 1 (2 main), 2 (2), 3 (3), 4 (2), 5 (3), 6 (3), 7 (3), 8 (3): semua LULUS.
+
+### Ralat / perkara diketahui
+- Isu 4 (bahagian 18): Petak Jawapan memaparkan perpuluhan bundar yang tidak diterima oleh penyemak.
+- Tulisan dalam gambar rajah pokok kecil pada skrin 320 px (rajah modul diskalakan).
+- Untuk semakan guru (teks modul asal, "EN tiada sisa BM" di atas hanya meliputi senarai kata ujian): huruf singkatan BM kekal
+  dalam EN, contohnya "red marbles (M)", "green marbles (H)", "yellow marbles (K)"; gambar pada syiling diterjemah sebagai "picture".
+- Belum diuji: telefon sebenar, Safari iPhone, Service Worker melalui GitHub Pages, bunyi dan getaran.
+- Label SP bos Bab 6 memaparkan "6.1.2–6.2.4" (sepatutnya bermula 6.1.1), kerana julat diambil daripada pusingan pertama
+  dan Bab 6 bermula dengan kad SP 6.1.2. Ralat permainan yang kecil, belum dibaiki. Bab 9 menetapkan julatnya sendiri.
+
+### Langkah seterusnya
+1. Guru menyemak dan menggabungkan PR.
+2. Selepas digabungkan: Bab 10 (Misi Bajet Bulanan) dalam `permainan/t4-bab10`.

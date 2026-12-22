@@ -69,6 +69,15 @@ async function modulFrame(page) {
   throw new Error('bingkai modul tiada');
 }
 
+/* Bab 9: kunci Petak Jawapan modul ialah perpuluhan yang dibundarkan 4 angka bererti (cth. 1/6 -> 0.1667), tetapi penyemak
+   hanya menerima pecahan atau perpuluhan tepat (PROGRESS.md bahagian 18, isu 4). Cari pecahan termudah yang membundar ke nilai itu. */
+function pecahan(t) {
+  if (!t.includes('.') || t.replace(/^[0.]+/, '').replace('.', '').length < 4) return t;
+  const x = +t, had = 0.5001 * Math.pow(10, -t.split('.')[1].length);
+  for (let d = 2; d <= 2000; d++) { const n = Math.round(x * d); if (Math.abs(n / d - x) <= had) return n + '/' + d; }
+  return t;
+}
+
 async function jawab(fr, mod) {
   // mod: 'betul' | 'salah' | 'bantu' | 'dedah'
   const kunci = await fr.evaluate(() => HG._uji());
@@ -111,7 +120,7 @@ async function jawab(fr, mod) {
     if (dedah) throw new Error('butang Tunjukkan penyelesaian masih ada');
     return jawab(fr, 'betul');
   }
-  if (pilihan) await klikPilihan(kunci.index); else await hantarNombor(kunci.text);
+  if (pilihan) await klikPilihan(kunci.index); else await hantarNombor(BAB === 9 ? pecahan(kunci.text) : kunci.text);
   return pilihan ? 'pilihan' : 'nombor';
 }
 
@@ -169,7 +178,8 @@ const BM_KATA = new RegExp('\\b(' + [
   'bucu', 'Bucu', 'tepi', 'Tepi', 'darjah', 'Darjah', 'terarah', 'berpemberat', 'subgraf', 'pokok', 'rangkaian', 'Rangkaian', 'jarak', 'terpendek', 'jalan', 'stesen', 'kereta', 'Nama',
   'rantau', 'Rantau', 'ketaksamaan', 'Ketaksamaan', 'memuaskan', 'sempadan', 'garis', 'Garis', 'putus', 'lurus', 'sistem', 'atas', 'bawah', 'kiri', 'kanan', 'paling', 'sekurang', 'selebih', 'tidak melebihi', 'kurang', 'lebih',
   'laju', 'Laju', 'jarak', 'Jarak', 'masa', 'Masa', 'pecutan', 'nyahpecutan', 'pegun', 'purata', 'perjalanan', 'Perjalanan', 'minit', 'jam', 'saat', 'luas', 'Luas', 'kecerunan', 'seragam', 'tempoh', 'bergerak', 'Pecutan',
-  'serakan', 'Serakan', 'julat', 'Julat', 'kuartil', 'Kuartil', 'varians', 'Varians', 'sisihan piawai', 'Sisihan', 'plot kotak', 'batang', 'daun', 'pencilan', 'konsisten', 'markah', 'set data', 'cerapan'
+  'serakan', 'Serakan', 'julat', 'Julat', 'kuartil', 'Kuartil', 'varians', 'Varians', 'sisihan piawai', 'Sisihan', 'plot kotak', 'batang', 'daun', 'pencilan', 'konsisten', 'markah', 'set data', 'cerapan',
+  'kebarangkalian', 'Kebarangkalian', 'peristiwa', 'bergabung', 'bersandar', 'Bersandar', 'saling eksklusif', 'kesudahan', 'ruang sampel', 'Ruang sampel', 'guli', 'dadu', 'syiling', 'dilambung', 'diputar', 'pemutar', 'rawak', 'pemulangan', 'Pemulangan', 'Konjektur', 'Pendaraban', 'Rumus', 'keping', 'kad', 'merah', 'biru', 'hijau', 'kuning', 'gambar', 'angka', 'gol', 'sepakan', 'lulus', 'hujan', 'ganjil', 'genap', 'bernombor'
 ].join('|') + ')\\b');
 const kunciSimpan = 'T4-G-B' + String(BAB).padStart(2, '0');
 /* sisa terjemahan yang sudah wujud dalam modul asal (bukan ralat permainan) */
@@ -191,7 +201,7 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, 
   const { N, ps } = await page.evaluate(() => HG_UJI.keadaan());
   const misiPertama = ps.findIndex((p) => p.jenis === 'misi');
   /* peringkat yang sengaja digagalkan (cubaan pertama): modul ditetapkan bagi setiap bab, jika tiada guna misi pertama */
-  const GAGAL_MODUL = { 1: 7, 3: 7, 4: 7, 6: 7 };
+  const GAGAL_MODUL = { 1: 7, 3: 7, 4: 7, 6: 7, 9: 3 };
   const lapGagal = GAGAL_MODUL[BAB] ? ps.findIndex((p) => p.modul === GAGAL_MODUL[BAB] && !p.bos) : misiPertama;
   const lapBos = ps.findIndex((p) => p.bos);
   let bosDilihat = false, bosSalah = false, bosGagalSelesai = false, sebelumBos = null, bosUlang = null;
@@ -394,8 +404,8 @@ ujiInvarian();
 for (let i = 1; i <= ULANG; i++) { await mainSekali('ms', i); }
 await mainSekali('en', 1);
 /* bab dengan Misi Berperingkat: pastikan soalan ke-2 peringkat pertama ialah penjana dua pilihan (kursor 1 bagi Bab 3, modul 7) */
-const HG_BAB_ADA_BOS = { 1: true, 4: true, 5: true, 6: true, 8: true };
-const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 }, 5: { 1: 4 }, 6: { 7: 3 }, 8: { 1: 1 } };
+const HG_BAB_ADA_BOS = { 1: true, 4: true, 5: true, 6: true, 8: true, 9: true };
+const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 }, 5: { 1: 4 }, 6: { 7: 3 }, 8: { 1: 1 }, 9: { 3: 4 } };
 if (GERBANG_DUA[BAB]) await mainSekali('ms', 'gerbang', { rot: GERBANG_DUA[BAB] }, true);
 /* bab dengan bos: bos gagal pada cubaan pertama, kemudian cuba semula */
 if (HG_BAB_ADA_BOS[BAB]) await mainSekali('ms', 'bos-gagal', null, false, true);
