@@ -664,6 +664,7 @@ Cawangan `permainan/t4-bab08` (daripada main `d4cf84e`, selepas PR #9). **Siap, 
 | 6 | #8 (digabungkan) | `permainan/t4-bab06` |
 | 7 | #9 (digabungkan) | `permainan/t4-bab07` |
 | 8 | #10 (digabungkan) | `permainan/t4-bab08` |
+| 9 | #12 (digabungkan) | `permainan/t4-bab09` |
 
 ### Isu modul asal yang belum selesai (menunggu arahan guru)
 PR #11 (PROGRESS.md dan `diketahui.json`) kemudian digabungkan ke main (`c13f69c`). Keempat-empat isu wujud dalam modul ulang kaji (`index.html`), bukan dalam kod permainan. Permainan memaparkan teks modul
@@ -711,6 +712,7 @@ Perubahan dikongsi yang terkumpul dalam `jambatan.js`:
 - Bab 6: pilihan panjang dalam Kad Pantas dibalut.
 - Bab 8: ungkapan matematik yang lebih lebar daripada kad dibalut, dan `<wbr>` dimasukkan selepas ungkapan yang melekat
   pada teks seterusnya.
+- Bab 10: jadual yang lebih lebar daripada bekasnya dirapatkan; `_uji().tepat` (nilai jawapan tepat) untuk ujian sahaja.
 
 ### Cara ujian
 Semua ujian dijalankan dengan Node, Playwright dan Microsoft Edge. Playwright dipasang di luar repo; tiada `package.json`
@@ -822,6 +824,7 @@ Cawangan `permainan/t4-bab10` (daripada main `01eb5e3`, selepas PR #12). **Siap,
   ralat konsol 0, internet disekat, EN tiada sisa BM.
 - Imbasan setiap penjana (20 sampel, 280 soalan) BM dan EN pada 320, 360 dan 390 px: tiada limpahan, ralat 0. Pada 360 px,
   setiap kunci nombor diterima seperti dipaparkan (termasuk perpuluhan dan tanda tolak) dan jawapan salah ditolak.
+  Diulang dengan 150 sampel setiap penjana (2 100 soalan, 1 066 jawapan nombor, BM 360 px): 0 ditolak.
 - Regresi (`enjin.js` dan `jambatan.js` berubah): Bab 1 hingga 9: semua LULUS (Bab 9 tiga larian).
 - Pembetulan ujian Bab 9: fungsi `pecahan` (PR #12) meneka pecahan daripada kunci yang dipaparkan dan terlepas nilai seperti
   8/21 ("0.381"), jadi ujian boleh gagal secara rawak. Kini ujian menggunakan nilai tepat daripada `_uji().tepat` (`jambatan.js`,
