@@ -3,8 +3,8 @@
 Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri dalam repo T5
 (murid dan modul berbeza).
 
-- Dikemas kini: 17 Dis 2026
-- Status: **Fasa 2: Bab 2 (PR #1), Bab 3 (PR #2), pembaikan EN Bab 3 (PR #4) dan Bab 1 (PR #5) digabungkan.** Bab 4 (Lorek Venn): contoh soalan dihantar kepada guru, **menunggu pengesahan sebelum pembinaan**. Lihat bahagian 8 hingga 12.
+- Dikemas kini: 22 Dis 2026
+- Status: **Fasa 2: Bab 2 (PR #1), Bab 3 (PR #2), pembaikan EN Bab 3 (PR #4) dan Bab 1 (PR #5) digabungkan.** Bab 4 (Lorek Venn): contoh disahkan guru 22 Dis 2026, dibina dalam `permainan/t4-bab04`, **PR menunggu semakan guru**. Lihat bahagian 13.
 
 ---
 
@@ -36,7 +36,7 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | 1 | Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah | 8 (1.1.1–1.1.8) | 24 | 52 | Siap | Siap (PR #5 digabungkan) |
 | 2 | Asas Nombor | 4 (2.1.1–2.1.4) | 15 | 27 | Siap | Siap (PR #1 digabungkan) |
 | 3 | Penaakulan Logik | 12 (3.1.1–3.2.6) | 36 | 78 | Siap | Siap (PR #2 digabungkan) |
-| 4 | Operasi Set | 9 (4.1.1–4.3.3) | 28 | 52 | Siap | Contoh soalan menunggu pengesahan guru |
+| 4 | Operasi Set | 9 (4.1.1–4.3.3) | 28 | 52 | Siap | Siap (PR menunggu semakan guru) |
 | 5 | Rangkaian dalam Teori Graf | 5 (5.1.1–5.1.5) | 19 | 35 | Siap | Belum |
 | 6 | Ketaksamaan Linear dalam Dua Pemboleh Ubah | 7 (6.1.1–6.2.4) | 22 | 46 | Siap | Belum |
 | 7 | Graf Gerakan | 7 (7.1.1–7.2.4) | 23 | 45 | Siap | Belum |
@@ -141,7 +141,7 @@ Cara permainan berfungsi:
 | 1 | `permainan/t4-bab02` | PROGRESS.md + enjin + skrip binaan + ujian + shell + butang Mod Permainan + `sw.js` + Bab 2 | Digabungkan (PR #1) |
 | 2 | `permainan/t4-bab03` | Mahkamah Logik (menguji Kad Pantas dan teks EN yang banyak) | Digabungkan (PR #2) |
 | 3 | `permainan/t4-bab01-v2` | Pendakian Parabola | Digabungkan (PR #5; PR #3 ditutup, digantikan) |
-| 4 | `permainan/t4-bab04` | Lorek Venn (penjana baharu, contoh kepada guru dahulu) | Contoh dihantar, menunggu pengesahan (cawangan belum dibuat) |
+| 4 | `permainan/t4-bab04` | Lorek Venn (soalan lorek daripada misi Lorek modul; contoh disahkan guru 22 Dis) | PR dibuka, menunggu semakan guru |
 | 5 | `permainan/t4-bab05` | Peta Rangkaian | Belum |
 | 6 | `permainan/t4-bab06` | Kawal Rantau | Belum |
 | 7 | `permainan/t4-bab07` | Perlumbaan Perjalanan | Belum |
@@ -199,7 +199,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 3 (#2), pembaikan EN Bab 3 (#4) dan Bab 1 (#5) digabungkan; 4 (contoh menunggu pengesahan), 5, 6, 7, 8, 9, 10
+- [ ] PR 2–10: Bab 3 (#2), pembaikan EN Bab 3 (#4) dan Bab 1 (#5) digabungkan; 4 (PR dibuka), 5, 6, 7, 8, 9, 10
 - [ ] PR 11: Cabaran Campuran
 
 ### Ralat diketahui
@@ -421,3 +421,61 @@ Cawangan `modul/t4-bab03-terjemahan-en` (daripada main). Atas arahan guru: "baik
 ### Langkah seterusnya
 1. Guru mengesahkan (atau membetulkan) contoh dalam `bab4_contoh_soalan.md` dan menjawab soalan dalam bahagian akhirnya.
 2. Selepas disahkan: cawangan `permainan/t4-bab04` daripada main, bina, uji, PR.
+
+---
+
+## 13. Status Fasa 2: T4 Bab 4 (22 Dis 2026)
+
+Cawangan `permainan/t4-bab04` (daripada main `685a5b0`). **Siap, PR dibuka, menunggu semakan guru.**
+
+### Keputusan guru (22 Dis 2026: "sah" bagi `bab4_contoh_soalan.md`)
+| # | Soalan dalam bahagian 6 | Dilaksanakan |
+|---|---|---|
+| 1 | Jawapan nombor kawasan | Disahkan. Permainan tidak menyimpan jawapan sendiri: penyemak modul `K.vregions` digunakan |
+| 2 | Tiada markah separa | Lorekan mesti tepat |
+| 3 | Mesej selepas salah | **Dikekalkan seperti modul** (bilangan kawasan tertinggal/berlebihan). Pilihan tanpa perubahan; boleh ditukar |
+| 4 | Semakan kosong | Tidak dikira sebagai cubaan (rentetan, petunjuk dan "Tunjukkan jawapan" tidak terjejas) |
+| 5 | Ungkapan berulang SP 4.3.2 | **Dikekalkan seperti modul.** Pilihan tanpa perubahan; boleh ditukar |
+| 6 | Bentuk permainan | 1 lorek + 2 Cabaran setiap peringkat; bos 2 lorek + 2 Cabaran, lulus 3 |
+| 7 | "Padam" → "Delete" | **Tidak diubah.** Entri "Padam" berada dalam kamus dikongsi `kit`, juga dipakai oleh butang padam papan nombor (di situ "Delete" betul). Pembaikan perlu entri khusus Bab 4 dalam `index.html` dan arahan guru |
+
+### Apa yang dibina
+- `bab/bab04.js`: **Lorek Venn** (🖍️), Misi Berperingkat: 9 peringkat (SP 4.1.1–4.3.3), 3 soalan setiap peringkat, lulus 2.
+  `lorek: 1` pada modul 1, 2, 4, 5, 7, 8 (soalan pertama peringkat ialah soalan lorek). Modul 3, 6, 9: 3 soalan Cabaran.
+  Bos **Cabaran Venn** (🚩): 4 soalan daripada 4 SP berlainan (lorek, Cabaran, lorek, Cabaran), lulus 3.
+- Soalan lorek = **misi "Lorek" modul itu sendiri**. Cangkuk baharu dalam `enjin.js` (CANGKUK) pada `function shadeMission(m, pick, hint) {`
+  mendaftarkan `ask()` misi itu; `jambatan.js` memindahkan kad soalan (`#mNQ`) dan alat lorek (`#mNShade`) ke pentas lalu
+  memanggil `ask()`. Ungkapan, rajah, penyemak, mesej salah, petunjuk (cubaan ke-2) dan "Tunjukkan jawapan" (cubaan ke-3) ialah kod
+  modul yang sudah diterjemah. Cangkuk kedua pada `K.vshade = function (cfg) {` membolehkan jambatan membaca keputusan `onCheck`.
+  Semakan kosong dipintas (fasa tangkap) dengan mesej modul sendiri ("Belum ada kawasan dilorek." / EN daripada sumber modul).
+- Mata soalan lorek: betul semakan pertama 10 (+5 rentetan), betul selepas salah 4, "Tunjukkan jawapan" 0 (didedah, tidak dikira untuk lulus).
+- `enjin.js`: `pilihSoalan` mengasingkan penjana lorek (kursor `rot` hanya bagi penjana lain, jadi Bab 1–3 tidak berubah);
+  `pilihBos` menyokong `lorek` (kursor `rotBosL`, semua soalan daripada modul berlainan); teks bos khusus bab (`teks.bos`, `teks.bosD`);
+  rekod soalan menanda `lorek`.
+- `bina.mjs`: `BAB = [1, 2, 3, 4]`, VERSI 1.3.0, `sw.js` VERSI `t4-pwa-16-permainan`; binaan gagal jika titik cangkuk lorek tiada.
+  `index.html` tidak berubah.
+- `uji/uji.mjs`: jawapan soalan lorek (betul, salah lalu betul, dua kali salah dengan petunjuk, tiga kali salah lalu "Tunjukkan
+  jawapan", semakan kosong sebelum setiap jawapan betul), semakan bos (SP berlainan, 2 lorek), kata BM Bab 4, saiz butang dalam soalan.
+
+### Liputan soalan
+- Penjana bukan lorek: modul 1: 7, 2: 5, 3: 6, 4: 6, 5: 5, 6: 6, 7: 5, 8: 6, 9: 6. Peringkat lorek mengambil 2 setiap main,
+  peringkat masalah 3 setiap main: **4 kali main** meliputi semuanya (modul 1 perlu 4; yang lain 3 atau kurang) (cuba semula peringkat menggunakan penjana seterusnya).
+- Soalan lorek: semua ungkapan dalam kumpulan ungkapan modul (rawak setiap kali, seperti modul).
+- Perbezaan dengan modul asal (kekal dalam modul sahaja): tangga langkah berpandu, kad tip dan penjelajah. Soalan lorek tiada
+  "💡 Saya tersangkut" kerana misi Lorek modul juga tiada; bantuan ialah petunjuk dan "Tunjukkan jawapan" modul.
+
+### Keputusan ujian (semua LULUS)
+- `uji.mjs 4 2`: 2 kali main BM + 1 EN + 1 main bos gagal, 31/31 soalan sah setiap main (8 lorek). Skor = jangkaan.
+  Peringkat 7 gagal lalu cuba semula; bos gagal lalu cuba semula dengan SP lain (cubaan 1 modul 1,3,2,4; cubaan 2 modul 4,6,5,7).
+  Ralat konsol 0, internet disekat, EN tiada sisa BM.
+- 320/360/390 px: tiada tatal mendatar, butang ≥ 44 px (termasuk butang kawasan dan "Semak lorekan").
+- Regresi selepas perubahan enjin: `uji.mjs 1 2`, `uji.mjs 2 2`, `uji.mjs 3 3`: semua LULUS.
+- Bab 4 tiada soalan dua pilihan (imbasan semua penjana), jadi main gerbang dua pilihan tidak diperlukan.
+
+### Ralat / perkara diketahui
+- Butang "Padam" dalam EN dipaparkan "Delete" (soalan guru 7, tidak diubah; lihat jadual di atas).
+- Belum diuji pada telefon sebenar.
+
+### Langkah seterusnya
+1. Guru menyemak dan menggabungkan PR.
+2. Selepas digabungkan: Bab 5 (Peta Rangkaian) dalam `permainan/t4-bab05`.

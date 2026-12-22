@@ -185,7 +185,10 @@
   /* ---------- Memuat pelancar dan modul (sama seperti index.html) ---------- */
   var CANGKUK = [
     ['U.challenge = function (host, gens, n, onEnd) {', '(window.__HG=window.__HG||[]).push({sumber:"cabaran",host:host,gens:gens});'],
-    ['K.quiz = function (cfg) {', '(window.__HG=window.__HG||[]).push({sumber:"kuiz",hostId:cfg.host,panel:cfg.panel,gens:[cfg.gen]});']
+    ['K.quiz = function (cfg) {', '(window.__HG=window.__HG||[]).push({sumber:"kuiz",hostId:cfg.host,panel:cfg.panel,gens:[cfg.gen]});'],
+    /* Bab 4: misi "Lorek" modul (ask() diisytihar dalam shadeMission, jadi boleh dirujuk dari awal fungsi) */
+    ['function shadeMission(m, pick, hint) {', '(window.__HG=window.__HG||[]).push({sumber:"lorek",hostId:m+"Shade",gens:[function(){ask();}]});'],
+    ['K.vshade = function (cfg) {', 'if(window.__HGL)window.__HGL(cfg);']
   ];
   function pasangCangkuk(src) {
     var ada = 0;
@@ -269,7 +272,7 @@
     P = { n: n, cfg: cfg, skor: 0, rentetan: 0, rentetanMaks: 0, pertama: 0, k: 0,
       lap: 0, hasil: [], pemasa: pemasaHidup(), mulaMasa: 0, frames: [], d: simpanan(n), sah: true };
     /* pusingan: sp dan nama diambil daripada pelancar bab jika tidak ditulis dalam konfigurasi */
-    P.ps = cfg.pusingan.map(function (lp) { return { modul: lp.modul || 0, jenis: lp.jenis || 'pusingan', bos: !!lp.bos, lulus: lp.lulus || cfg.lulus || 2, pulau: lp.pulau, sp: lp.sp || '', nama: lp.nama || null, n: bil(lp, cfg) }; });
+    P.ps = cfg.pusingan.map(function (lp) { return { modul: lp.modul || 0, jenis: lp.jenis || 'pusingan', bos: !!lp.bos, lorek: lp.lorek || 0, lulus: lp.lulus || cfg.lulus || 2, pulau: lp.pulau, sp: lp.sp || '', nama: lp.nama || null, n: bil(lp, cfg) }; });
     P.berfasa = P.ps.some(function (p) { return p.jenis !== P.ps[0].jenis; });
     P.N = P.ps.reduce(function (a, p) { return a + p.n; }, 0);
     $('menu').hidden = true; $('main').hidden = false;
@@ -327,32 +330,56 @@
     });
     return P.frames[j];
   }
-  /* pilih soalan: bergilir merentas semua penjana modul (kursor disimpan antara main) */
+  /* asingkan penjana lorek (Bab 4) daripada penjana soalan lain */
+  function kumpulan(M) {
+    var L = [], B = [];
+    M.win.HG.senarai().forEach(function (x, i) { (x.sumber === 'lorek' ? L : B).push(i); });
+    return { lorek: L, biasa: B };
+  }
+  /* pilih soalan: `lp.lorek` soalan lorek dahulu, kemudian bergilir merentas penjana lain modul (kursor disimpan antara main) */
   function pilihSoalan(M, lp) {
-    var nn = M.jumlahPenjana, rot = P.d.rot || (P.d.rot = {}), c = rot[lp.modul] || 0, pilih = [];
-    for (var q = 0; q < lp.n; q++) pilih.push((c + q) % nn);
-    rot[lp.modul] = (c + lp.n) % nn;
+    var k = kumpulan(M), nL = Math.min(lp.lorek || 0, k.lorek.length ? lp.n : 0), pilih = [];
+    for (var a = 0; a < nL; a++) pilih.push(k.lorek[a % k.lorek.length]);
+    var nn = k.biasa.length, rot = P.d.rot || (P.d.rot = {}), c = rot[lp.modul] || 0, baki = lp.n - nL;
+    for (var q = 0; q < baki; q++) pilih.push(k.biasa[(c + q) % nn]);
+    rot[lp.modul] = (c + baki) % nn;
     simpan(P.n, P.d);
     return pilih;
   }
   /* bos: setiap soalan daripada modul berlainan (kursor modul rotBos), penjana Cabaran sahaja (kursor rotBosG, berasingan daripada rot) */
+  /* lp.lorek (Bab 4): soalan lorek daripada modul yang ada misi Lorek (kursor rotBosL), berselang dengan soalan Cabaran
+     daripada modul lain; keempat-empat soalan daripada SP berlainan */
   function pilihBos(B, lp) {
-    var d = P.d, c = d.rotBos || 0, g = d.rotBosG || (d.rotBosG = {}), out = [];
+    var d = P.d, c = d.rotBos || 0, g = d.rotBosG || (d.rotBosG = {}), out = [], guna = {};
     var biasa = P.ps.filter(function (p) { return !p.bos; });
-    for (var q = 0; q < lp.n; q++) {
-      var mi = (c + q) % B.Ms.length, M = B.Ms[mi], senarai = M.win.HG.senarai(), cab = [];
-      senarai.forEach(function (x, i) { if (x.sumber === 'cabaran') cab.push(i); });
-      if (!cab.length) senarai.forEach(function (x, i) { cab.push(i); });
-      var kunciM = String(biasa[mi].modul), k = g[kunciM] || 0;
-      out.push({ M: M, idx: cab[k % cab.length], modul: biasa[mi].modul });
-      g[kunciM] = (k + 1) % cab.length;
+    var Lm = [];
+    if (lp.lorek) B.Ms.forEach(function (M, mi) { if (kumpulan(M).lorek.length) Lm.push(mi); });
+    var nL = Math.min(lp.lorek || 0, Lm.length), lorek = [], cL = d.rotBosL || 0;
+    for (var a = 0; a < nL; a++) { var li = Lm[(cL + a) % Lm.length]; lorek.push(li); guna[li] = 1; }
+    if (nL) d.rotBosL = (cL + nL) % Lm.length;
+    var cab = [], langkah = 0;
+    while (cab.length < lp.n - nL && langkah < B.Ms.length * 2) {
+      var mi = (c + langkah) % B.Ms.length; langkah++;
+      if (guna[mi] && langkah <= B.Ms.length) continue;
+      cab.push(mi); guna[mi] = 1;
     }
-    d.rotBos = (c + lp.n) % B.Ms.length;
+    d.rotBos = (c + langkah) % B.Ms.length;
+    for (var q = 0; q < lp.n; q++) {
+      var jenisL = nL && q % 2 === 0 && lorek.length, mj = jenisL ? lorek.shift() : cab.shift();
+      if (mj == null) mj = lorek.length ? lorek.shift() : 0;
+      var M = B.Ms[mj], senarai = M.win.HG.senarai(), calon = [], kunciM = String(biasa[mj].modul);
+      if (jenisL) { senarai.forEach(function (x, i) { if (x.sumber === 'lorek') calon.push(i); }); out.push({ M: M, idx: calon[0], modul: biasa[mj].modul }); continue; }
+      senarai.forEach(function (x, i) { if (x.sumber === 'cabaran') calon.push(i); });
+      if (!calon.length) senarai.forEach(function (x, i) { if (x.sumber !== 'lorek') calon.push(i); });
+      var k = g[kunciM] || 0;
+      out.push({ M: M, idx: calon[k % calon.length], modul: biasa[mj].modul });
+      g[kunciM] = (k + 1) % calon.length;
+    }
     simpan(P.n, d);
     return out;
   }
   function tajukPusingan(lp, j) {
-    if (lp.bos) return t('bos');
+    if (lp.bos) return tb(P.cfg, 'bos', t('bos'));
     var sama = P.ps.filter(function (x) { return x.jenis === lp.jenis && !x.bos; }), ke = sama.indexOf(lp) + 1;
     if (lp.jenis === 'kad') return t('kadPantas')(ke, sama.length);
     if (lp.jenis === 'misi') return t('peringkat')(ke, sama.length);
@@ -364,7 +391,7 @@
     var fasaBaru = j === 0 || P.ps[j - 1].jenis !== lp.jenis, fasa = '';
     if (fasaBaru && lp.jenis === 'kad') fasa = '<p class="fasa-t"><b>' + esc(t('fasaKad')) + '</b><br>' + esc(t('fasaKadD')(lp.n)) + '</p>';
     if (fasaBaru && lp.jenis === 'misi') fasa = '<p class="fasa-t"><b>' + esc(P.berfasa ? t('fasaMisi') : t('misiBerperingkat')) + '</b><br>' + esc(t('fasaMisiD')(lp.n, lp.lulus)) + '</p>';
-    if (lp.bos) fasa = '<p class="fasa-t">' + esc(t('bosD')(lp.n, lp.lulus)) + '</p>';
+    if (lp.bos) fasa = '<p class="fasa-t">' + esc((cfg.teks && cfg.teks.bosD ? cfg.teks.bosD[lang] : t('bosD'))(lp.n, lp.lulus)) + '</p>';
     var jalur = lp.jenis === 'pusingan' ? t('jalur')(j + 1, lp.sp, lp.nama[lang]) : t('jalurSP')(lp.sp, lp.nama[lang]);
     tindih('<div class="besar">' + lp.pulau + '</div>' + fasa + '<h2>' + esc(tajukPusingan(lp, j)) + '</h2><p><b>' +
       esc(jalur) + '</b></p><p>' + esc(t('introPusingan')(lp.n)) + '</p>',
@@ -394,13 +421,14 @@
     var rek = { lap: P.lap, penjana: idx, salah: 0, hasil: null, sah: true, modul: e ? e.modul : lp.modul };
     P.hasil.push(rek);
     $('hudSr').textContent = t('soalan')(P.k + 1, P.N);
-    M.win.HG.tanya(idx, function (ev) {
+    var dipapar = M.win.HG.tanya(idx, function (ev) {
       if (P !== sesi) return;
       if (ev.jenis === 'salah') { rek.salah++; P.rentetan = 0; hud(); roti(t('rSalah'), 'buruk'); }
       else if (ev.jenis === 'dibantu') { P.rentetan = 0; hud(); }
       else if (ev.jenis === 'betul') selesaiSoalan(rek, ev);
       else if (ev.jenis === 'teruskan') seterusnya();
     }, { teruskan: t('teruskan'), penyelesaian: t('penyelesaian'), tunjuk: t('tunjuk'), gaya: P.ps[P.lap].jenis });
+    rek.lorek = !!dipapar && dipapar.jenis === 'lorek';
   }
   function selesaiSoalan(rek, ev) {
     var m = 0, kelas;

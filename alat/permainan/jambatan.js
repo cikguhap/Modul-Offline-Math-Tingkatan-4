@@ -21,7 +21,9 @@
     'html.hg-kad .hg-stage .qcard{border:3px solid #c9a227;box-shadow:0 8px 0 #e9d9a0,0 14px 24px #0002}' +
     'html.hg-kad .hg-stage .opts>button{min-height:60px;font-size:1.08em}' +
     'html.hg-kad .hg-stage .opts:has(>button:nth-child(2):last-child){display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
-    'html.hg-kad .hg-stage .opts:has(>button:nth-child(2):last-child)>button{margin:0;text-align:center;justify-content:center}';
+    'html.hg-kad .hg-stage .opts:has(>button:nth-child(2):last-child)>button{margin:0;text-align:center;justify-content:center}' +
+    /* soalan lorek: sasaran sentuh >= 44 px */
+    '.hg-stage .hg-lorek .vchips button,.hg-stage .hg-lorek .actions button{min-height:44px;min-width:44px}';
   (doc.head || doc.documentElement).appendChild(gaya);
 
   var KOLAM = window.__HG || [];
@@ -37,7 +39,7 @@
       while (el && !(el.tagName === 'SECTION' && /\bpanel\b/.test(el.className))) el = el.parentNode;
       panel = (el && el.id) || k.panel || '';
     } catch (e) { panel = k.panel || ''; }
-    k.gens.forEach(function (g, gi) { SENARAI.push({ panel: panel, sumber: k.sumber, gi: gi, gen: g }); });
+    k.gens.forEach(function (g, gi) { SENARAI.push({ panel: panel, sumber: k.sumber, gi: gi, gen: g, hostId: k.hostId }); });
   });
 
   /* Isyarat bunyi modul menandakan betul/salah (dipanggil oleh U.choice dan U.num) */
@@ -60,11 +62,65 @@
     return s;
   }
 
+  /* ---------- Soalan lorek rajah Venn (Bab 4) ----------
+     Cangkuk pada shadeMission modul mendaftarkan fungsi ask() misi "Lorek" itu sendiri. Permainan memindahkan kad
+     soalan (#mNQ) dan alat lorek (#mNShade) ke pentas, kemudian memanggil ask(): ungkapan, rajah, penyemak
+     (K.vshade + K.vregions), mesej salah, petunjuk dan "Tunjukkan jawapan" ialah kod modul yang sudah diterjemah.
+     Keputusan guru 22 Dis 2026: semakan tanpa lorekan tidak dikira sebagai cubaan. */
+  var MESEJ_KOSONG = (function () {
+    var sk = doc.scripts;
+    for (var i = 0; i < sk.length; i++) { var m = /!sel\.length \? '([^']*)'/.exec(sk[i].textContent); if (m) return m[1]; }
+    return 'Belum ada kawasan dilorek.';
+  })();
+  function tanyaLorek(e, cb, label) {
+    var m = e.hostId.replace(/Shade$/, '');
+    if (!e.q) { e.q = doc.getElementById(m + 'Q'); e.host = doc.getElementById(e.hostId); }
+    var s = pentas(e.panel);
+    var st = { salah: 0, dibantu: false, selesai: false, okDipanggil: false, cb: cb };
+    semasa = st;
+    s.appendChild(e.q); s.appendChild(e.host);
+    e.host.classList.add('hg-lorek');
+    if (!e.host.__hgKosong) {
+      e.host.__hgKosong = true;
+      /* fasa tangkap: berjalan sebelum pendengar butang "Semak lorekan" modul, jadi cubaan tidak dikira */
+      e.host.addEventListener('click', function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest('button') : null, acts = e.host.querySelector('.actions');
+        if (!b || !acts || b !== acts.firstElementChild || e.host.querySelector('.vchips button.on')) return;
+        if (semasa && semasa.selesai) return;
+        ev.stopPropagation(); ev.preventDefault();
+        var stEl = e.host.querySelector('.status');
+        if (stEl) Uref.say(stEl, 'bad', '❌ ' + MESEJ_KOSONG);
+      }, true);
+    }
+    var teruskan = Uref.btn('gold hidden hg-teruskan', label.teruskan || 'Teruskan ›');
+    s.appendChild(teruskan);
+    teruskan.addEventListener('click', function () { if (st.selesai) cb({ jenis: 'teruskan' }); });
+    function habis(ev) {
+      if (st.selesai || semasa !== st) return;
+      st.selesai = true;
+      teruskan.classList.remove('hidden');
+      cb(ev);
+      setTimeout(function () { try { teruskan.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (x) { } }, 80);
+    }
+    window.__HGL = function (cfg) {
+      var asal = cfg.onCheck;
+      cfg.onCheck = function (ok, first) {
+        try { if (asal) asal.apply(this, arguments); } catch (x) { }
+        if (ok) habis({ jenis: 'betul', pertama: !!first && st.salah === 0, dibantu: false, didedah: false, pilihan: 0 });
+        else habis({ jenis: 'betul', pertama: false, dibantu: false, didedah: true, pilihan: 0 });   /* "Tunjukkan jawapan" */
+      };
+    };
+    try { e.gen(); } finally { window.__HGL = null; }
+    try { window.scrollTo(0, 0); } catch (x) { }
+    return { jenis: 'lorek', panel: e.panel, sumber: e.sumber };
+  }
+
   function tanya(i, cb, label, warisan) {
     label = label || {};
     doc.documentElement.classList.toggle('hg-kad', label.gaya === 'kad');
     var e = SENARAI[i];
     if (!e) throw new Error('penjana tiada: ' + i);
+    if (e.sumber === 'lorek') return tanyaLorek(e, cb, label);
     var Q = e.gen();
     var s = pentas(e.panel);
     /* warisan: soalan serupa selepas Petak Jawapan kekal dibantu (tiada mata penuh), seperti modul */
@@ -124,6 +180,8 @@
     _uji: function () {
       var s = doc.querySelector('section.hg-on .hg-stage');
       if (!s) return null;
+      var vs = s.querySelector('.vshade[data-ans]');
+      if (vs) return { type: 'lorek', ans: vs.getAttribute('data-ans').split(',').filter(Boolean) };
       var hh = window.HAP_HELP && window.HAP_HELP.handles || [];
       for (var i = hh.length - 1; i >= 0; i--) { var h = hh[i]; if (h.el && s.contains(h.el) && h.key) return h.key(); }
       return null;
