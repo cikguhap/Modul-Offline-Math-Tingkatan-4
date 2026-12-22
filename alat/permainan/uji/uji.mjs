@@ -167,7 +167,8 @@ const BM_KATA = new RegExp('\\b(' + [
   'Lorek', 'lorek', 'lorekan', 'dilorek', 'berlorek', 'kawasan', 'mewakili', 'Semak', 'Tunjukkan', 'Senaraikan', 'unsur', 'bilangan', 'sahaja',
   'murid', 'orang', 'Tekan', 'butang', 'bulatan', 'pelengkap', 'persilangan', 'kesatuan', 'manakah', 'Hitung', 'dan',
   'bucu', 'Bucu', 'tepi', 'Tepi', 'darjah', 'Darjah', 'terarah', 'berpemberat', 'subgraf', 'pokok', 'rangkaian', 'Rangkaian', 'jarak', 'terpendek', 'jalan', 'stesen', 'kereta', 'Nama',
-  'rantau', 'Rantau', 'ketaksamaan', 'Ketaksamaan', 'memuaskan', 'sempadan', 'garis', 'Garis', 'putus', 'lurus', 'sistem', 'atas', 'bawah', 'kiri', 'kanan', 'paling', 'sekurang', 'selebih', 'tidak melebihi', 'kurang', 'lebih'
+  'rantau', 'Rantau', 'ketaksamaan', 'Ketaksamaan', 'memuaskan', 'sempadan', 'garis', 'Garis', 'putus', 'lurus', 'sistem', 'atas', 'bawah', 'kiri', 'kanan', 'paling', 'sekurang', 'selebih', 'tidak melebihi', 'kurang', 'lebih',
+  'laju', 'Laju', 'jarak', 'Jarak', 'masa', 'Masa', 'pecutan', 'nyahpecutan', 'pegun', 'purata', 'perjalanan', 'Perjalanan', 'minit', 'jam', 'saat', 'luas', 'Luas', 'kecerunan', 'seragam', 'tempoh', 'bergerak', 'Pecutan'
 ].join('|') + ')\\b');
 const kunciSimpan = 'T4-G-B' + String(BAB).padStart(2, '0');
 /* sisa terjemahan yang sudah wujud dalam modul asal (bukan ralat permainan) */
