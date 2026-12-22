@@ -1,6 +1,7 @@
 {
   "2": {
-    "kereta": "Modul asal Bab 2 (penjana masalah peratusan, SP 2.1.3/2.1.4): \"40% kereta and 10% berbasikal\" dalam EN. Dikesan 22 Dis 2026 apabila kata Bab 5 ditambah. Modul tidak diubah tanpa arahan guru.",
+    "kereta": "Modul asal Bab 2, SP 2.1.4 (modul 4, penjana peratusan cara ke sekolah): \"40% kereta and 25% bas\" dalam EN. Disahkan 22 Dis 2026 dengan imbasan setiap penjana. Modul tidak diubah tanpa arahan guru (PROGRESS.md bahagian 18, isu 2).",
+    "bas": "Sama seperti kereta.",
     "berbasikal": "Sama seperti kereta."
   },
   "7": {
@@ -8,5 +9,5 @@
     "purata": "Sama seperti Laju.",
     "Pecutan": "Sama seperti Laju."
   },
-  "_nota": "Sisa terjemahan EN yang SUDAH WUJUD dalam modul asal, mengikut bab: { \"N\": { \"kata\": \"penjelasan\" } }. Ujian melaporkannya sebagai DIKETAHUI, bukan GAGAL. Sisa Bab 3 (poligon, akas, songsangan, kontrapositif, deduktif, induktif, Sah) dibaiki dalam kamus hapt-src index.html atas arahan guru (17 Dis 2026), jadi senarai kini kosong. Bab 2: kereta/berbasikal dalam soalan peratusan (22 Dis 2026), belum dibaiki. Bab 7: label \"Laju purata|Average speed\" dan \"Pecutan|Acceleration\" (22 Dis 2026), belum dibaiki."
+  "_nota": "Sisa terjemahan EN yang SUDAH WUJUD dalam modul asal, mengikut bab: { \"N\": { \"kata\": \"penjelasan\" } }. Ujian melaporkannya sebagai DIKETAHUI, bukan GAGAL. Sisa Bab 3 (poligon, akas, songsangan, kontrapositif, deduktif, induktif, Sah) dibaiki dalam kamus hapt-src index.html atas arahan guru (17 Dis 2026), jadi senarai kini kosong. Bab 2 SP 2.1.4: kereta/bas/berbasikal dalam soalan peratusan (22 Dis 2026), belum dibaiki. Bab 7: label \"Laju purata|Average speed\" dan \"Pecutan|Acceleration\" (22 Dis 2026), belum dibaiki."
 }
