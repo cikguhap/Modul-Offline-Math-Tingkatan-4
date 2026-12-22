@@ -13,9 +13,9 @@ import { fileURLToPath } from 'node:url';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(DIR, '..', '..');
 const SEMAK = process.argv.includes('--semak');
-const VERSI = '1.2.0';
-const BAB = [1, 2, 3];                 // bab yang sudah ada permainan (ikut tertib PROGRESS.md)
-const SW_VERSI = 't4-pwa-15-permainan';
+const VERSI = '1.3.0';
+const BAB = [1, 2, 3, 4];                 // bab yang sudah ada permainan (ikut tertib PROGRESS.md)
+const SW_VERSI = 't4-pwa-16-permainan';
 
 const baca = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const gagal = (m) => { console.error('GAGAL: ' + m); process.exit(1); };
@@ -82,6 +82,14 @@ for (const [n, t] of blokBab) {
   const k = (t.match(/U\.challenge = function \(host, gens, n, onEnd\) \{/g) || []).length
     + [...t.matchAll(/[⁣⁤]([a-z0-9]+)[⁣⁤]/g)].reduce((s, m) => s + ((hxMap.get(m[1]) || '').match(/U\.challenge = function \(host, gens, n, onEnd\) \{/g) || []).length, 0);
   if (!k) gagal(`bab ${n}: titik cangkuk U.challenge tiada`);
+}
+// Bab 4: soalan lorek bergantung pada cangkuk shadeMission dan K.vshade (enjin.js: CANGKUK)
+if (BAB.includes(4)) {
+  const t4 = blokBab.find(([n]) => n === 4)[1];
+  const semua = t4 + [...t4.matchAll(/[⁣⁤]([a-z0-9]+)[⁣⁤]/g)].map((m) => hxMap.get(m[1]) || '').join('');
+  for (const c of ['function shadeMission(m, pick, hint) {', 'K.vshade = function (cfg) {', "!sel.length ? '"]) {
+    if (!semua.includes(c)) gagal('bab 4: titik cangkuk lorek tiada: ' + c);
+  }
 }
 
 // ---------- 2. Gabung permainan.html ----------

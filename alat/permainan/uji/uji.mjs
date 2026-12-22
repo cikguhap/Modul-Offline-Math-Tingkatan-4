@@ -73,6 +73,7 @@ async function jawab(fr, mod) {
   // mod: 'betul' | 'salah' | 'bantu' | 'dedah'
   const kunci = await fr.evaluate(() => HG._uji());
   if (!kunci) throw new Error('kunci jawapan tiada');
+  if (kunci.type === 'lorek') return jawabLorek(fr, mod, kunci);
   const pilihan = kunci.type === 'choice';
   async function hantarNombor(v) {
     await fr.evaluate((val) => {
@@ -114,6 +115,45 @@ async function jawab(fr, mod) {
   return pilihan ? 'pilihan' : 'nombor';
 }
 
+/* Soalan lorek rajah Venn (Bab 4): kunci = kod kawasan jawapan (data-ans modul).
+   betul: semak tanpa lorekan dahulu (mesti TIDAK dikira sebagai cubaan), kemudian lorek tepat.
+   salah / salah2: lorekan berlebihan 1 / 2 kali, kemudian tepat (betul lewat, +4).
+   bantu / bantuUlang: 3 lorekan salah, kemudian "Tunjukkan jawapan" (didedah, 0 mata). */
+async function jawabLorek(fr, mod, kunci) {
+  const lorek = (kod) => fr.evaluate((kod) => {
+    const h = document.querySelector('section.hg-on .hg-stage .vshade');
+    const [semak, padam] = h.querySelectorAll('.actions > button');
+    padam.click();
+    kod.forEach((c) => h.querySelector('.vchips button[data-code="' + c + '"]').click());
+    h.querySelector('.actions > button').click();
+  }, kod);
+  const salahKod = await fr.evaluate((ans) => {
+    const x = [...document.querySelectorAll('section.hg-on .hg-stage .vchips button')].map((b) => b.dataset.code).find((c) => !ans.includes(c));
+    return ans.concat([x]);
+  }, kunci.ans);
+  const bilSalah = mod === 'salah' ? 1 : mod === 'salah2' ? 2 : (mod === 'bantu' || mod === 'bantuUlang') ? 3 : 0;
+  if (mod === 'betul') {
+    const sebelum = await fr.evaluate(() => document.querySelector('section.hg-on .hg-stage .vshade .status').textContent);
+    await lorek([]);
+    const st = await fr.evaluate(() => ({ t: document.querySelector('section.hg-on .hg-stage .vshade .status').textContent, show: !!document.querySelector('section.hg-on .hg-stage .vshow') }));
+    if (!st.t || st.t === sebelum) throw new Error('semakan kosong: tiada mesej');
+    semakKosong++;
+  }
+  for (let i = 0; i < bilSalah; i++) await lorek(salahKod);
+  if (bilSalah === 3) {
+    const ada = await fr.evaluate(() => { const b = document.querySelector('section.hg-on .hg-stage .vshow'); if (b) b.click(); return !!b; });
+    if (!ada) throw new Error('butang Tunjukkan jawapan tidak muncul selepas 3 cubaan');
+    return 'lorekDedah';
+  }
+  if (bilSalah) {
+    const hint = await fr.evaluate(() => document.querySelector('section.hg-on .hg-stage .vshade .status').textContent);
+    if (bilSalah === 2 && hint.length < 40) throw new Error('petunjuk tidak dipaparkan pada cubaan ke-2');
+  }
+  await lorek(kunci.ans);
+  return 'lorek';
+}
+let semakKosong = 0;
+
 /* kata BM yang tidak sepatutnya tinggal dalam versi EN (Bab 2 dan Bab 3) */
 const BM_KATA = new RegExp('\\b(' + [
   'Tukar', 'Hitung', 'Nyatakan', 'Diberi', 'Antara', 'yang manakah', 'nombor dalam asas', 'asas sepuluh', 'Beri jawapan', 'daripada',
@@ -123,7 +163,9 @@ const BM_KATA = new RegExp('\\b(' + [
   'Lengkapkan', 'Teliti', 'Nilai hujah', 'gandaan', 'faktor', 'nombor perdana', 'Bukan', 'Kenal pasti', 'Bentuk', 'Pola nombor',
   'deduktif', 'induktif', 'Sah', 'Akas', 'Songsangan', 'Kontrapositif', 'poligon', 'Tidak sah', 'kuat', 'lemah',
   'Objek', 'Imej', 'Rajah', 'Graf', 'graf', 'paksi simetri', 'punca', 'Punca', 'ungkapan kuadratik', 'pintasan', 'Selesaikan',
-  'Lakaran', 'lakaran', 'persamaan', 'fungsi', 'berbentuk', 'kolam', 'dawai', 'laluan', 'titik', 'lengkok', 'sempit', 'lebar', 'Cari', 'nombor'
+  'Lakaran', 'lakaran', 'persamaan', 'fungsi', 'berbentuk', 'kolam', 'dawai', 'laluan', 'titik', 'lengkok', 'sempit', 'lebar', 'Cari', 'nombor',
+  'Lorek', 'lorek', 'lorekan', 'dilorek', 'berlorek', 'kawasan', 'mewakili', 'Semak', 'Tunjukkan', 'Senaraikan', 'unsur', 'bilangan', 'sahaja',
+  'murid', 'orang', 'Tekan', 'butang', 'bulatan', 'pelengkap', 'persilangan', 'kesatuan', 'manakah', 'Hitung', 'dan'
 ].join('|') + ')\\b');
 const kunciSimpan = 'T4-G-B' + String(BAB).padStart(2, '0');
 /* sisa terjemahan yang sudah wujud dalam modul asal (bukan ralat permainan) */
@@ -132,6 +174,7 @@ const DIKETAHUI = (JSON.parse(fs.readFileSync(path.join(DIR, 'diketahui.json'), 
 async function kiraPilihan(fr) { return fr.evaluate(() => document.querySelectorAll('section.hg-on .hg-stage .opts > button').length); }
 
 async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, gagalBos = false) {
+  semakKosong = 0;
   console.log(`\n== Bab ${BAB}, ${lang.toUpperCase()}, main ke-${pusingan}${awal ? ' (kursor awal ' + JSON.stringify(awal.rot) + ')' : ''} ==`);
   const { ctx, luar, ralat } = await konteks(lang, 360, awal);
   const page = await ctx.newPage(); dengar(page, ralat);
@@ -144,7 +187,7 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, 
   const { N, ps } = await page.evaluate(() => HG_UJI.keadaan());
   const misiPertama = ps.findIndex((p) => p.jenis === 'misi');
   /* peringkat yang sengaja digagalkan (cubaan pertama): modul ditetapkan bagi setiap bab, jika tiada guna misi pertama */
-  const GAGAL_MODUL = { 1: 7, 3: 7 };
+  const GAGAL_MODUL = { 1: 7, 3: 7, 4: 7 };
   const lapGagal = GAGAL_MODUL[BAB] ? ps.findIndex((p) => p.modul === GAGAL_MODUL[BAB] && !p.bos) : misiPertama;
   const lapBos = ps.findIndex((p) => p.bos);
   let bosDilihat = false, bosSalah = false, bosGagalSelesai = false, sebelumBos = null, bosUlang = null;
@@ -211,7 +254,8 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, 
     jenisDilihat.add(hasil);
     await fr.waitForSelector('section.hg-on .hg-teruskan:not(.hidden)', { timeout: 5000 });
     let jangkaHasil, mata = 0;
-    if (mod === 'salah' || mod === 'salah2') { rentetan = 0; mata = (hasil === 'pilihan' && nPilihan <= 2) ? 0 : MATA.lewat; jangkaHasil = 'lewat'; }
+    if (hasil === 'lorekDedah') { rentetan = 0; jangkaHasil = 'didedah'; }
+    else if (mod === 'salah' || mod === 'salah2') { rentetan = 0; mata = (hasil === 'pilihan' && nPilihan <= 2) ? 0 : MATA.lewat; jangkaHasil = 'lewat'; }
     else if (mod === 'bantu' || mod === 'bantuUlang') { rentetan = 0; jangkaHasil = 'dibantu'; }
     else { rentetan++; mata = MATA.pertama + (rentetan >= 3 ? MATA.bonus : 0); jangkaHasil = 'pertama'; }
     jangka += mata; log.push({ lap: st.lap, mata, sah: true });
@@ -240,6 +284,16 @@ async function mainSekali(lang, pusingan, awal = null, wajibDuaGerbang = false, 
   lulus(simpan.akhir && simpan.akhir.skor === jangka, `skor ${simpan.akhir && simpan.akhir.skor} = jangkaan ${jangka}`);
   if (duaDilihat) lulus(duaDiuji, 'soalan dua pilihan: salah lalu betul diberi 0 mata');
   lulus(jenisDilihat.has('nombor') || jenisDilihat.has('pilihan'), 'jenis soalan dilihat: ' + [...jenisDilihat].join(', '));
+  if (BAB === 4) {
+    const nLorek = ps.reduce((a, p) => a + (p.lorek || 0), 0);
+    const lorekSah = akhir.st.hasil.filter((x) => x.lorek).length;
+    lulus(jenisDilihat.has('lorek') && jenisDilihat.has('lorekDedah') && semakKosong > 0,
+      `soalan lorek: ${lorekSah} sah (jangka ${nLorek}), betul, salah lalu betul, Tunjukkan jawapan dan ${semakKosong} semakan kosong (tidak dikira) diuji`);
+    lulus(lorekSah === nLorek, `bilangan soalan lorek sah ${lorekSah} = ${nLorek}`);
+    const bosRek = akhir.st.hasil.filter((x) => x.lap === lapBos);
+    lulus(new Set(bosRek.map((x) => x.modul)).size === bosRek.length && bosRek.filter((x) => x.lorek).length === 2,
+      'bos: 4 soalan daripada SP berlainan (modul ' + bosRek.map((x) => x.modul + (x.lorek ? 'L' : '')).join(',') + '), 2 lorek');
+  }
   lulus(simpan.main >= 1 && simpan.rot && Object.keys(simpan.rot).length === modulUnik, `kemajuan disimpan dalam localStorage (${kunciSimpan}, ${modulUnik} modul)`);
   lulus(ralat.length === 0, 'ralat konsol: ' + ralat.length + (ralat.length ? '\n    ' + ralat.slice(0, 5).join('\n    ') : ''));
   const luarLain = luar.filter((u) => !/script\.google\.com/.test(u));
@@ -268,6 +322,8 @@ async function ujiSkrin() {
     const m2 = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     const m3 = await fr.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     const kecil = await page.evaluate(() => [...document.querySelectorAll('button:not([hidden]),a.btn')].filter((b) => b.offsetParent && b.getBoundingClientRect().height < 44).map((b) => b.id || b.textContent.trim()).slice(0, 5));
+    /* butang di dalam soalan (alat lorek Bab 4, pilihan jawapan) */
+    kecil.push(...await fr.evaluate(() => [...document.querySelectorAll('section.hg-on .hg-stage .vshade button, section.hg-on .hg-stage .opts > button')].filter((b) => b.offsetParent && b.getBoundingClientRect().height < 44).map((b) => 'soalan:' + b.textContent.trim()).slice(0, 5)));
     await page.screenshot({ path: path.join(process.env.HG_FOTO || DIR, `foto-${w}.png`) });
     lulus(m1 <= 0 && m2 <= 0 && m3 <= 0, `${w}px: tiada tatal mendatar (menu ${m1}, permainan ${m2}, soalan ${m3})`);
     lulus(kecil.length === 0, `${w}px: butang >= 44 px ${kecil.length ? '(kecil: ' + kecil.join(', ') + ')' : ''}`);
@@ -317,7 +373,7 @@ ujiInvarian();
 for (let i = 1; i <= ULANG; i++) { await mainSekali('ms', i); }
 await mainSekali('en', 1);
 /* bab dengan Misi Berperingkat: pastikan soalan ke-2 peringkat pertama ialah penjana dua pilihan (kursor 1 bagi Bab 3, modul 7) */
-const HG_BAB_ADA_BOS = { 1: true };
+const HG_BAB_ADA_BOS = { 1: true, 4: true };
 const GERBANG_DUA = { 3: { 7: 1 }, 1: { 7: 4 } };
 if (GERBANG_DUA[BAB]) await mainSekali('ms', 'gerbang', { rot: GERBANG_DUA[BAB] }, true);
 /* bab dengan bos: bos gagal pada cubaan pertama, kemudian cuba semula */
