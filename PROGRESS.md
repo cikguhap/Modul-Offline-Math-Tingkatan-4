@@ -853,7 +853,7 @@ Cawangan `modul/t4-empat-isu` (daripada main `041d4fe`). **Menunggu semakan guru
   "5.999999999994 hingga 6.000000000006". Nilai yang dipaparkan betul dan diterima. Tidak diubah (di luar arahan).
 - `permainan.html` dibina semula (VERSI 1.9.1), `sw.js` VERSI `t4-pwa-23-permainan`.
 - `uji.mjs`: invarian kekal ketat secara lalai; bagi cawangan ini jalankan dengan
-  `HG_BLOK_DIUBAH=hx-cc8997f5e,hx-cd5c23cd9`. `diketahui.json` dikosongkan.
+  `HG_BLOK_DIUBAH=hx-cc8997f5e,hx-cd5c23cd9`. Sisa Bab 2 dan 7 dibuang daripada `diketahui.json`.
 
 ### Keputusan ujian
 - 150 sampel setiap penjana, dalam `index.html` sendiri dan dalam permainan, BM dan EN, Bab 2, 7, 8, 9: isu tidak lagi
@@ -862,8 +862,17 @@ Cawangan `modul/t4-empat-isu` (daripada main `041d4fe`). **Menunggu semakan guru
 - `uji.mjs` Bab 1 hingga 10: semua LULUS.
 - Belum diuji: telefon sebenar, Safari iPhone, Service Worker melalui GitHub Pages, bunyi dan getaran.
 
+### Pembaikan tambahan (arahan guru: "1. baiki, 2. beri jawapan pecahan sahaja, 3. baiki")
+1. Cabaran Campuran: butang "Tunjukkan penyelesaian" kini memaparkan pecahan bagi soalan Bab 9 (`hx-m14674dac` membaca
+   `help.pecahan`).
+2. Soalan bilangan Bab 9: Petak Jawapan memberi jawapan (nombor bulat) sahaja, tanpa julat perpuluhan. Tafsiran Claude bagi
+   "pecahan sahaja" untuk soalan bilangan.
+3. Label bos Bab 6 kini "6.1.1–6.2.4" (`bab06.js`).
+
+VERSI 1.9.2, `sw.js` `t4-pwa-24-permainan`. Invarian ujian: `HG_BLOK_DIUBAH=hx-cc8997f5e,hx-cd5c23cd9,hx-m14674dac`.
+Disahkan: 150 sampel setiap penjana Bab 9 (dalam `index.html`, permainan dan Cabaran Campuran, BM dan EN): tiada
+perpuluhan dipaparkan sebagai jawapan.
+
 ### Masih terbuka
-- Label SP bos Bab 6 memaparkan "6.1.2–6.2.4" (sepatutnya 6.1.1–6.2.4).
-- Cabaran Campuran, soalan Bab 9: butang "Tunjukkan penyelesaian" memaparkan perpuluhan bundar (contohnya "0.9167",
-  "0.2778") yang ditolak jika ditaip. Disahkan dengan `U.challenge` dalam dokumen bab 11.
-- Julat Petak Jawapan bagi soalan bilangan Bab 9 (di atas).
+- Bab 10, SP 10.1.1 (EN): "wants to buy **motosikal**". Kamus bab 10 tiada entri motosikal. Dikesan oleh ujian penuh
+  selepas perkataan itu ditambah dalam senarai kata BM.

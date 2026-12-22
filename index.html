@@ -10595,11 +10595,13 @@ button.hapH-out{opacity:.45;text-decoration:line-through}
   var ONE = { n: 1, d: 1 };
   function comp(a) { return qs(ONE, a); }
   var FH = 'Tulis jawapan sebagai pecahan (contohnya 3/8) atau perpuluhan tepat.';
-  /* Petak Jawapan memaparkan pecahan sahaja (perpuluhan yang dibundarkan seperti 0.1667 ditolak oleh penyemak) */
+  /* Petak Jawapan memaparkan jawapan sahaja: pecahan bagi kebarangkalian (perpuluhan bundar seperti 0.1667 ditolak oleh
+     penyemak), dan nombor bulat tanpa julat toleransi perpuluhan bagi soalan bilangan. */
   function PH(x) {
+    if (Math.abs(x - Math.round(x)) < 1e-10) return { accepted: '<span></span>' };
     for (var d = 2; d <= 100000; d++) {
       var n = Math.round(x * d);
-      if (Math.abs(n / d - x) < 1e-10) return n % d === 0 ? undefined : { answer: '<b>' + n + '/' + d + '</b>', accepted: 'Pecahan lain yang sama nilainya juga diterima.' };
+      if (Math.abs(n / d - x) < 1e-10) return { answer: '<b>' + n + '/' + d + '</b>', accepted: 'Pecahan lain yang sama nilainya juga diterima.', pecahan: n + '/' + d };
     }
   }
   function pnum(label, a, hint, sol, errs) { return { label: label, ans: qv(a), help: PH(qv(a)), rel: 1e-6, hint: hint, sol: sol, errs: errs || [], ansText: qt(a) }; }
@@ -10642,7 +10644,7 @@ button.hapH-out{opacity:.45;text-decoration:line-through}
   function sampleQ() {
     var E = U.pick(EXP), S = pairs(E), t = U.pick(['n', 'list']);
     var key = E.k ? '<p class="ref">' + E.k + '</p>' : '';
-    if (t === 'n' || S.length > 8) return { q: E.d + key + 'Berapakah bilangan kesudahan yang mungkin, <b>n(S)</b>?', num: { label: 'n(S) =', ans: S.length, rel: 1e-12, errs: [{ v: E.a.length + E.b.length, msg: 'Darab, bukan tambah: setiap kesudahan pertama boleh berpasangan dengan setiap kesudahan kedua.' }], hint: E.a.length + ' × ' + E.b.length, sol: L(['S = ' + setH(S), 'n(S) = ' + E.a.length + ' × ' + E.b.length + ' = <b>' + S.length + '</b>']) } };
+    if (t === 'n' || S.length > 8) return { q: E.d + key + 'Berapakah bilangan kesudahan yang mungkin, <b>n(S)</b>?', num: { label: 'n(S) =', ans: S.length, help: PH(S.length), rel: 1e-12, errs: [{ v: E.a.length + E.b.length, msg: 'Darab, bukan tambah: setiap kesudahan pertama boleh berpasangan dengan setiap kesudahan kedua.' }], hint: E.a.length + ' × ' + E.b.length, sol: L(['S = ' + setH(S), 'n(S) = ' + E.a.length + ' × ' + E.b.length + ' = <b>' + S.length + '</b>']) } };
     var miss = S.slice(1), dup = S.slice(0, -1).concat([S[0]]), rev = E.b.map(function (y) { return '(' + y + ', ' + E.a[0] + ')'; });
     return { q: E.d + key + 'Senaraikan ruang sampel, S.', opts: [{ h: setH(S), ok: true, why: 'Betul. Pasangkan setiap kesudahan pertama dengan setiap kesudahan kedua: ' + S.length + ' kesudahan.' }, { h: setH(miss), why: 'Satu kesudahan tertinggal. Sepatutnya ada ' + S.length + ' kesudahan.' }, { h: setH(dup), why: 'Ada kesudahan berulang dan ada yang tertinggal.' }, { h: setH(E.a.concat(E.b)), why: 'Itu senarai kesudahan setiap eksperimen secara berasingan, bukan peristiwa bergabung.' }] };
   }
@@ -10661,7 +10663,7 @@ button.hapH-out{opacity:.45;text-decoration:line-through}
   function diceQ() {
     var e = U.pick(DEV), k = U.pick(e[2]), f = e[1](k), list = [], d = e[0].split('{k}').join(k);
     for (var i = 1; i <= 6; i++) for (var j = 1; j <= 6; j++) if (f(i, j)) list.push('(' + i + ', ' + j + ')');
-    return { q: 'Dua biji dadu adil dilambung serentak. Jadual menunjukkan ruang sampel.' + diceTable() + 'Berapakah bilangan kesudahan bagi peristiwa <b>' + d + '</b>?', num: { label: 'Bilangan =', ans: list.length, rel: 1e-12, hint: 'Senaraikan semua pasangan tertib yang memenuhi syarat.', sol: L([setH(list), 'Bilangan = <b>' + list.length + '</b>']) } };
+    return { q: 'Dua biji dadu adil dilambung serentak. Jadual menunjukkan ruang sampel.' + diceTable() + 'Berapakah bilangan kesudahan bagi peristiwa <b>' + d + '</b>?', num: { label: 'Bilangan =', ans: list.length, help: PH(list.length), rel: 1e-12, hint: 'Senaraikan semua pasangan tertib yang memenuhi syarat.', sol: L([setH(list), 'Bilangan = <b>' + list.length + '</b>']) } };
   }
 
   /* =========================================================
@@ -10709,7 +10711,7 @@ button.hapH-out{opacity:.45;text-decoration:line-through}
     return {
       intro: 'Sekeping syiling dan sebiji dadu dilambung. A = peristiwa mendapat <b>' + c[0] + '</b>, B = peristiwa mendapat <b>' + d[0] + '</b>.<div class="setbox">S = ' + setH(S) + '</div><p class="ref">G = gambar, H = angka</p>',
       steps: [
-        { title: 'Senaraikan A ∩ B: berapakah n(A ∩ B)?', type: 'num', label: 'n(A ∩ B) =', ans: nAB, rel: 1e-12, hint: 'Pasangan dengan ' + c[1][0] + ' dan nombor dalam ' + setH(d[1].map(String)) + '.', post: L(['A ∩ B = ' + setH(AB)]) },
+        { title: 'Senaraikan A ∩ B: berapakah n(A ∩ B)?', type: 'num', label: 'n(A ∩ B) =', ans: nAB, help: PH(nAB), rel: 1e-12, hint: 'Pasangan dengan ' + c[1][0] + ' dan nombor dalam ' + setH(d[1].map(String)) + '.', post: L(['A ∩ B = ' + setH(AB)]) },
         { title: 'P(A ∩ B) melalui senarai kesudahan', type: 'num', label: 'P(A ∩ B) =', ans: qv(pAB), help: PH(qv(pAB)), rel: 1e-6, hint: nAB + ' daripada 12 kesudahan.', post: L(['P(A ∩ B) = ' + FR(nAB, 12) + ' = ' + qh(pAB)]) },
         { title: 'P(A) × P(B)', type: 'num', label: 'P(A) × P(B) =', ans: qv(qm(pA, pB)), help: PH(qv(qm(pA, pB))), rel: 1e-6, hint: 'P(A) = ' + qt(pA) + ', P(B) = ' + qt(pB) + '.', post: L([qh(pA) + ' × ' + qh(pB) + ' = ' + qh(qm(pA, pB))]) },
         { title: 'Kesimpulan konjektur', type: 'choice', keep: true, opts: [{ h: 'P(A ∩ B) = P(A) × P(B) disahkan', ok: true, why: 'Kedua-dua kaedah memberi ' + qh(pAB) + '. Bagi peristiwa tak bersandar, P(A ∩ B) = P(A) × P(B).' }, { h: 'P(A ∩ B) = P(A) + P(B)', why: 'P(A) + P(B) = ' + qh(qa(pA, pB)) + ', tidak sama dengan ' + qh(pAB) + '.' }] }
@@ -10797,7 +10799,7 @@ button.hapH-out{opacity:.45;text-decoration:line-through}
       return {
         intro: 'Sekeping kad dipilih secara rawak daripada kad bernombor 1 hingga ' + N + '. A = peristiwa mendapat <b>' + A.d + '</b>, B = peristiwa mendapat <b>' + B.d + '</b>. ' + FH,
         steps: [
-          { title: 'n(A ∪ B) melalui senarai', type: 'num', label: 'n(A ∪ B) =', ans: un.length, rel: 1e-12, errs: [{ v: a.length + b.length, msg: 'Kesudahan sepunya terkira dua kali.' }], hint: 'Senaraikan semua nombor yang ' + A.d + ' atau ' + B.d + '.', post: L(['A ∪ B = ' + setH(un.map(String))]) },
+          { title: 'n(A ∪ B) melalui senarai', type: 'num', label: 'n(A ∪ B) =', ans: un.length, help: PH(un.length), rel: 1e-12, errs: [{ v: a.length + b.length, msg: 'Kesudahan sepunya terkira dua kali.' }], hint: 'Senaraikan semua nombor yang ' + A.d + ' atau ' + B.d + '.', post: L(['A ∪ B = ' + setH(un.map(String))]) },
           { title: 'P(A ∪ B) melalui senarai', type: 'num', label: 'P(A ∪ B) =', ans: qv(pU), help: PH(qv(pU)), rel: 1e-6, hint: un.length + ' daripada ' + N + '.', post: L(['P(A ∪ B) = ' + qh(pU)]) },
           { title: 'P(A) + P(B) − P(A ∩ B)', type: 'num', label: 'Nilai =', ans: qv(qs(qa(pA, pB), pAB)), help: PH(qv(qs(qa(pA, pB), pAB))), rel: 1e-6, hint: 'P(A) = ' + qt(pA) + ', P(B) = ' + qt(pB) + ', P(A ∩ B) = ' + qt(pAB) + '.', post: L([qh(pA) + ' + ' + qh(pB) + ' − ' + qh(pAB) + ' = ' + qh(pU)]) },
           { title: 'Kesimpulan', type: 'choice', keep: true, opts: [{ h: 'Rumus P(A ∪ B) = P(A) + P(B) − P(A ∩ B) disahkan', ok: true, why: 'Kedua-dua kaedah memberi ' + qh(pU) + '.' }, { h: 'P(A ∪ B) = P(A) + P(B) sentiasa benar', why: ab.length ? 'P(A) + P(B) = ' + qh(qa(pA, pB)) + ', terlebih kira kerana A ∩ B tidak kosong.' : 'Rumus itu hanya benar bagi peristiwa saling eksklusif.' }] }
@@ -10854,7 +10856,7 @@ button.hapH-out{opacity:.45;text-decoration:line-through}
         { title: 'P(kedua-dua ' + c.e + ')', type: 'num', label: 'P =', ans: qv(both), help: PH(qv(both)), rel: 1e-6, hint: qt(p) + ' × ' + qt(q), post: L([qh(p) + ' × ' + qh(q) + ' = ' + qh(both)]) },
         { title: 'P(tepat satu ' + c.e + ')', type: 'num', label: 'P =', ans: qv(one), help: PH(qv(one)), rel: 1e-6, hint: 'P(' + c.a[0] + ', ' + c.a[1] + ') + P(' + c.a[1] + ', ' + c.a[0] + ').', post: L([qh(p) + ' × ' + qh(comp(q)) + ' + ' + qh(comp(p)) + ' × ' + qh(q) + ' = ' + qh(one)]) },
         { title: 'P(sekurang-kurangnya satu ' + c.e + ')', type: 'num', label: 'P =', ans: qv(atl), help: PH(qv(atl)), rel: 1e-6, errs: [{ v: qv(one), msg: 'Sekurang-kurangnya satu termasuk juga kedua-duanya.' }], hint: '1 − P(kedua-duanya tidak ' + c.e + ').', post: L(['1 − ' + qh(comp(p)) + ' × ' + qh(comp(q)) + ' = ' + qh(atl)]) },
-        { title: 'Jika situasi ini berulang ' + N + ' kali, jangkakan berapa kali sekurang-kurangnya satu ' + c.e + '?', type: 'num', label: 'Bilangan =', ans: qv(atl) * N, rel: 1e-6, hint: 'Kebarangkalian × ' + N + '.', post: L([qh(atl) + ' × ' + N + ' = ' + F(qv(atl) * N)]) }
+        { title: 'Jika situasi ini berulang ' + N + ' kali, jangkakan berapa kali sekurang-kurangnya satu ' + c.e + '?', type: 'num', label: 'Bilangan =', ans: qv(atl) * N, help: PH(qv(atl) * N), rel: 1e-6, hint: 'Kebarangkalian × ' + N + '.', post: L([qh(atl) + ' × ' + N + ' = ' + F(qv(atl) * N)]) }
       ],
       finale: '🎉 P(kedua-dua) = ' + qh(both) + ', P(tepat satu) = ' + qh(one) + ', P(sekurang-kurangnya satu) = ' + qh(atl) + '.',
       onDone: function (all) { if (all) U.star(1); U.complete(pid || 'm1'); }
@@ -13684,7 +13686,7 @@ var U = (function () {
     go.addEventListener('click', submit);
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.keyCode === 13) submit(); });
     reveal.addEventListener('click', function () {
-      U.say(st, '', '👀 Jawapan: <b>' + (spec.ansText || U.show(spec.ans)) + '</b>' + (spec.unit ? ' ' + spec.unit : '') + '. Teliti langkah kerja, kemudian cuba soalan baharu.');
+      U.say(st, '', '👀 Jawapan: <b>' + (spec.ansText || (spec.help && spec.help.pecahan) || U.show(spec.ans)) + '</b>' + (spec.unit ? ' ' + spec.unit : '') + '. Teliti langkah kerja, kemudian cuba soalan baharu.');
       finish(false);
       if (window.HAP && HAP.reveal) HAP.reveal(st);
     });
