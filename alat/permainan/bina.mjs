@@ -13,9 +13,9 @@ import { fileURLToPath } from 'node:url';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(DIR, '..', '..');
 const SEMAK = process.argv.includes('--semak');
-const VERSI = '1.4.0';
-const BAB = [1, 2, 3, 4, 5];                 // bab yang sudah ada permainan (ikut tertib PROGRESS.md)
-const SW_VERSI = 't4-pwa-17-permainan';
+const VERSI = '1.5.0';
+const BAB = [1, 2, 3, 4, 5, 6];                 // bab yang sudah ada permainan (ikut tertib PROGRESS.md)
+const SW_VERSI = 't4-pwa-18-permainan';
 
 const baca = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const gagal = (m) => { console.error('GAGAL: ' + m); process.exit(1); };
