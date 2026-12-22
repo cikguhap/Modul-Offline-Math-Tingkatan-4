@@ -20,6 +20,8 @@
     /* Kad Pantas (html.hg-kad): rupa kad keputusan; soalan tetap dipaparkan oleh U.choice modul */
     'html.hg-kad .hg-stage .qcard{border:3px solid #c9a227;box-shadow:0 8px 0 #e9d9a0,0 14px 24px #0002}' +
     'html.hg-kad .hg-stage .opts>button{min-height:60px;font-size:1.08em}' +
+    /* pilihan panjang (cth. Bab 6: P memuaskan y < -2x + 1 (rantau bawah)) mesti dibalut, bukan terkeluar skrin */
+    'html.hg-kad .hg-stage .opts>button{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}html.hg-kad .hg-stage .opts>button .m{white-space:normal}' +
     'html.hg-kad .hg-stage .opts:has(>button:nth-child(2):last-child){display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     'html.hg-kad .hg-stage .opts:has(>button:nth-child(2):last-child)>button{margin:0;text-align:center;justify-content:center}' +
     /* soalan lorek: sasaran sentuh >= 44 px */

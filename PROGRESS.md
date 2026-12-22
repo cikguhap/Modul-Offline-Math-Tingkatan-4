@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 22 Dis 2026
-- Status: **Fasa 2: Bab 1 (PR #5), Bab 2 (PR #1), Bab 3 (PR #2), pembaikan EN Bab 3 (PR #4) dan Bab 4 (PR #6) digabungkan.** Bab 5 (Peta Rangkaian) dibina dalam `permainan/t4-bab05`, **PR menunggu semakan guru**. Lihat bahagian 14.
+- Status: **Fasa 2: Bab 1 hingga Bab 5 digabungkan (PR #1, #2, #4, #5, #6, #7).** Bab 6 (Kawal Rantau) dibina dalam `permainan/t4-bab06`, **PR menunggu semakan guru**. Lihat bahagian 15.
 
 ---
 
@@ -37,8 +37,8 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | 2 | Asas Nombor | 4 (2.1.1–2.1.4) | 15 | 27 | Siap | Siap (PR #1 digabungkan) |
 | 3 | Penaakulan Logik | 12 (3.1.1–3.2.6) | 36 | 78 | Siap | Siap (PR #2 digabungkan) |
 | 4 | Operasi Set | 9 (4.1.1–4.3.3) | 28 | 52 | Siap | Siap (PR #6 digabungkan) |
-| 5 | Rangkaian dalam Teori Graf | 5 (5.1.1–5.1.5) | 19 | 35 | Siap | Siap (PR menunggu semakan guru) |
-| 6 | Ketaksamaan Linear dalam Dua Pemboleh Ubah | 7 (6.1.1–6.2.4) | 22 | 46 | Siap | Belum |
+| 5 | Rangkaian dalam Teori Graf | 5 (5.1.1–5.1.5) | 19 | 35 | Siap | Siap (PR #7 digabungkan) |
+| 6 | Ketaksamaan Linear dalam Dua Pemboleh Ubah | 7 (6.1.1–6.2.4) | 22 | 46 | Siap | Siap (PR menunggu semakan guru) |
 | 7 | Graf Gerakan | 7 (7.1.1–7.2.4) | 23 | 45 | Siap | Belum |
 | 8 | Sukatan Serakan Data Tak Terkumpul | 8 (8.1.1–8.2.6) | 26 | 53 | Siap | Belum |
 | 9 | Kebarangkalian Peristiwa Bergabung | 8 (9.1.1–9.4.1) | 24 | 51 | Siap | Belum |
@@ -142,8 +142,8 @@ Cara permainan berfungsi:
 | 2 | `permainan/t4-bab03` | Mahkamah Logik (menguji Kad Pantas dan teks EN yang banyak) | Digabungkan (PR #2) |
 | 3 | `permainan/t4-bab01-v2` | Pendakian Parabola | Digabungkan (PR #5; PR #3 ditutup, digantikan) |
 | 4 | `permainan/t4-bab04` | Lorek Venn (soalan lorek daripada misi Lorek modul; contoh disahkan guru 22 Dis) | Digabungkan (PR #6) |
-| 5 | `permainan/t4-bab05` | Peta Rangkaian | PR dibuka, menunggu semakan guru |
-| 6 | `permainan/t4-bab06` | Kawal Rantau | Belum |
+| 5 | `permainan/t4-bab05` | Peta Rangkaian | Digabungkan (PR #7) |
+| 6 | `permainan/t4-bab06` | Kawal Rantau | PR dibuka, menunggu semakan guru |
 | 7 | `permainan/t4-bab07` | Perlumbaan Perjalanan | Belum |
 | 8 | `permainan/t4-bab08` | Detektif Data | Belum |
 | 9 | `permainan/t4-bab09` | Pokok Peluang | Belum |
@@ -199,7 +199,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
-- [ ] PR 2–10: Bab 3 (#2), pembaikan EN Bab 3 (#4) dan Bab 1 (#5) digabungkan; 4 (#6) digabungkan; 5 (PR dibuka), 6, 7, 8, 9, 10
+- [ ] PR 2–10: Bab 3 (#2), pembaikan EN Bab 3 (#4) dan Bab 1 (#5) digabungkan; 4 (#6) digabungkan; 5 (#7) digabungkan; 6 (PR dibuka), 7, 8, 9, 10
 - [ ] PR 11: Cabaran Campuran
 
 ### Ralat diketahui
@@ -484,7 +484,7 @@ Cawangan `permainan/t4-bab04` (daripada main `685a5b0`). **Siap, digabungkan ke 
 
 ## 14. Status Fasa 2: T4 Bab 5 (22 Dis 2026)
 
-Cawangan `permainan/t4-bab05` (daripada main `6acdb9f`, selepas PR #6). **Siap, PR dibuka, menunggu semakan guru.**
+Cawangan `permainan/t4-bab05` (daripada main `6acdb9f`, selepas PR #6). **Siap, digabungkan ke main (PR #7, 22 Dis 2026).**
 
 ### Apa yang dibina
 - `bab/bab05.js`: **Peta Rangkaian** (🧭), Misi Berperingkat sahaja, seperti Bab 1.
@@ -516,3 +516,48 @@ Cawangan `permainan/t4-bab05` (daripada main `6acdb9f`, selepas PR #6). **Siap, 
 ### Langkah seterusnya
 1. Guru menyemak dan menggabungkan PR.
 2. Selepas digabungkan: Bab 6 (Kawal Rantau) dalam `permainan/t4-bab06`.
+
+---
+
+## 15. Status Fasa 2: T4 Bab 6 (22 Dis 2026)
+
+Cawangan `permainan/t4-bab06` (daripada main `cdbca2c`, selepas PR #7). **Siap, PR dibuka, menunggu semakan guru.**
+
+### Apa yang dibina
+- `bab/bab06.js`: **Kawal Rantau** (🗺️), mengikut pelan bahagian 3 (Kad Pantas, kemudian Misi Berperingkat).
+  - **Fasa 1 Kad Pantas**: SP 6.1.2 (titik dan rantau) dan SP 6.2.2 (titik dan rantau sistem), 3 kad setiap SP.
+    Soalan "pernyataan manakah benar bagi titik P" (2–3 pilihan) sesuai untuk keputusan pantas.
+  - **Fasa 2 Misi Berperingkat**: SP 6.1.1, 6.1.3, 6.2.1, 6.2.3, 6.2.4 menurut tertib, 3 soalan setiap peringkat, lulus 2.
+  - Bos **Kawal Penuh** (🚩): 4 soalan Cabaran daripada SP berlainan, lulus 3 (sama dengan Bab 1, 4, 5).
+  - Semua soalan ialah penjana modul sedia ada. **Tiada penjana baharu.**
+  - Kesan susunan: SP 6.1.2 dan 6.2.2 dimainkan sebelum SP 6.1.1 (fasa kad dahulu, seperti Bab 3). Untuk semakan guru.
+- `jambatan.js` (dikongsi): **pembaikan paparan Kad Pantas.** Pilihan jawapan panjang (cth. "P memuaskan y < −2x + 1
+  (rantau bawah)") terkeluar skrin pada 320 dan 360 px kerana fon kad lebih besar dan ungkapan tidak boleh dibalut. Kini
+  teks pilihan dalam kad dibalut. Kesan pada Bab 3 (Kad Pantas): pilihan panjang dibalut; regresi Bab 3 LULUS.
+- `bina.mjs`: `BAB = [1, 2, 3, 4, 5, 6]`, VERSI 1.5.0, `sw.js` VERSI `t4-pwa-18-permainan`. `index.html` tidak berubah.
+- `uji/uji.mjs`:
+  - Bab 6: peringkat 7 digagalkan, main gerbang dua pilihan (modul 7, kursor 3), bos, kata BM Bab 6.
+  - **Ujian dikukuhkan** (soalan rawak menyebabkan kegagalan palsu dalam Bab 5): jawapan yang tidak dikira (Petak Jawapan,
+    salah pada soalan dua pilihan) dihadkan supaya peringkat yang tidak dirancang gagal masih boleh lulus; semakan dua pilihan
+    dan bos-salah dicatat hanya apabila benar-benar diuji.
+- `uji/diketahui.json`: **sisa BM dalam modul asal Bab 2** (dikesan apabila kata Bab 5 "kereta" ditambah):
+  soalan peratusan EN "200 pupils were asked how they get to school: 40% kereta and 10% berbasikal ...". Modul tidak diubah.
+
+### Liputan soalan
+- 46 penjana (modul 1 hingga 7: 7, 6, 8, 6, 7, 6, 6). Kad 3 setiap main, misi 3 setiap main: **3 kali main** meliputi semuanya.
+- Perbezaan dengan modul asal (kekal dalam modul sahaja): tangga langkah berpandu, kad tip dan penjelajah interaktif.
+
+### Keputusan ujian (semua LULUS, diulang dua kali)
+- `uji.mjs 6 3`: 3 kali main BM + 1 EN + main gerbang + main bos gagal, 25/25 soalan sah setiap main, skor = jangkaan,
+  ralat konsol 0, internet disekat, EN tiada sisa BM.
+- Imbasan setiap penjana (10 sampel, 460 soalan) dalam gaya kad pada 320/360/390 px: tiada limpahan selepas pembaikan
+  (sebelum: 14 soalan SP 6.1.2 terkeluar skrin pada 320 dan 360 px). EN 320 px: tiada sisa BM.
+- Regresi: `uji.mjs 1 2`, `2 2`, `3 3`, `4 2`, `5 3`: LULUS.
+
+### Ralat / perkara diketahui
+- Sisa BM Bab 2 ("kereta", "berbasikal") dalam modul asal: boleh dibaiki dalam kamus seperti PR #4 jika guru mengarahkan.
+- Belum diuji pada telefon sebenar.
+
+### Langkah seterusnya
+1. Guru menyemak dan menggabungkan PR.
+2. Selepas digabungkan: Bab 7 (Perlumbaan Perjalanan) dalam `permainan/t4-bab07`.
