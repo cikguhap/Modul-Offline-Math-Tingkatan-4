@@ -4,7 +4,7 @@ Fail ini untuk Tingkatan 4 sahaja. Tingkatan 5 mempunyai `PROGRESS.md` sendiri d
 (murid dan modul berbeza).
 
 - Dikemas kini: 22 Dis 2026
-- Status: **Fasa 2: Bab 1 hingga Bab 10 pada main; pembaikan modul digabungkan (PR #14, `0173fc1`). Pertarungan Pulau (Cabaran Campuran) dalam `permainan/t4-campuran`, menunggu semakan guru.** Ringkasan semasa: **bahagian 22**.
+- Status: **Fasa 2 selesai (22 Dis 2026): permainan Bab 1 hingga Bab 10 dan Pertarungan Pulau pada main (`b66326c`, PR #15).** Yang tinggal: ujian pada telefon sebenar. Ringkasan: **bahagian 23**.
 
 ---
 
@@ -43,7 +43,7 @@ Semua bab dwibahasa BM/EN dan mempunyai "Saya tersangkut" + Petak Jawapan (blok 
 | 8 | Sukatan Serakan Data Tak Terkumpul | 8 (8.1.1–8.2.6) | 26 | 53 | Siap | Siap (PR #10 digabungkan) |
 | 9 | Kebarangkalian Peristiwa Bergabung | 8 (9.1.1–9.4.1) | 24 | 51 | Siap | Siap (PR #12 digabungkan) |
 | 10 | Matematik Pengguna: Pengurusan Kewangan | 2 (10.1.1–10.1.2) | 9 | 14 | Siap | Siap (PR #13 digabungkan) |
-| – | Cabaran Campuran | – | – | – | Siap | Menunggu semakan (bahagian 22) |
+| – | Cabaran Campuran | – | – | – | Siap | Digabungkan (PR #15) |
 
 ---
 
@@ -148,7 +148,7 @@ Cara permainan berfungsi:
 | 8 | `permainan/t4-bab08` | Detektif Data | Digabungkan (PR #10) |
 | 9 | `permainan/t4-bab09` | Pokok Peluang | Digabungkan (PR #12) |
 | 10 | `permainan/t4-bab10` | Misi Bajet Bulanan | Digabungkan (PR #13) |
-| 11 | `permainan/t4-campuran` | Pertarungan Pulau | Menunggu semakan |
+| 11 | `permainan/t4-campuran` | Pertarungan Pulau | Digabungkan (PR #15) |
 
 Setiap cawangan dibuat daripada `main` selepas PR sebelumnya digabungkan oleh guru.
 
@@ -200,7 +200,7 @@ Mod Permainan (keputusan guru 17 Dis 2026); blok bab modul mesti kekal sama bait
 ### Fasa 2 dan seterusnya
 - [x] PR 1 `permainan/t4-bab02`
 - [x] PR 2–10: semua bab dan pembaikan EN digabungkan (PR #2, #4 hingga #10, #12, #13); pembaikan modul (PR #14)
-- [ ] PR 11: Cabaran Campuran (dibuka, menunggu guru)
+- [x] PR 11: Cabaran Campuran (PR #15)
 
 ### Ralat diketahui
 - Lihat bahagian 18 (isu modul asal yang belum selesai).
@@ -837,7 +837,7 @@ Cawangan `permainan/t4-bab10` (daripada main `01eb5e3`, selepas PR #12). **Siap,
 
 ## 21. Pembaikan empat isu modul asal (22 Dis 2026)
 
-Cawangan `modul/t4-empat-isu` (daripada main `041d4fe`). **Menunggu semakan guru.** Arahan guru: "1. buat baris baru,
+Cawangan `modul/t4-empat-isu` (daripada main `041d4fe`). **Digabungkan (PR #14).** Arahan guru: "1. buat baris baru,
 2. terjemah kepada car, bus, cycling. 3. english saja. 4. paparkan pecahan sahaja".
 
 | # | Perubahan dalam `index.html` | Meliputi |
@@ -905,3 +905,13 @@ Cawangan `permainan/t4-campuran` daripada main (`0173fc1`). Permainan terakhir d
 ### Untuk keputusan guru
 - Permainan ini tidak menawarkan pilihan bab (modul Cabaran Campuran menawarkannya). Boleh ditambah jika mahu.
 - Panjang pusingan tetap 10 soalan.
+
+---
+
+## 23. Status akhir setakat 22 Dis 2026
+
+- Semua permainan dalam pelan sudah pada main: Bab 1 hingga 10 dan Pertarungan Pulau. `sw.js` `t4-pwa-26-permainan`.
+- Tiada PR permainan atau modul yang menunggu.
+- **Belum diuji:** telefon sebenar, Safari iPhone, Service Worker melalui GitHub Pages, bunyi dan getaran.
+- Jika guru mahu, boleh ditambah kemudian: pilihan bab atau lawan dalam Pertarungan Pulau.
+- Tingkatan 5 mempunyai `PROGRESS.md` sendiri dalam repo T5.
