@@ -13,9 +13,9 @@ import { fileURLToPath } from 'node:url';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(DIR, '..', '..');
 const SEMAK = process.argv.includes('--semak');
-const VERSI = '1.9.3';
+const VERSI = '2.0.0';
 const BAB = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];                 // bab yang sudah ada permainan (ikut tertib PROGRESS.md)
-const SW_VERSI = 't4-pwa-25-permainan';
+const SW_VERSI = 't4-pwa-26-permainan';
 
 const baca = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const gagal = (m) => { console.error('GAGAL: ' + m); process.exit(1); };
@@ -96,7 +96,8 @@ if (BAB.includes(4)) {
 const shell = fs.readFileSync(path.join(DIR, 'shell.html'), 'utf8');
 const enjin = fs.readFileSync(path.join(DIR, 'enjin.js'), 'utf8');
 const jambatan = fs.readFileSync(path.join(DIR, 'jambatan.js'), 'utf8');
-const konfigBab = BAB.map((n) => fs.readFileSync(path.join(DIR, 'bab', `bab${String(n).padStart(2, '0')}.js`), 'utf8')).join('\n');
+const konfigBab = BAB.map((n) => fs.readFileSync(path.join(DIR, 'bab', `bab${String(n).padStart(2, '0')}.js`), 'utf8')).join('\n') + '\n' +
+  fs.readFileSync(path.join(DIR, 'bab', 'campuran.js'), 'utf8');   // Pertarungan Pulau: soalan daripada bab di atas
 
 const tanpaTutup = (s) => s.replace(/<\/script/gi, '<\\/script');
 const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
